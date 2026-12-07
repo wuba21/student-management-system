@@ -1,7 +1,7 @@
 {
     "name": "wuba21/student-management-system",
-    "version": "3.0.0",
-    "description": "TINISHU METTI HIGH SCHOOL Management System built with Laravel",
+    "version": "3.0.1",
+    "description": "Tinishu Metti School management system built with Laravel 6",
     "keywords": [
         "School",
         "TINISHU METTI HIGH SCHOOL",
@@ -24,17 +24,16 @@
     "license": "AGPL-3.0-or-later",
     "authors": [
         {
-            "name": "wuba21",
-            "email": "wubante92@gmail.com",
-            "homepage": "https://github.com/wuba21/student-management-system",
+            "name": "Tinishu Metti School",
+            "email": "tininshumettischool@gmail.com",
+            "homepage": "https://github.com/wuba21",
             "role": "Maintainer"
         }
     ],
-    "homepage": "https://github.com/wuba21/student-management-system",
+    "homepage": "https://tinishumettischool.com",
     "readme": "./readme.md",
-    "time": "2016-02-14",
     "support": {
-        "email": "wubante92@gmail.com",
+        "email": "tininshumettischool@gmail.com",
         "issues": "https://github.com/wuba21/student-management-system/issues",
         "source": "https://github.com/wuba21/student-management-system"
     },
@@ -104,6 +103,5 @@
         "post-create-project-cmd": [
             "@php artisan key:generate --ansi"
         ]
-
     }
 }

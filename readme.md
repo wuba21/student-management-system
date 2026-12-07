@@ -1,270 +1,147 @@
-## TINISHU METTI HIGH SCHOOL
+# Tinishu Metti School Management System
 
-[![license](https://img.shields.io/badge/license-AGPL-blue.svg)](https://www.gnu.org/licenses/agpl-3.0)
-[![php](https://img.shields.io/badge/php-7.2-brightgreen.svg?logo=php)](https://www.php.net)
-[![laravel](https://img.shields.io/badge/laravel-6.x-orange.svg?logo=laravel)](https://laravel.com)
+[![License: AGPL v3 or later](https://img.shields.io/badge/license-AGPL--3.0--or--later-blue.svg)](LICENSE)
 
-> **TINISHU METTI HIGH SCHOOL** — *Learn | Grow | Shine* (Est. 2023)
+Customized school management system maintained by **Tinishu Metti School**.
 
-School Management System for **TINISHU METTI HIGH SCHOOL** ([https://tinishumettischool.com](https://tinishumettischool.com)), built with Laravel and hosted at [https://github.com/wuba21/student-management-system](https://github.com/wuba21/student-management-system).
+- Website: <https://tinishumettischool.com>
+- Repository: <https://github.com/wuba21/student-management-system>
+- Support: <mailto:tininshumettischool@gmail.com>
 
-## Index
+This repository is based on the CloudSchool/Laravel school management system.
+This is a customized fork. Preserve upstream copyright notices and required
+application footer attribution when redistributing it.
 
-- [Have a Query?](#have-a-query)
-- [Demo](#demo)
-- [Features](#features)
-- [Installation](#installation)
-  - [Installing dependencies](#installing-dependencies)
-  - [Download and setup](#download-and-setup)
-  - [Use the app](#use-the-app)
-- [Documentation](#documentation)
-- [Changelog/Timeline](#timeline)
-- [Screenshot](#screenshot)
-- [Contributing](#contributing)
-  - [To-do](#to-do)
-  - [Contributers](#contributers)
-- [Issues](#issues)
-- [License](#license)
+## Architecture
 
-## Have a query
-
-[:arrow_up: Back to top](#index)
-
-:mega: Website: [https://tinishumettischool.com](https://tinishumettischool.com)
-
-:mega: Send us an email: [tininshumettischool@gmail.com](mailto:tininshumettischool@gmail.com)
-
-## Demo
-
-[:arrow_up: Back to top](#index)
-
-#### Portal Access
-
-- Website: [https://tinishumettischool.com](https://tinishumettischool.com)
-- App login: [https://tinishumettischool.com/login](https://tinishumettischool.com/login)
-
-  Initial accounts (`tms_superadmin` / `wubante92@gmail.com` and `tms_admin` / `admin@tinishumettischool.com`) are created during seeding with randomly generated passwords printed once to the setup console (or overridden via `SEED_*` environment variables). Change passwords immediately after first login.
+- **Backend:** Laravel 6 application using PHP 7.2–7.x and Composer.
+- **Persistence:** Eloquent ORM with MySQL or MariaDB.
+- **Web UI:** Laravel Blade templates for the administration portal and school
+  website.
+- **Frontend assets:** JavaScript and CSS compiled with Laravel Mix and npm.
+- **Routing:** Laravel web, website, API, and console routes.
+- **Application structure:** Controllers, middleware, models, view composers,
+  migrations, and seeders under the standard Laravel directories.
 
 ## Features
 
-[:arrow_up: Back to top](#index)
+- Academic years, classes, sections, and subjects.
+- Student admission, profiles, and attendance.
+- Teacher and employee profiles, attendance, and leave management.
+- Exams, grading rules, marks, and results.
+- User roles and permissions.
+- School website content, events, galleries, and contact settings.
+- Reports and printable school documents.
 
-| Community Edition                            |              Enterprise Edition              |
-| -------------------------------------------- | :------------------------------------------: |
-| Academic Year manage                         |             Academic Year manage             |
-| Academic Calendar Setup                      |           Academic Calendar Setup            |
-| Institute Setup                              |               Institute Setup                |
-| Class & Section Manage                       |            Class & Section Manage            |
-| Subject & Teacher Manage                     |           Subject & Teacher Manage           |
-| Student Admission                            |              Student Admission               |
-| Student Attendance                           |              Student Attendance              |
-| Exam & Grading Rules                         |             Exam & Grading Rules             |
-| Marks & Result                               |       Easy Marks Entry & Result Manage       |
-| Student Promotion                            |  Dynamic and more advance Student Promotion  |
-| Employees Manage                             |               Employees Manage               |
-| Employees Attendance                         |             Employees Attendance             |
-| Employees Leave                              |               Employees Leave                |
-|                                              |            Employees Work Outside            |
-|                                              |              SMS Gateway Setup               |
-|                                              |            Email & SMS Templating            |
-|                                              |      Attendance notification email/sms       |
-|                                              |           Id Card templates Manage           |
-|                                              |       Employee & Student id card print       |
-| User & Role manage with permission grid(ACL) | User & Role manage with permission grid(ACL) |
-| User wise Dashboard                          |             User wise Dashboard              |
-| Report Settings                              |               Report Settings                |
-| Only 5 Reports                               |               **40+** Reports                |
-| Dynamic Front Website                        |            Dynamic Front Website             |
-| Website Management Panel                     |           Website Management Panel           |
-| Photo Gallery                                |                Photo Gallery                 |
-| Event Manage                                 |                 Event Manage                 |
-| Google Analytics                             |               Google Analytics               |
-| User Notification                            |              User Notification               |
-|                                              |               Online Admission               |
-|                                              |         Online Admit Card & Payslip          |
-|                                              |                 Notice Board                 |
-|                                              |  Student & Employee Id card bulk/mass print  |
-|                                              |                Account Manage                |
-|                                              |                Budget Manage                 |
-|                                              |                Account Heads                 |
-|                                              |               Student Invoice                |
-|                                              |           Income / Expense Manage            |
-|                                              |                   Payroll                    |
-|                                              |               Salary Template                |
-|                                              |           Employee Salary Payment            |
-|                                              |          Hostel & Collection Manage          |
-|                                              |                Library Manage                |
-|                                              |        Issue book and fine collection        |
-|                                              |           Academic Calendar Print            |
-|                                              |          Bulk SMS and Email Sending          |
-|                                              |               **40+** Reports                |
+## Requirements
 
-## Installation
+- PHP **7.2 through 7.x** with OpenSSL, PDO/MySQL, Mbstring, Tokenizer, XML,
+  Ctype, and JSON extensions.
+- Composer.
+- MySQL 5.6+ or MariaDB 10.1+.
+- Node.js and npm.
 
-[:arrow_up: Back to top](#index)
+The project targets Laravel 6 and declares PHP `^7.2`; use a compatible PHP 7.x
+runtime. Newer PHP versions may require a framework/dependency upgrade.
 
-#### Installing dependencies
+## Local setup
 
-- PHP >= 7.2
-- OpenSSL PHP Extension
-- PDO PHP Extension
-- Mbstring PHP Extension
-- Tokenizer PHP Extension
-- XML PHP Extension
-- Ctype PHP Extension
-- JSON PHP Extension
-- MySQL >= 5.6 `OR` MariaDB >= 10.1
-- `laravel-userstamps` Eloquent package [**Installed via Composer**]
-- NodeJS, npm, webpack
+1. Clone the repository and enter the project directory:
 
-#### Download and setup
+   ```sh
+   git clone https://github.com/wuba21/student-management-system.git
+   cd student-management-system
+   ```
 
-- Clone the repo
+2. Create a local environment file and configure the application URL, database,
+   mail, and other environment-specific values:
 
-  **For Windows run below commands before cloning the Repo.**
+   ```sh
+   cp .env.example .env
+   ```
 
-  ```
-  git config --global core.eol lf
-  git config --global core.autocrlf false
-  ```
+   On PowerShell, use `Copy-Item .env.example .env`. Keep `.env` private and
+   out of Git. Do not copy production credentials into `.env.example`.
 
-  ```
-  $ git clone https://github.com/wuba21/student-management-system.git school-management-system
-  ```
+3. Install PHP dependencies:
 
-- change directory
-  ```
-  $ cd school-management-system
-  ```
-- Copy sample `env` file and change configuration according to your need in ".env" file and create Database
-  ```
-  $ cp .env.example .env
-  ```
-- Install php libraries
-  ```
-  $ composer install
-  ```
-- Setup application
- - Setup application 
-- Setup application
- - Setup application 
-- Setup application
+   ```sh
+   composer install
+   ```
 
-  - Method 1: By one command
+4. Initialize the database. **`fresh-install` drops and recreates all database
+   tables**, so run it only against a new or disposable database:
 
-    ```
-    # setup Tinishu Metti School without demo data
-    $ php artisan fresh-install
+   ```sh
+   php artisan fresh-install
+   ```
 
-    # setup Tinishu Metti School with demo data
-    $ php artisan fresh-install --with-data
-     # OR
-    $ php artisan fresh-install -d
-    ```
+   To load demo records and sample website content into that fresh database:
 
-  - Method 2: Step by step
+   ```sh
+   php artisan fresh-install --with-data
+   ```
 
-    ```
-    $ php artisan storage:link
-    $ php artisan key:generate --ansi
+   The `fresh-install` command creates the storage link, generates the
+   application key, runs migrations, and seeds essential data.
 
-    # Create database tables and load essential data
-    $ php artisan migrate
-    $ php artisan db:seed
+5. Build the frontend assets:
 
-    # Load demo data
-    $ php artisan db:seed --class DemoSiteDataSeeder
-    $ php artisan db:seed --class DemoAppDataSeeder
+   ```sh
+   npm ci
+   npm run backend-prod
+   npm run frontend-prod
+   ```
 
-    # Clear all caches
-    $ php artisan view:clear
-    $ php artisan route:clear
-    $ php artisan config:clear
-    $ php artisan cache:clear
-    ```
+6. Start the local development server:
 
-- Install frontend(css,js) dependency libraries and bundle them
-  ```
-  $ npm install
-  $ npm run backend-prod
-  $ npm run frontend-prod
-  ```
-- Start development server
-  ```
-  $ php artisan serve
-  ```
+   ```sh
+   php artisan serve
+   ```
 
-#### Use the app
+   Open <http://127.0.0.1:8000> or the login page at
+   <http://127.0.0.1:8000/login>.
 
-[:arrow_up: Back to top](#index)
+For an existing database, back it up before applying migrations. Do not run
+`fresh-install` on a database containing data you need to keep. Apply migrations
+using `php artisan migrate` only after configuring and backing up that database.
 
-- Website: [http://localhost:8000](http://localhost:8000)
-- App login: [http://localhost:8000/login](http://localhost:8000/login)
+## Seeded administrator accounts
 
-  Use the `tms_superadmin` or `tms_admin` credentials printed during `php artisan fresh-install` (or configured via `SEED_*` in `.env`).
+The `tms_superadmin` and `tms_admin` usernames are configurable with the
+`SEED_*` environment variables. Seeded passwords are randomly generated unless
+you set `SEED_SUPERADMIN_PASSWORD` and `SEED_ADMIN_PASSWORD`; the seeder prints
+the credentials during seeding. Treat that output as secret and change the
+passwords after first login. Never commit passwords or populated `.env` files.
 
-## Documentation
+## Screenshots
 
-[:arrow_up: Back to top](#index)
+| Administration dashboard | Administration menu |
+| --- | --- |
+| ![Dashboard](screenshot/ce/dashboard.png) | ![Menu](screenshot/ce/menu.png) |
 
-- [https://github.com/wuba21/student-management-system](https://github.com/wuba21/student-management-system)
+![Student profile](screenshot/ce/profile-st.png)
 
-## Timeline
+## Project metadata
 
-- [Check Here](CHANGELOG.md)
+- Composer package: `wuba21/student-management-system`
+- npm package: `tinishu-metti-school-management-system`
+- Maintainer: [Tinishu Metti School](https://github.com/wuba21)
+- Version metadata: `3.0.1`
 
-## Screenshot
+Dependencies retain their upstream package names, namespaces, and licenses.
 
-[:arrow_up: Back to top](#index)
+## Contributing and support
 
-- ![Dashboard](screenshot/ce/dashboard.png)
+Please open issues or pull requests in the
+[GitHub repository](https://github.com/wuba21/student-management-system).
+For school support, email <tininshumettischool@gmail.com>.
 
-## Contributing
+## License and attribution
 
-[:arrow_up: Back to top](#index)
-
-Contributions and pull requests are welcome at [wuba21/student-management-system](https://github.com/wuba21/student-management-system)!
-
-#### To-do
-
-- [ ] Add **unit & integration**. Like real quick!
-- [ ] Add shortcut link for create things. i.e: `student`, `attendance`, `marks` etc
-- [ ] Add new UI theme version **AdminLTE**
-- [ ] Update Jquery with datetime picker library
-
-#### Maintainer
-
-- [wuba21](https://github.com/wuba21) — [https://github.com/wuba21/student-management-system](https://github.com/wuba21/student-management-system)
-
-## Issues
-
-[:arrow_up: Back to top](#index)
-
-- If you faced any problems, first check previous issue list. If doesn't exists then create a new one.
-- You can report the bugs at the [issue tracker](https://github.com/wuba21/student-management-system/issues)
-- If you discover a security vulnerability within the application, please send an e-mail to [wubante92@gmail.com](mailto:wubante92@gmail.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-[:arrow_up: Back to top](#index)
-
-Copyright (c) **TINISHU METTI HIGH SCHOOL**.
-
-This program is free software: you can redistribute it and/or modify
-it under the terms of the GNU Affero General Public License as published
-by the Free Software Foundation, either version 3 of the License, or any later version.
-
-This program is distributed in the hope that it will be useful,
-but WITHOUT ANY WARRANTY; without even the implied warranty of
-MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
-GNU Affero General Public License for more details.
-
-You should have received a copy of the GNU Affero General Public License
-along with this program. If not, see <http://www.gnu.org/licenses/>.
-
-All Frameworks and libraries are distributed with it's own license.
-
-**As it is a free(free as in freedom) software. To keep the credit for this works, you should
-not remove application footer information text**
-
-**Why AGPL? [Read Here](https://www.gnu.org/licenses/why-affero-gpl.html)**
+This project is distributed under the **GNU Affero General Public License,
+version 3 or (at your option) any later version**. See [LICENSE](LICENSE) for
+the license text. Preserve existing copyright, moral-rights, and application
+footer attributions when redistributing the project. Tinishu Metti School
+maintains this customized repository; this does not replace the original
+authors' notices.

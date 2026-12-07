@@ -1,4 +1,8 @@
 {
+    "name": "tinishu-metti-school-management-system",
+    "version": "3.0.1",
+    "description": "Tinishu Metti School management system",
+    "homepage": "https://tinishumettischool.com",
     "private": true,
     "scripts": {
         "prefrontend-dev": "node -e \"require('fs').rmSync('public/frontend',{recursive:true,force:true})\"",

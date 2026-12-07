@@ -39,7 +39,7 @@
                                 <div class="col-md-4">
                                     <div class="form-group has-feedback">
                                         <label for="name">Institute Name<span class="text-danger">*</span></label>
-                                        <input autofocus type="text" name="name" class="form-control" placeholder="TINISHU METTI HIGH SCHOOL" value="@if($info){{ $info->name }}@endif" maxlength="255" required />
+                                        <input autofocus type="text" name="name" class="form-control" placeholder="TINISHU METTI HIGH SCHOOL" value="{{ old('name', $info->name ?? '') }}" maxlength="255" required />
                                         <span class="fa fa-info form-control-feedback"></span>
                                         <span class="text-danger">{{ $errors->first('name') }}</span>
                                     </div>
@@ -47,7 +47,7 @@
                                 <div class="col-md-4">
                                     <div class="form-group has-feedback">
                                         <label for="short_name">Institute Short Name<span class="text-danger">*</span></label>
-                                        <input type="text" name="short_name" class="form-control" placeholder="METTI" value="@if($info){{ $info->short_name }}@endif" minlength="3" maxlength="255" required />
+                                        <input type="text" name="short_name" class="form-control" placeholder="METTI" value="{{ old('short_name', $info->short_name ?? '') }}" minlength="3" maxlength="255" required />
                                         <span class="fa fa-info form-control-feedback"></span>
                                         <span class="text-danger">{{ $errors->first('short_name') }}</span>
                                     </div>
@@ -55,7 +55,7 @@
                                 <div class="col-md-4">
                                     <div class="form-group has-feedback">
                                         <label for="establish">Establish<span class="text-danger">*</span></label>
-                                        <input type='text' class="form-control year_picker" readonly  name="establish" placeholder="year" value="@if($info){{ $info->establish }}@else{{ old('establish',date('Y')) }} @endif" required minlength="4" maxlength="255" />
+                                        <input type='text' class="form-control year_picker" readonly  name="establish" placeholder="year" value="{{ old('establish', $info->establish ?? date('Y')) }}" required minlength="4" maxlength="255" />
                                         <span class="fa fa-calendar form-control-feedback"></span>
                                         <span class="text-danger">{{ $errors->first('establish') }}</span>
                                     </div>
@@ -101,7 +101,7 @@
                                 <div class="col-md-4">
                                     <div class="form-group has-feedback">
                                         <label for="website_link">Website Link</label>
-                                        <input  type="text" class="form-control" name="website_link"  placeholder="url" value="@if($info) {{ $info->website_link }} @endif" maxlength="500">
+                                        <input  type="text" class="form-control" name="website_link"  placeholder="url" value="{{ old('website_link', $info->website_link ?? '') }}" maxlength="500">
                                         <span class="fa fa-link form-control-feedback"></span>
                                         <span class="text-danger">{{ $errors->first('website_link') }}</span>
                                     </div>
@@ -109,7 +109,7 @@
                                 <div class="col-md-4">
                                     <div class="form-group has-feedback">
                                         <label for="email">Email</label>
-                                        <input  type="email" class="form-control" name="email"  placeholder="email address" value="@if($info) {{ $info->email }} @endif" maxlength="255">
+                                        <input  type="email" class="form-control" name="email"  placeholder="email address" value="{{ old('email', $info->email ?? '') }}" maxlength="255">
                                         <span class="fa fa-envelope form-control-feedback"></span>
                                         <span class="text-danger">{{ $errors->first('email') }}</span>
                                     </div>
@@ -117,7 +117,7 @@
                                 <div class="col-md-4">
                                     <div class="form-group has-feedback">
                                         <label for="phone_no">Phone/Mobile No.<span class="text-danger">*</span></label>
-                                        <input  type="text" class="form-control" name="phone_no" required placeholder="phone or mobile number" value="@if($info) {{ $info->phone_no }}@endif" minlength="8" maxlength="255">
+                                        <input  type="text" class="form-control" name="phone_no" required placeholder="phone or mobile number" value="{{ old('phone_no', $info->phone_no ?? '') }}" minlength="8" maxlength="255">
                                         <span class="fa fa-phone form-control-feedback"></span>
                                         <span class="text-danger">{{ $errors->first('phone_no') }}</span>
                                     </div>
@@ -127,7 +127,7 @@
                                 <div class="col-md-4">
                                     <div class="form-group has-feedback">
                                         <label for="address">Address<span class="text-danger">*</span></label>
-                                        <textarea name="address" class="form-control" required maxlength="500" required>@if($info){{ $info->address }}@endif</textarea>
+                                        <textarea name="address" class="form-control" required maxlength="500" required>{{ old('address', $info->address ?? '') }}</textarea>
                                         <span class="fa fa-location-arrow form-control-feedback"></span>
                                         <span class="text-danger">{{ $errors->first('address') }}</span>
                                     </div>
@@ -252,7 +252,7 @@
                                 <div class="col-md-2">
                                     <div class="form-group has-feedback">
                                         <label for="morning_start">Morning Shift Start<span class="text-danger">*</span></label>
-                                        <input type='text' class="form-control time_picker"  readonly name="morning_start" placeholder="time" value="@if(isset($metas['shift_data'])){{$metas['shift_data']['Morning']['start']}}@else{{'12:00 am'}}@endif" required minlength="7" maxlength="8" />
+                                        <input type='text' class="form-control time_picker"  readonly name="morning_start" placeholder="time" value="{{ $metas['shift_data']['Morning']['start'] ?? '12:00 am' }}" required minlength="7" maxlength="8" />
                                         <span class="fa fa-clock-o form-control-feedback"></span>
                                         <span class="text-danger">{{ $errors->first('morning_start') }}</span>
                                     </div>
@@ -260,7 +260,7 @@
                                 <div class="col-md-2">
                                     <div class="form-group has-feedback">
                                         <label for="morning_end">Morning Shift End<span class="text-danger">*</span></label>
-                                        <input type='text' class="form-control time_picker"  readonly name="morning_end" placeholder="time" value="@if(isset($metas['shift_data'])){{$metas['shift_data']['Morning']['end']}}@else{{'12:00 am'}}@endif" required minlength="7" maxlength="8" />
+                                        <input type='text' class="form-control time_picker"  readonly name="morning_end" placeholder="time" value="{{ $metas['shift_data']['Morning']['end'] ?? '12:00 am' }}" required minlength="7" maxlength="8" />
                                         <span class="fa fa-clock-o form-control-feedback"></span>
                                         <span class="text-danger">{{ $errors->first('morning_end') }}</span>
                                     </div>
@@ -268,7 +268,7 @@
                                 <div class="col-md-2">
                                     <div class="form-group has-feedback">
                                         <label for="day_start">Day Shift Start<span class="text-danger">*</span></label>
-                                        <input type='text' class="form-control time_picker"  readonly name="day_start" placeholder="time" value="@if(isset($metas['shift_data'])){{$metas['shift_data']['Day']['start']}}@else{{'12:00 am'}}@endif" required minlength="7" maxlength="8" />
+                                        <input type='text' class="form-control time_picker"  readonly name="day_start" placeholder="time" value="{{ $metas['shift_data']['Day']['start'] ?? '12:00 am' }}" required minlength="7" maxlength="8" />
                                         <span class="fa fa-clock-o form-control-feedback"></span>
                                         <span class="text-danger">{{ $errors->first('day_start') }}</span>
                                     </div>
@@ -276,7 +276,7 @@
                                 <div class="col-md-2">
                                     <div class="form-group has-feedback">
                                         <label for="day_end">Day Shift End<span class="text-danger">*</span></label>
-                                        <input type='text' class="form-control time_picker"  readonly name="day_end" placeholder="time" value="@if(isset($metas['shift_data'])){{$metas['shift_data']['Day']['end']}}@else{{'12:00 am'}}@endif" required  minlength="7"  maxlength="8" />
+                                        <input type='text' class="form-control time_picker"  readonly name="day_end" placeholder="time" value="{{ $metas['shift_data']['Day']['end'] ?? '12:00 am' }}" required  minlength="7"  maxlength="8" />
                                         <span class="fa fa-clock-o form-control-feedback"></span>
                                         <span class="text-danger">{{ $errors->first('day_end') }}</span>
                                     </div>
@@ -284,7 +284,7 @@
                                 <div class="col-md-2">
                                     <div class="form-group has-feedback">
                                         <label for="evening_start">Evening Shift Start<span class="text-danger">*</span></label>
-                                        <input type='text' class="form-control time_picker"  readonly name="evening_start" placeholder="time" value="@if(isset($metas['shift_data'])){{$metas['shift_data']['Evening']['start']}}@else{{'12:00 am'}}@endif" required   minlength="7" maxlength="8" />
+                                        <input type='text' class="form-control time_picker"  readonly name="evening_start" placeholder="time" value="{{ $metas['shift_data']['Evening']['start'] ?? '12:00 am' }}" required   minlength="7" maxlength="8" />
                                         <span class="fa fa-clock-o form-control-feedback"></span>
                                         <span class="text-danger">{{ $errors->first('evening_start') }}</span>
                                     </div>
@@ -292,7 +292,7 @@
                                 <div class="col-md-2">
                                     <div class="form-group has-feedback">
                                         <label for="evening_end">Evening Shift End<span class="text-danger">*</span></label>
-                                        <input type='text' class="form-control time_picker" readonly  autocomplete="off" name="evening_end" placeholder="time" value="@if(isset($metas['shift_data'])){{$metas['shift_data']['Evening']['end']}}@else{{'12:00 am'}}@endif" required  minlength="7"  maxlength="8" />
+                                        <input type='text' class="form-control time_picker" readonly  autocomplete="off" name="evening_end" placeholder="time" value="{{ $metas['shift_data']['Evening']['end'] ?? '12:00 am' }}" required  minlength="7"  maxlength="8" />
                                         <span class="fa fa-clock-o form-control-feedback"></span>
                                         <span class="text-danger">{{ $errors->first('evening_end') }}</span>
                                     </div>
