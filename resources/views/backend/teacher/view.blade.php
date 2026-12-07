@@ -166,13 +166,13 @@
                                                     <label for="">Join Date</label>
                                                 </div>
                                                 <div class="col-md-3">
-                                                    <p for="">: {{$teacher->joining_date->format('d/m/Y')}}</p>
+                                                    <p for="">: {{ \App\Http\Helpers\CalendarHelper::formatDual($teacher->joining_date) }}</p>
                                                 </div>
                                                 <div class="col-md-3">
                                                     <label for="">Leave Date</label>
                                                 </div>
                                                 <div class="col-md-3">
-                                                    <p for="">: {{$teacher->leave_date->format('d/m/Y')}}</p>
+                                                    <p for="">: {{ \App\Http\Helpers\CalendarHelper::formatDual($teacher->leave_date) }}</p>
                                                 </div>
                                             </div>
                                             <div class="row">
@@ -189,7 +189,7 @@
                                                     <label for="">Join Date</label>
                                                 </div>
                                                 <div class="col-md-3">
-                                                    <p for="">: {{$teacher->joining_date->format('d/m/Y')}}</p>
+                                                    <p for="">: {{ \App\Http\Helpers\CalendarHelper::formatDual($teacher->joining_date) }}</p>
                                                 </div>
                                                 <div class="col-md-3">
                                                     <label for="">Username</label>

@@ -83,8 +83,8 @@
                                         <td>{{$attendance->student->name}}</td>
                                         <td>{{$attendance->regi_no}}</td>
                                         <td>{{$attendance->roll_no}}</td>
-                                        <td>{{$attendance->attendanceSingleDay->in_time->format('d/m/Y h:i a')}}</td>
-                                        <td>{{$attendance->attendanceSingleDay->out_time->format('d/m/Y h:i a')}}</td>
+                                        <td>{{ \App\Http\Helpers\CalendarHelper::formatDual($attendance->attendanceSingleDay->in_time) }} {{$attendance->attendanceSingleDay->in_time->format('h:i a')}}</td>
+                                        <td>{{ \App\Http\Helpers\CalendarHelper::formatDual($attendance->attendanceSingleDay->out_time) }} {{$attendance->attendanceSingleDay->out_time->format('h:i a')}}</td>
                                         <td>{{date('H\H i\M',strtotime($attendance->attendanceSingleDay->staying_hour))}}</td>
                                         <td>
                                             <!-- todo: have problem in mobile device -->

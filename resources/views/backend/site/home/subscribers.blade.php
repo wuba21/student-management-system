@@ -44,7 +44,7 @@
                             @foreach($subscribers as $sub)
                                 <tr>
                                     <td>{{ $sub->meta_value }}</td>
-                                    <td> {{ $sub->created_at->format('j M, Y h:m:s a') }}</td>
+                                    <td> {{ \App\Http\Helpers\CalendarHelper::formatDual($sub->created_at) }} {{ $sub->created_at->format('h:i:s a') }}</td>
 
                                 </tr>
                             @endforeach

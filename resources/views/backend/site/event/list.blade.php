@@ -52,7 +52,7 @@
                                 <tr>
                                     
                                     <td>{{ $event->title }}</td>
-                                    <td> {{ $event->event_time->format('d/m/Y h:i a') }}</td>
+                                    <td> {{ \App\Http\Helpers\CalendarHelper::formatDual($event->event_time) }} {{ $event->event_time->format('h:i a') }}</td>
                                     <td> {{ $event->tags }}</td>
                                     <td>
                                         <div class="btn-group">

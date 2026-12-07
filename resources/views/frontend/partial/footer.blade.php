@@ -32,7 +32,7 @@
 							<div>
 								<sub>{{$event->event_time->format('h:i a')}}</sub>
 							</div>
-							<div>{{$event->event_time->format('d.m.y')}}</div>
+							<div>{{ \App\Http\Helpers\CalendarHelper::formatDual($event->event_time) }}</div>
 						</div>
 
 					</article>

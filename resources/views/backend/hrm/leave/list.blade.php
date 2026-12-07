@@ -95,7 +95,7 @@
                                         </td>
                                         <td>{{ $leave->employee->name }}</td>
                                         <td>{{ $leave->leave_type }}</td>
-                                        <td>{{ $leave->leave_date->format('d/m/Y') }}</td>
+                                        <td>{{ \App\Http\Helpers\CalendarHelper::formatDual($leave->leave_date) }}</td>
                                         <td>
                                             @if($leave->document)
                                                 <a target="_blank" href="{{asset('storage/leave/'.$leave->document)}}" class="btn btn-link"> <i class="fa fa-2x fa-download"></i></a>

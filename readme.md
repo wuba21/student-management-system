@@ -1,18 +1,17 @@
-## Tinishu Metti School
+## TINISHU METTI HIGH SCHOOL
 
 [![license](https://img.shields.io/badge/license-AGPL-blue.svg)](https://www.gnu.org/licenses/agpl-3.0)
 [![php](https://img.shields.io/badge/php-7.2-brightgreen.svg?logo=php)](https://www.php.net)
 [![laravel](https://img.shields.io/badge/laravel-6.x-orange.svg?logo=laravel)](https://laravel.com)
 
-> **Tinishu Metti School** — *Learn | Grow | Shine* (Est. 2023)
+> **TINISHU METTI HIGH SCHOOL** — *Learn | Grow | Shine* (Est. 2023)
 
-School Management System for **Tinishu Metti School** ([https://tinishumettischool.com](https://tinishumettischool.com)), built with Laravel.
+School Management System for **TINISHU METTI HIGH SCHOOL** ([https://tinishumettischool.com](https://tinishumettischool.com)), built with Laravel and hosted at [https://github.com/wuba21/student-management-system](https://github.com/wuba21/student-management-system).
 
 ## Index
 
 - [Have a Query?](#have-a-query)
 - [Demo](#demo)
-  - [Enterprise Edition (EE)](#enterprise-edition)
 - [Features](#features)
 - [Installation](#installation)
   - [Installing dependencies](#installing-dependencies)
@@ -44,7 +43,7 @@ School Management System for **Tinishu Metti School** ([https://tinishumettischo
 - Website: [https://tinishumettischool.com](https://tinishumettischool.com)
 - App login: [https://tinishumettischool.com/login](https://tinishumettischool.com/login)
 
-  Initial accounts (`tms_superadmin` / `wubante92@gmail.com` and `tms_admin` / `admin@mettihighschool.com`) are created during seeding with randomly generated passwords printed once to the setup console (or overridden via `SEED_*` environment variables). Change passwords immediately after first login.
+  Initial accounts (`tms_superadmin` / `wubante92@gmail.com` and `tms_admin` / `admin@tinishumettischool.com`) are created during seeding with randomly generated passwords printed once to the setup console (or overridden via `SEED_*` environment variables). Change passwords immediately after first login.
 
 ## Features
 
@@ -115,7 +114,7 @@ School Management System for **Tinishu Metti School** ([https://tinishumettischo
 - Ctype PHP Extension
 - JSON PHP Extension
 - MySQL >= 5.6 `OR` MariaDB >= 10.1
-- [hrshadhin/laravel-userstamps](https://github.com/hrshadhin/laravel-userstamps.git) [**Already Installed**]
+- `laravel-userstamps` Eloquent package [**Installed via Composer**]
 - NodeJS, npm, webpack
 
 #### Download and setup
@@ -208,7 +207,7 @@ School Management System for **Tinishu Metti School** ([https://tinishumettischo
 
 [:arrow_up: Back to top](#index)
 
-- [http://ug.cloudschoolbd.com](http://ug.cloudschoolbd.com)
+- [https://github.com/wuba21/student-management-system](https://github.com/wuba21/student-management-system)
 
 ## Timeline
 
@@ -218,14 +217,13 @@ School Management System for **Tinishu Metti School** ([https://tinishumettischo
 
 [:arrow_up: Back to top](#index)
 
-- ![Dashboard](../assets/screenshots/ce/dashboard.png?raw=true)
-- **[More...](../assets/screenshots/ce/showme.md)**
+- ![Dashboard](screenshot/ce/dashboard.png)
 
 ## Contributing
 
 [:arrow_up: Back to top](#index)
 
-Don't be shy to make some PR's here :smile:
+Contributions and pull requests are welcome at [wuba21/student-management-system](https://github.com/wuba21/student-management-system)!
 
 #### To-do
 
@@ -234,15 +232,9 @@ Don't be shy to make some PR's here :smile:
 - [ ] Add new UI theme version **AdminLTE**
 - [ ] Update Jquery with datetime picker library
 
-#### Contributers
+#### Maintainer
 
-A big shout out to all the contributers, more specifically to these guys
-
-- [H.R. Shadhin](https://github.com/hrshadhin)
-- [Ashutosh Das](https://github.com/pyprism)
-- [order4adwriter](https://github.com/order4adwriter)
-- [Zahid Irfan](https://github.com/zahidirfan)
-- [Oshane Bailey](https://github.com/b4oshany)
+- [wuba21](https://github.com/wuba21) — [https://github.com/wuba21/student-management-system](https://github.com/wuba21/student-management-system)
 
 ## Issues
 
@@ -250,13 +242,13 @@ A big shout out to all the contributers, more specifically to these guys
 
 - If you faced any problems, first check previous issue list. If doesn't exists then create a new one.
 - You can report the bugs at the [issue tracker](https://github.com/wuba21/student-management-system/issues)
-- If you discover a security vulnerability within the application, please send an e-mail to [tininshumettischool@gmail.com](mailto:tininshumettischool@gmail.com). All security vulnerabilities will be promptly addressed.
+- If you discover a security vulnerability within the application, please send an e-mail to [wubante92@gmail.com](mailto:wubante92@gmail.com). All security vulnerabilities will be promptly addressed.
 
 ## License
 
 [:arrow_up: Back to top](#index)
 
-Copyright (c) the respective developers and maintainers, as shown by the AUTHORS file.
+Copyright (c) **TINISHU METTI HIGH SCHOOL**.
 
 This program is free software: you can redistribute it and/or modify
 it under the terms of the GNU Affero General Public License as published

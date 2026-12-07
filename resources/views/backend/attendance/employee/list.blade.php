@@ -71,8 +71,8 @@
                                         <td>{{$attendance->employee->name}}</td>
                                         <td>{{$attendance->employee->id_card}}</td>
                                         <td>{{$attendance->employee->designation}}</td>
-                                        <td>{{$attendance->in_time->format('d/m/y h:i a')}}</td>
-                                        <td>{{$attendance->out_time->format('d/m/y h:i a')}}</td>
+                                        <td>{{ \App\Http\Helpers\CalendarHelper::formatDual($attendance->in_time) }} {{$attendance->in_time->format('h:i a')}}</td>
+                                        <td>{{ \App\Http\Helpers\CalendarHelper::formatDual($attendance->out_time) }} {{$attendance->out_time->format('h:i a')}}</td>
                                         <td>{{date('H\H i\M',strtotime($attendance->working_hour))}}</td>
                                         <td>
                                             <!-- todo: have problem in mobile device -->

@@ -13,7 +13,7 @@ return [
     |
     */
 
-    'name' => env('APP_NAME', 'Tinishu Metti School'),
+    'name' => env('APP_NAME', 'TINISHU METTI HIGH SCHOOL'),
 
     /*
     |--------------------------------------------------------------------------
@@ -52,7 +52,7 @@ return [
     |
     */
 
-    'url' => env('APP_URL', 'https://mettihighschool.com'),
+    'url' => env('APP_URL', 'https://tinishumettischool.com'),
 
     /*
     |--------------------------------------------------------------------------
@@ -65,7 +65,7 @@ return [
     |
     */
 
-    'timezone' => env('APP_TIMEZONE', 'Asia/Dhaka'),
+    'timezone' => env('APP_TIMEZONE', 'Africa/Addis_Ababa'),
 
     /*
     |--------------------------------------------------------------------------

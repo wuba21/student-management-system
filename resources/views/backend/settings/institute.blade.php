@@ -39,7 +39,7 @@
                                 <div class="col-md-4">
                                     <div class="form-group has-feedback">
                                         <label for="name">Institute Name<span class="text-danger">*</span></label>
-                                        <input autofocus type="text" name="name" class="form-control" placeholder="Tinishu Metti School" value="@if($info){{ $info->name }}@endif" maxlength="255" required />
+                                        <input autofocus type="text" name="name" class="form-control" placeholder="TINISHU METTI HIGH SCHOOL" value="@if($info){{ $info->name }}@endif" maxlength="255" required />
                                         <span class="fa fa-info form-control-feedback"></span>
                                         <span class="text-danger">{{ $errors->first('name') }}</span>
                                     </div>
@@ -47,7 +47,7 @@
                                 <div class="col-md-4">
                                     <div class="form-group has-feedback">
                                         <label for="short_name">Institute Short Name<span class="text-danger">*</span></label>
-                                        <input type="text" name="short_name" class="form-control" placeholder="TMS" value="@if($info){{ $info->short_name }}@endif" minlength="3" maxlength="255" required />
+                                        <input type="text" name="short_name" class="form-control" placeholder="METTI" value="@if($info){{ $info->short_name }}@endif" minlength="3" maxlength="255" required />
                                         <span class="fa fa-info form-control-feedback"></span>
                                         <span class="text-danger">{{ $errors->first('short_name') }}</span>
                                     </div>

@@ -67,7 +67,7 @@ class AppHelper
 
     const LANGUEAGES = [
         'en' => 'English',
-        'bn' => 'Bangla',
+        'am' => 'አማርኛ',
     ];
     const USER_ADMIN = 1;
     const USER_TEACHER = 2;

@@ -36,16 +36,16 @@
             </a>
         </div>
         <div class="login-box-body">
-            <p class="login-box-msg text-danger">Use your username and password to Login</p>
+            <p class="login-box-msg text-danger">@lang('backend.login_prompt')</p>
             <form novalidate id="loginForm" action="{{URL::Route('login')}}" method="post" enctype="multipart/form-data">
                 @csrf
                 <div class="form-group has-feedback">
-                    <input autofocus type="text" class="form-control" name="username" placeholder="username" required minlength="5" maxlength="255">
+                    <input autofocus type="text" class="form-control" name="username" placeholder="@lang('backend.username')" required minlength="5" maxlength="255">
                     <span class="glyphicon glyphicon-user form-control-feedback"></span>
                     <span class="text-danger">{{ $errors->first('username') }}</span>
                 </div>
                 <div class="form-group has-feedback">
-                    <input type="password" class="form-control" name="password" placeholder="Password" required minlength="6" maxlength="255">
+                    <input type="password" class="form-control" name="password" placeholder="@lang('backend.password')" required minlength="6" maxlength="255">
                     <span class="glyphicon glyphicon-lock form-control-feedback"></span>
                     <span class="text-danger">{{ $errors->first('password') }}</span>
 
@@ -55,18 +55,18 @@
                     <div class="col-xs-6">
                         <div class="checkbox icheck">
                             <label>
-                                <input name="remember" type="checkbox"> Remember Me
+                                <input name="remember" type="checkbox"> @lang('backend.remember_me')
                             </label>
                         </div>
                     </div>
                     <!-- /.col -->
                     <div class="col-xs-6">
-                        <a href="{{URL::Route('forgot')}}" class="forgot-link">Forgot Password</a>
+                        <a href="{{URL::Route('forgot')}}" class="forgot-link">@lang('backend.forgot_password')</a>
                     </div>
                     <!-- /.col -->
                 </div>
                 <br>
-                <button type="submit" class="btn btn-lg btn-block btn-flat login-button">SIGN IN</button>
+                <button type="submit" class="btn btn-lg btn-block btn-flat login-button">@lang('backend.sign_in')</button>
             </form>
 
 

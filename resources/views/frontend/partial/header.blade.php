@@ -38,11 +38,11 @@
 					</div>
 
 					<div class="cws_lang_links">
-						<a href="{{route('setLocale','bn')}}" class="cws_lang_link" title="বাংলা">
-							<i class="lang-icon flag-icon flag-icon-bd"></i>
+						<a href="{{route('setLocale','am')}}" class="cws_lang_link" title="አማርኛ">
+							<span class="lang-icon">አማ</span>
 						</a>
 						<a href="{{route('setLocale','en')}}" class="cws_lang_link" title="English">
-							<i class="lang-icon flag-icon flag-icon-gb"></i>
+							<span class="lang-icon">EN</span>
 						</a>
 						{{--<a href="/in" class="cws_lang_link" title="Hindi">--}}
 							{{--<i class="lang-icon flag-icon flag-icon-in"></i>--}}

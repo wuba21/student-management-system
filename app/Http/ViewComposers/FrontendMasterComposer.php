@@ -18,9 +18,9 @@ class FrontendMasterComposer
         $siteInfo = [
             'address' => isset($metas['contact_address']) ? $metas['contact_address'] : '',
             'phone' => isset($metas['contact_phone']) ? $metas['contact_phone'] : '',
-            'email' => isset($metas['contact_email']) ? $metas['contact_email'] : 'tininshumettischool@gmail.com',
-            'name' => 'Tinishu Metti School',
-            'short_name' => 'Tinishu Metti',
+            'email' => isset($metas['contact_email']) ? $metas['contact_email'] : 'wubante92@gmail.com',
+            'name' => 'TINISHU METTI HIGH SCHOOL',
+            'short_name' => 'METTI',
             'logo' => '',
             'logo2x' => '',
             'favicon' => '',
@@ -34,8 +34,8 @@ class FrontendMasterComposer
         $info = null;
         if($settings){
             $info = json_decode($settings->meta_value);
-            $siteInfo['name'] = $info->name ?: 'Tinishu Metti School';
-            $siteInfo['short_name'] = $info->short_name ?: 'Tinishu Metti';
+            $siteInfo['name'] = $info->name ?: 'TINISHU METTI HIGH SCHOOL';
+            $siteInfo['short_name'] = $info->short_name ?: 'METTI';
             $siteInfo['logo'] = $info->logo ?? null;
             $siteInfo['logo2x'] = $info->logo2x ?? null;
             $siteInfo['favicon'] = $info->favicon ?? null;
@@ -46,7 +46,7 @@ class FrontendMasterComposer
         }
 
 
-        $view->with('maintainer', 'Tinishu Metti School');
+        $view->with('maintainer', 'TINISHU METTI HIGH SCHOOL');
         $view->with('maintainer_url', 'https://tinishumettischool.com');
         $view->with('siteInfo', $siteInfo);
         $view->with('event', $upComingEvent);

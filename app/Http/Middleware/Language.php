@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Http\Helpers\AppHelper;
 use Closure;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Session;
@@ -17,11 +18,14 @@ class Language
      */
     public function handle($request, Closure $next)
     {
-        $locale = Session::get('user_locale');
-        if(!$locale){
+        $settings = AppHelper::getAppSettings(null, true);
+        $defaultLocale = $settings['language'] ?? config('app.locale');
+        $locale = Session::get('user_locale', $defaultLocale);
+
+        if (!array_key_exists($locale, AppHelper::LANGUEAGES)) {
             $locale = config('app.locale');
         }
-//        Carbon::setLocale($locale);
+
         //set user wise locale
         App::setLocale($locale);
 

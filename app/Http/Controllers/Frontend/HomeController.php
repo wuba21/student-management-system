@@ -186,7 +186,7 @@ class HomeController extends Controller
             //now send mail
             $data = [
                 'from' =>  $request->get('email'),
-                'to'  => env('MAIL_RECEIVER','tininshumettischool@gmail.com'),
+                'to'  => env('MAIL_RECEIVER','wubante92@gmail.com'),
                 'subject' => "[".$request->get('name')."]".$request->get('subject'),
                 'body' => $request->get('message')
             ];

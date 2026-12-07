@@ -49,17 +49,14 @@
           @if($show_language)
         <li class="dropdown lang-menu">
             <a href="#" class="dropdown-toggle" data-toggle="dropdown">
-                <img class="language-img" src="{{ asset('images/lang/'.$locale.'.png') }}">
-                <span class="label label-warning">2</span>
+                <span class="language-img">{{ strtoupper($locale) }}</span>
+                <span class="label label-warning">{{ count($languages) }}</span>
             </a>
             <ul class="dropdown-menu">
-                <li class="header"> Language</li>
+                <li class="header">@lang('backend.language')</li>
                 @foreach($languages as $key => $lang)
-                <li class="language" id="bangla">
-                    <a href="#">
-                        <div class="pull-left">
-                            <img src="{{ asset('images/lang/'.$key.'.png') }}">
-                        </div>
+                <li class="language" id="language-{{$key}}">
+                    <a href="{{ route('setLocale', $key) }}">
                         <h4>
                             {{$lang}} @if($locale == $key) <i class="glyphicon glyphicon-ok green pull-right"></i> @endif
                         </h4>
@@ -83,13 +80,13 @@
             <div class="col-xs-6 text-center">
                 <a href="{{ URL::route('profile') }}">
                     <div><i class="fa fa-briefcase"></i></div>
-                    Profile
+                    @lang('backend.profile')
                 </a>
             </div>
             <div class="col-xs-6 text-center password">
                 <a href="{{ URL::route('change_password') }}">
                     <div><i class="fa fa-lock"></i></div>
-                   Password
+                   @lang('backend.password')
                 </a>
             </div>
         </li>
@@ -99,13 +96,13 @@
             <div class="col-xs-6 text-center">
                 <a href="{{ URL::route('logout') }}">
                     <div><i class="fa fa-power-off"></i></div>
-                    Log out
+                    @lang('backend.log_out')
                 </a>
             </div>
             <div class="col-xs-6 text-center password">
                 <a href="{{ URL::route('lockscreen') }}">
                     <div><i class="fa fa-eye-slash"></i></div>
-                    Lock Screen
+                    @lang('backend.lock_screen')
                 </a>
             </div>
         </li>

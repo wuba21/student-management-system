@@ -137,8 +137,8 @@ class DemoSiteDataSeeder extends Seeder
         copy($originFilePath.$fileName, $destinationPath.$fileName);
         $data['favicon'] = $fileName;
 
-        $data['name'] = 'Tinishu Metti School';
-        $data['short_name'] = 'Tinishu Metti';
+        $data['name'] = 'TINISHU METTI HIGH SCHOOL';
+        $data['short_name'] = 'METTI';
         $data['facebook'] = '#';
         $data['instagram'] = '#';
         $data['twitter'] = '#';
@@ -197,19 +197,19 @@ class DemoSiteDataSeeder extends Seeder
         //now crate or update model
         SiteMeta::updateOrCreate(
             ['meta_key' => 'contact_address'],
-            [ 'meta_value' => 'Dhaka-1207']
+            [ 'meta_value' => 'Addis Ababa, Ethiopia']
         );
         SiteMeta::updateOrCreate(
             ['meta_key' => 'contact_phone'],
-            [ 'meta_value' => '+880258685']
+            [ 'meta_value' => '+25111xxxxxxx']
         );
         SiteMeta::updateOrCreate(
             ['meta_key' => 'contact_email'],
-            [ 'meta_value' => 'tininshumettischool@gmail.com']
+            [ 'meta_value' => 'wubante92@gmail.com']
         );
         SiteMeta::updateOrCreate(
             ['meta_key' => 'contact_latlong'],
-            [ 'meta_value' => '23.7340076,90.3841824']
+            [ 'meta_value' => '9.0320,38.7469']
         );
     }
     private function galleryData()

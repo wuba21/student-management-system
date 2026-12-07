@@ -1,10 +1,11 @@
 {
-    "name": "hrshadhin/school-management-system",
+    "name": "wuba21/student-management-system",
     "version": "3.0.0",
-    "description": "Tinishu Metti School Management System built with Laravel",
+    "description": "TINISHU METTI HIGH SCHOOL Management System built with Laravel",
     "keywords": [
         "School",
-        "Tinishu Metti School",
+        "TINISHU METTI HIGH SCHOOL",
+        "METTI",
         "College",
         "Management",
         "Web",
@@ -23,19 +24,13 @@
     "license": "AGPL-3.0-or-later",
     "authors": [
         {
-            "name": "H.R.Shadhin",
-            "email": "dev@hrshadhin.me",
-            "homepage": "http://hrshadhin.me",
-            "role": "Original Author"
-        },
-        {
-            "name": "Tinishu Metti School",
+            "name": "wuba21",
             "email": "wubante92@gmail.com",
-            "homepage": "https://mettihighschool.com",
+            "homepage": "https://github.com/wuba21/student-management-system",
             "role": "Maintainer"
         }
     ],
-    "homepage": "https://mettihighschool.com",
+    "homepage": "https://github.com/wuba21/student-management-system",
     "readme": "./readme.md",
     "time": "2016-02-14",
     "support": {

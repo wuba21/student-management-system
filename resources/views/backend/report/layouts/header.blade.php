@@ -24,7 +24,7 @@
                 <h5 class="report-subtitle">{!! $reportSubTitle !!}</h5>
                 @endif
             </div>
-            @if($showDate)<small class="print-date">Print Date: {{date('d/m/Y')}}</small>@endif
+            @if($showDate)<small class="print-date">Print Date: {{ \App\Http\Helpers\CalendarHelper::formatDual(now()) }}</small>@endif
         </div>
     </div>
 </div>

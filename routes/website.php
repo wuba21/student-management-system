@@ -32,6 +32,10 @@ Route::group(
 
 //change website locale
 Route::get('/set-locale/{lang}', function ($lang) {
+    if (!array_key_exists($lang, \App\Http\Helpers\AppHelper::LANGUEAGES)) {
+        abort(404);
+    }
+
     //set user wanted locale to session
     Session::put('user_locale', $lang);
     return redirect()->back();

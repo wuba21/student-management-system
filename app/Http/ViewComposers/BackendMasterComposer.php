@@ -18,18 +18,15 @@ class BackendMasterComposer
         if (!isset($appSettings['frontend_website']) or $appSettings['frontend_website'] == '0') {
             $view->with('frontend_website', 0);
         }
-        if (!isset($appSettings['disable_language']) or $appSettings['disable_language'] == '1') {
+        if (isset($appSettings['disable_language']) && $appSettings['disable_language'] == '1') {
             $view->with('show_language', 0);
         }
 
-        $view->with('locale', 'en');
-        if (isset($appSettings['language']) && $appSettings['language'] != '') {
-            $view->with('locale', $appSettings['language']);
-        }
+        $view->with('locale', app()->getLocale());
 
 
-        $view->with('maintainer', 'CloudSchool');
-        $view->with('maintainer_url', 'http://cloudschoolbd.com');
+        $view->with('maintainer', 'CloudSchool (original developer); Tinishu Metti School (maintainer)');
+        $view->with('maintainer_url', 'https://tinishumettischool.com');
         $view->with('majorVersion', '3');
         $view->with('minorVersion', '0');
         $view->with('patchVersion', '1');

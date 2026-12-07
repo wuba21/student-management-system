@@ -13,6 +13,7 @@ webpack.frontend.mix.js linguist-vendored
 
 # These files are text and should be normalized (Convert crlf => lf)
 *.php text
+resources/views/backend/partial/footer.blade.php text eol=lf
 
 # These files are binary and should be left untouched
 # (binary is a macro for -text -diff)

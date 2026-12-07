@@ -199,13 +199,13 @@ class DemoAppDataSeeder extends Seeder
         $data['favicon'] = $fileName;
 
 
-        $data['name'] = 'Tinishu Metti School';
-        $data['short_name'] = 'TMS';
+        $data['name'] = 'TINISHU METTI HIGH SCHOOL';
+        $data['short_name'] = 'METTI';
         $data['establish'] = '2023';
         $data['website_link'] = 'https://tinishumettischool.com';
-        $data['email'] = 'tininshumettischool@gmail.com';
-        $data['phone_no'] = '+8801xxxxxxxxx';
-        $data['address'] = 'Dhanmondi, Dhaka-1207';
+        $data['email'] = 'wubante92@gmail.com';
+        $data['phone_no'] = '+2519xxxxxxxx';
+        $data['address'] = 'Addis Ababa, Ethiopia';
 
         $created_by = 1;
         $created_at = Carbon::now(env('APP_TIMEZONE','Asia/Dhaka'));

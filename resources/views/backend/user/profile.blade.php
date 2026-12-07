@@ -60,7 +60,7 @@
                         <hr>
 
                         <strong><i class="fa fa-clock-o margin-r-5"></i>Created At</strong>
-                        <p class="text-muted">{{date('F j,Y', strtotime($user->created_at))}}</p>
+                        <p class="text-muted">{{ \App\Http\Helpers\CalendarHelper::formatDual($user->created_at) }}</p>
                         <a href="#" class="btn btn-primary btn-block btnUpdate"><b>Update</b></a>
                     </div>
                     <!-- /.box-body -->

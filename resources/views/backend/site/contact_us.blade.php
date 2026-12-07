@@ -44,20 +44,20 @@
                             </div>
                             <div class="form-group has-feedback">
                                 <label for="phone_no">Phone/Mobile number<span class="text-danger">*</span></label>
-                                <input type="text" name="phone_no" class="form-control" placeholder="+8801554000707,+8802458" value="@if($phone){{ $phone->meta_value }}@endif" maxlength="255" required />
+                                <input type="text" name="phone_no" class="form-control" placeholder="+2519xxxxxxxx" value="@if($phone){{ $phone->meta_value }}@endif" maxlength="255" required />
                                 <span class="glyphicon glyphicon-info form-control-feedback"></span>
                                 <span class="text-danger">{{ $errors->first('phone_no') }}</span>
                             </div>
 
                             <div class="form-group has-feedback">
                                 <label for="email">Email<span class="text-danger">*</span></label>
-                                <input type="email" name="email" class="form-control" placeholder="tininshumettischool@gmail.com" value="@if($email){{ $email->meta_value }}@endif" maxlength="255" required />
+                                <input type="email" name="email" class="form-control" placeholder="wubante92@gmail.com" value="@if($email){{ $email->meta_value }}@endif" maxlength="255" required />
                                 <span class="glyphicon glyphicon-info form-control-feedback"></span>
                                 <span class="text-danger">{{ $errors->first('email') }}</span>
                             </div>
                             <div class="form-group has-feedback">
                                 <label for="latlong">Location(latitude and longitude)<span class="text-danger">*</span></label>
-                                <input type="text" name="latlong" class="form-control" placeholder="23.7340076,90.3841824" value="@if($latlong){{ $latlong->meta_value }}@endif" maxlength="255" required />
+                                <input type="text" name="latlong" class="form-control" placeholder="9.0320,38.7469" value="@if($latlong){{ $latlong->meta_value }}@endif" maxlength="255" required />
                                 <span class="glyphicon glyphicon-info form-control-feedback"></span>
                                 <span class="text-danger">{{ $errors->first('latlong') }}</span>
                             </div>

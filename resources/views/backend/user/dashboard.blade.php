@@ -42,7 +42,7 @@
                             <div class="inner ">
                                 <h3 class="text-white">{{$students}} </h3>
                                 <p class="text-white">
-                                    Student </p>
+                                    @lang('backend.student') </p>
                             </div>
                         </a>
                     </div>
@@ -58,7 +58,7 @@
                                 <h3 class="text-white">
                                     {{$teachers}} </h3>
                                 <p class="text-white">
-                                    Teacher </p>
+                                    @lang('backend.teachers') </p>
                             </div>
                         </a>
                     </div>
@@ -73,7 +73,7 @@
                                 <h3 class="text-white">
                                     {{$employee}} </h3>
                                 <p class="text-white">
-                                    Employee </p>
+                                    @lang('backend.employee') </p>
                             </div>
                         </a>
                     </div>
@@ -89,7 +89,7 @@
                                 <h3 class="text-white">
                                     {{$subjects}} </h3>
                                 <p class="text-white">
-                                    Subject </p>
+                                    @lang('backend.subject') </p>
                             </div>
                         </a>
                     </div>
@@ -111,7 +111,7 @@
             <div class="col-md-12">
                 <div class="box box-info">
                     <div class="box-header with-border x_title">
-                        <h3>Students Today's Attendance</h3>
+                        <h3>@lang('backend.today_attendance')</h3>
                         <div class="box-tools pull-right">
                             <button type="button" class="btn btn-box-tool" data-widget="collapse"><i class="fa fa-minus"></i>
                             </button>
@@ -131,7 +131,7 @@
             <div class="row">
                 <div class="col-md-3 col-md-offset-4">
                 <div class="callout callout-success text-center">
-                    <h3>Welcome to Tinishu Metti School</h3>
+                    <h3>@lang('backend.welcome', ['school' => config('app.name')])</h3>
                     <p>Learn | Grow | Shine</p>
                 </div>
                 </div>

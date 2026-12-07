@@ -54,8 +54,8 @@
                                         {{$loop->iteration}}
                                     </td>
                                     <td>{{ $year->title }}</td>
-                                    <td> {{ $year->start_date->format('d/m/Y') }}</td>
-                                    <td> {{ $year->end_date->format('d/m/Y') }}</td>
+                                    <td> {{ \App\Http\Helpers\CalendarHelper::formatDual($year->start_date) }}</td>
+                                    <td> {{ \App\Http\Helpers\CalendarHelper::formatDual($year->end_date) }}</td>
                                     <td>
                                         <!-- todo: have problem in mobile device -->
                                         <input class="statusChange" type="checkbox" data-pk="{{$year->id}}" @if($year->status) checked @endif data-toggle="toggle" data-on="<i class='fa fa-check-circle'></i>" data-off="<i class='fa fa-ban'></i>" data-onstyle="success" data-offstyle="danger">

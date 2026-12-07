@@ -32,7 +32,7 @@
 								</div>
 								<div class="post-info-main">
 									<div class="event-info">
-										{{$event->event_time->format('d M,Y')}}
+										{{ \App\Http\Helpers\CalendarHelper::formatDual($event->event_time) }}
 									</div>
 								</div>
 

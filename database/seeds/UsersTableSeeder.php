@@ -22,12 +22,12 @@ class UsersTableSeeder extends Seeder
         $superPassword = env('SEED_SUPERADMIN_PASSWORD') ?: Str::random(16);
 
         $adminUsername = env('SEED_ADMIN_USERNAME', 'tms_admin');
-        $adminEmail = env('SEED_ADMIN_EMAIL', 'admin@mettihighschool.com');
+        $adminEmail = env('SEED_ADMIN_EMAIL', 'admin@tinishumettischool.com');
         $adminPassword = env('SEED_ADMIN_PASSWORD') ?: Str::random(16);
 
         $superAdmin = User::create(
             [
-                'name' => 'Tinishu Metti Super Admin',
+                'name' => 'Tinishu Metti High School Super Admin',
                 'username' => $superUsername,
                 'email' => $superEmail,
                 'password' => bcrypt($superPassword),
@@ -38,7 +38,7 @@ class UsersTableSeeder extends Seeder
 
         $user = User::create(
             [
-                'name' => 'Tinishu Metti Admin',
+                'name' => 'Tinishu Metti High School Admin',
                 'username' => $adminUsername,
                 'email' => $adminEmail,
                 'password' => bcrypt($adminPassword),
