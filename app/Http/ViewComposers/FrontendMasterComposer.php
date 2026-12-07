@@ -18,7 +18,7 @@ class FrontendMasterComposer
         $siteInfo = [
             'address' => isset($metas['contact_address']) ? $metas['contact_address'] : '',
             'phone' => isset($metas['contact_phone']) ? $metas['contact_phone'] : '',
-            'email' => isset($metas['contact_email']) ? $metas['contact_email'] : 'wubante92@gmail.com',
+            'email' => isset($metas['contact_email']) ? $metas['contact_email'] : 'tininshumettischool@gmail.com',
             'name' => 'Tinishu Metti School',
             'short_name' => 'Tinishu Metti',
             'logo' => '',
@@ -47,7 +47,7 @@ class FrontendMasterComposer
 
 
         $view->with('maintainer', 'Tinishu Metti School');
-        $view->with('maintainer_url', 'https://mettihighschool.com');
+        $view->with('maintainer_url', 'https://tinishumettischool.com');
         $view->with('siteInfo', $siteInfo);
         $view->with('event', $upComingEvent);
         $view->with('GA_TRACKING_ID', $GA_TRACKING_ID);

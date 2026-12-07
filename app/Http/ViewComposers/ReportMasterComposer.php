@@ -21,7 +21,7 @@ class ReportMasterComposer
         }
 
         $view->with('maintainer', 'Tinishu Metti School');
-        $view->with('maintainer_url', 'https://mettihighschool.com');
+        $view->with('maintainer_url', 'https://tinishumettischool.com');
         $view->with('majorVersion', '3');
         $view->with('minorVersion', '0');
         $view->with('patchVersion', '1');

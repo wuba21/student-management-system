@@ -6,7 +6,7 @@
 
 > **Tinishu Metti School** — *Learn | Grow | Shine* (Est. 2023)
 
-School Management System for **Tinishu Metti School** ([https://mettihighschool.com](https://mettihighschool.com)), built with Laravel.
+School Management System for **Tinishu Metti School** ([https://tinishumettischool.com](https://tinishumettischool.com)), built with Laravel.
 
 ## Index
 
@@ -31,9 +31,9 @@ School Management System for **Tinishu Metti School** ([https://mettihighschool.
 
 [:arrow_up: Back to top](#index)
 
-:mega: Website: [https://mettihighschool.com](https://mettihighschool.com)
+:mega: Website: [https://tinishumettischool.com](https://tinishumettischool.com)
 
-:mega: Send us an email: [wubante92@gmail.com](mailto:wubante92@gmail.com)
+:mega: Send us an email: [tininshumettischool@gmail.com](mailto:tininshumettischool@gmail.com)
 
 ## Demo
 
@@ -41,8 +41,8 @@ School Management System for **Tinishu Metti School** ([https://mettihighschool.
 
 #### Portal Access
 
-- Website: [https://mettihighschool.com](https://mettihighschool.com)
-- App login: [https://mettihighschool.com/login](https://mettihighschool.com/login)
+- Website: [https://tinishumettischool.com](https://tinishumettischool.com)
+- App login: [https://tinishumettischool.com/login](https://tinishumettischool.com/login)
 
   Initial accounts (`tms_superadmin` / `wubante92@gmail.com` and `tms_admin` / `admin@mettihighschool.com`) are created during seeding with randomly generated passwords printed once to the setup console (or overridden via `SEED_*` environment variables). Change passwords immediately after first login.
 
@@ -250,7 +250,7 @@ A big shout out to all the contributers, more specifically to these guys
 
 - If you faced any problems, first check previous issue list. If doesn't exists then create a new one.
 - You can report the bugs at the [issue tracker](https://github.com/wuba21/student-management-system/issues)
-- If you discover a security vulnerability within the application, please send an e-mail to [wubante92@gmail.com](mailto:wubante92@gmail.com). All security vulnerabilities will be promptly addressed.
+- If you discover a security vulnerability within the application, please send an e-mail to [tininshumettischool@gmail.com](mailto:tininshumettischool@gmail.com). All security vulnerabilities will be promptly addressed.
 
 ## License
 

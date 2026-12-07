@@ -202,8 +202,8 @@ class DemoAppDataSeeder extends Seeder
         $data['name'] = 'Tinishu Metti School';
         $data['short_name'] = 'TMS';
         $data['establish'] = '2023';
-        $data['website_link'] = 'https://mettihighschool.com';
-        $data['email'] = 'wubante92@gmail.com';
+        $data['website_link'] = 'https://tinishumettischool.com';
+        $data['email'] = 'tininshumettischool@gmail.com';
         $data['phone_no'] = '+8801xxxxxxxxx';
         $data['address'] = 'Dhanmondi, Dhaka-1207';
 

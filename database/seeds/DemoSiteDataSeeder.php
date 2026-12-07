@@ -205,7 +205,7 @@ class DemoSiteDataSeeder extends Seeder
         );
         SiteMeta::updateOrCreate(
             ['meta_key' => 'contact_email'],
-            [ 'meta_value' => 'wubante92@gmail.com']
+            [ 'meta_value' => 'tininshumettischool@gmail.com']
         );
         SiteMeta::updateOrCreate(
             ['meta_key' => 'contact_latlong'],
