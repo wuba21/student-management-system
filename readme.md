@@ -130,12 +130,12 @@ School Management System for **Tinishu Metti School** ([https://mettihighschool.
   ```
 
   ```
-  $ git clone https://github.com/hrshadhin/school-management-system.git cloudschool
+  $ git clone https://github.com/wuba21/student-management-system.git school-management-system
   ```
 
 - change directory
   ```
-  $ cd cloudschool
+  $ cd school-management-system
   ```
 - Copy sample `env` file and change configuration according to your need in ".env" file and create Database
   ```
@@ -154,10 +154,10 @@ School Management System for **Tinishu Metti School** ([https://mettihighschool.
   - Method 1: By one command
 
     ```
-    # setup cloudschool with out demo data
+    # setup Tinishu Metti School without demo data
     $ php artisan fresh-install
 
-    # setup cloudschool with demo data
+    # setup Tinishu Metti School with demo data
     $ php artisan fresh-install --with-data
      # OR
     $ php artisan fresh-install -d
@@ -202,10 +202,7 @@ School Management System for **Tinishu Metti School** ([https://mettihighschool.
 - Website: [http://localhost:8000](http://localhost:8000)
 - App login: [http://localhost:8000/login](http://localhost:8000/login)
 
-  | Username   | Password |
-  | ---------- | :------- |
-  | superadmin | super99  |
-  | admin      | demo123  |
+  Use the `tms_superadmin` or `tms_admin` credentials printed during `php artisan fresh-install` (or configured via `SEED_*` in `.env`).
 
 ## Documentation
 
@@ -252,8 +249,8 @@ A big shout out to all the contributers, more specifically to these guys
 [:arrow_up: Back to top](#index)
 
 - If you faced any problems, first check previous issue list. If doesn't exists then create a new one.
-- You can report the bugs at the [issue tracker](https://github.com/hrshadhin/school-management-system/issues)
-- If you discover a security vulnerability within CloudSchool app, please send an e-mail to [sos@cloudschoolbd.com](mailto:sos@cloudschoolbd.com). All security vulnerabilities will be promptly addressed.
+- You can report the bugs at the [issue tracker](https://github.com/wuba21/student-management-system/issues)
+- If you discover a security vulnerability within the application, please send an e-mail to [wubante92@gmail.com](mailto:wubante92@gmail.com). All security vulnerabilities will be promptly addressed.
 
 ## License
 
