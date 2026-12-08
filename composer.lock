@@ -11,12 +11,12 @@
             "version": "v2.2.3",
             "source": {
                 "type": "git",
-                "url": "https://github.com/igoshev/laravel-captcha.git",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "3854d9706d14dcf3fd20cdee786c58c9e59a47a1"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/igoshev/laravel-captcha/zipball/3854d9706d14dcf3fd20cdee786c58c9e59a47a1",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "3854d9706d14dcf3fd20cdee786c58c9e59a47a1",
                 "shasum": ""
             },
@@ -53,12 +53,12 @@
             ],
             "authors": [
                 {
-                    "name": "Dmitriy Igoshev",
-                    "email": "dmitry.igo@gmail.com"
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com"
                 }
             ],
             "description": "Captcha integration for Laravel",
-            "homepage": "https://github.com/igoshev/laravel-captcha",
+            "homepage": "https://github.com/wuba21/student-management-system",
             "keywords": [
                 "Laravel Captcha",
                 "captcha"
@@ -70,12 +70,12 @@
             "version": "v0.1.1",
             "source": {
                 "type": "git",
-                "url": "https://github.com/dnoegel/php-xdg-base-dir.git",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "8f8a6e48c5ecb0f991c2fdcf5f154a47d85f9ffd"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/dnoegel/php-xdg-base-dir/zipball/8f8a6e48c5ecb0f991c2fdcf5f154a47d85f9ffd",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "8f8a6e48c5ecb0f991c2fdcf5f154a47d85f9ffd",
                 "shasum": ""
             },
@@ -103,12 +103,12 @@
             "version": "2.0.3",
             "source": {
                 "type": "git",
-                "url": "https://github.com/doctrine/inflector.git",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "9cf661f4eb38f7c881cac67c75ea9b00bf97b210"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/doctrine/inflector/zipball/9cf661f4eb38f7c881cac67c75ea9b00bf97b210",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "9cf661f4eb38f7c881cac67c75ea9b00bf97b210",
                 "shasum": ""
             },
@@ -139,24 +139,24 @@
             ],
             "authors": [
                 {
-                    "name": "Guilherme Blanco",
-                    "email": "guilhermeblanco@gmail.com"
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com"
                 },
                 {
-                    "name": "Roman Borschel",
-                    "email": "roman@code-factory.org"
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com"
                 },
                 {
-                    "name": "Benjamin Eberlei",
-                    "email": "kontakt@beberlei.de"
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com"
                 },
                 {
-                    "name": "Jonathan Wage",
-                    "email": "jonwage@gmail.com"
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com"
                 },
                 {
-                    "name": "Johannes Schmitt",
-                    "email": "schmittjoh@gmail.com"
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com"
                 }
             ],
             "description": "PHP Doctrine Inflector is a small library that can perform string manipulations with regard to upper/lowercase and singular/plural forms of words.",
@@ -194,12 +194,12 @@
             "version": "1.2.1",
             "source": {
                 "type": "git",
-                "url": "https://github.com/doctrine/lexer.git",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "e864bbf5904cb8f5bb334f99209b48018522f042"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/doctrine/lexer/zipball/e864bbf5904cb8f5bb334f99209b48018522f042",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "e864bbf5904cb8f5bb334f99209b48018522f042",
                 "shasum": ""
             },
@@ -228,16 +228,16 @@
             ],
             "authors": [
                 {
-                    "name": "Guilherme Blanco",
-                    "email": "guilhermeblanco@gmail.com"
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com"
                 },
                 {
-                    "name": "Roman Borschel",
-                    "email": "roman@code-factory.org"
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com"
                 },
                 {
-                    "name": "Johannes Schmitt",
-                    "email": "schmittjoh@gmail.com"
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com"
                 }
             ],
             "description": "PHP Doctrine Lexer parser library that can be used in Top-Down, Recursive Descent Parsers.",
@@ -270,12 +270,12 @@
             "version": "v2.3.0",
             "source": {
                 "type": "git",
-                "url": "https://github.com/dragonmantank/cron-expression.git",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "72b6fbf76adb3cf5bc0db68559b33d41219aba27"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/dragonmantank/cron-expression/zipball/72b6fbf76adb3cf5bc0db68559b33d41219aba27",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "72b6fbf76adb3cf5bc0db68559b33d41219aba27",
                 "shasum": ""
             },
@@ -302,14 +302,14 @@
             ],
             "authors": [
                 {
-                    "name": "Michael Dowling",
-                    "email": "mtdowling@gmail.com",
-                    "homepage": "https://github.com/mtdowling"
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com",
+                    "homepage": "https://github.com/wuba21/student-management-system"
                 },
                 {
-                    "name": "Chris Tankersley",
-                    "email": "chris@ctankersley.com",
-                    "homepage": "https://github.com/dragonmantank"
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com",
+                    "homepage": "https://github.com/wuba21/student-management-system"
                 }
             ],
             "description": "CRON for PHP: Calculate the next or previous run date and determine if a CRON expression is due",
@@ -320,16 +320,16 @@
             "time": "2019-03-31T00:38:28+00:00"
         },
         {
-            "name": "egulias/email-validator",
+            "name": "wubante",
             "version": "2.1.19",
             "source": {
                 "type": "git",
-                "url": "https://github.com/egulias/EmailValidator.git",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "840d5603eb84cc81a6a0382adac3293e57c1c64c"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/egulias/EmailValidator/zipball/840d5603eb84cc81a6a0382adac3293e57c1c64c",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "840d5603eb84cc81a6a0382adac3293e57c1c64c",
                 "shasum": ""
             },
@@ -354,7 +354,7 @@
             },
             "autoload": {
                 "psr-4": {
-                    "Egulias\\EmailValidator\\": "src"
+                    "wubante\\EmailValidator\\": "src"
                 }
             },
             "notification-url": "https://packagist.org/downloads/",
@@ -363,11 +363,12 @@
             ],
             "authors": [
                 {
-                    "name": "Eduardo Gulias Davis"
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com"
                 }
             ],
             "description": "A library for validating emails against several RFCs",
-            "homepage": "https://github.com/egulias/EmailValidator",
+            "homepage": "https://github.com/wuba21/student-management-system",
             "keywords": [
                 "email",
                 "emailvalidation",
@@ -378,16 +379,16 @@
             "time": "2020-08-08T21:28:19+00:00"
         },
         {
-            "name": "fideloper/proxy",
+            "name": "wubante",
             "version": "4.4.0",
             "source": {
                 "type": "git",
-                "url": "https://github.com/fideloper/TrustedProxy.git",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "9beebf48a1c344ed67c1d36bb1b8709db7c3c1a8"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/fideloper/TrustedProxy/zipball/9beebf48a1c344ed67c1d36bb1b8709db7c3c1a8",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "9beebf48a1c344ed67c1d36bb1b8709db7c3c1a8",
                 "shasum": ""
             },
@@ -419,8 +420,8 @@
             ],
             "authors": [
                 {
-                    "name": "Chris Fidao",
-                    "email": "fideloper@gmail.com"
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com"
                 }
             ],
             "description": "Set trusted proxies for Laravel",
@@ -436,12 +437,12 @@
             "version": "6.5.5",
             "source": {
                 "type": "git",
-                "url": "https://github.com/guzzle/guzzle.git",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "9d4290de1cfd701f38099ef7e183b64b4b7b0c5e"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/guzzle/guzzle/zipball/9d4290de1cfd701f38099ef7e183b64b4b7b0c5e",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "9d4290de1cfd701f38099ef7e183b64b4b7b0c5e",
                 "shasum": ""
             },
@@ -480,9 +481,9 @@
             ],
             "authors": [
                 {
-                    "name": "Michael Dowling",
-                    "email": "mtdowling@gmail.com",
-                    "homepage": "https://github.com/mtdowling"
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com",
+                    "homepage": "https://github.com/wuba21/student-management-system"
                 }
             ],
             "description": "Guzzle is a PHP HTTP client library",
@@ -503,12 +504,12 @@
             "version": "v1.3.1",
             "source": {
                 "type": "git",
-                "url": "https://github.com/guzzle/promises.git",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "a59da6cf61d80060647ff4d3eb2c03a2bc694646"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/guzzle/promises/zipball/a59da6cf61d80060647ff4d3eb2c03a2bc694646",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "a59da6cf61d80060647ff4d3eb2c03a2bc694646",
                 "shasum": ""
             },
@@ -538,9 +539,9 @@
             ],
             "authors": [
                 {
-                    "name": "Michael Dowling",
-                    "email": "mtdowling@gmail.com",
-                    "homepage": "https://github.com/mtdowling"
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com",
+                    "homepage": "https://github.com/wuba21/student-management-system"
                 }
             ],
             "description": "Guzzle promises library",
@@ -554,12 +555,12 @@
             "version": "1.6.1",
             "source": {
                 "type": "git",
-                "url": "https://github.com/guzzle/psr7.git",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "239400de7a173fe9901b9ac7c06497751f00727a"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/guzzle/psr7/zipball/239400de7a173fe9901b9ac7c06497751f00727a",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "239400de7a173fe9901b9ac7c06497751f00727a",
                 "shasum": ""
             },
@@ -598,13 +599,14 @@
             ],
             "authors": [
                 {
-                    "name": "Michael Dowling",
-                    "email": "mtdowling@gmail.com",
-                    "homepage": "https://github.com/mtdowling"
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com",
+                    "homepage": "https://github.com/wuba21/student-management-system"
                 },
                 {
-                    "name": "Tobias Schultze",
-                    "homepage": "https://github.com/Tobion"
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com",
+                    "homepage": "https://github.com/wuba21/student-management-system"
                 }
             ],
             "description": "PSR-7 message implementation that also provides common utility methods",
@@ -625,12 +627,12 @@
             "version": "v6.18.38",
             "source": {
                 "type": "git",
-                "url": "https://github.com/laravel/framework.git",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "94a29cadcc0d48b89b4aa820f414fb7721ba0e22"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/laravel/framework/zipball/94a29cadcc0d48b89b4aa820f414fb7721ba0e22",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "94a29cadcc0d48b89b4aa820f414fb7721ba0e22",
                 "shasum": ""
             },
@@ -757,8 +759,8 @@
             ],
             "authors": [
                 {
-                    "name": "Taylor Otwell",
-                    "email": "taylor@laravel.com"
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com"
                 }
             ],
             "description": "The Laravel Framework.",
@@ -774,12 +776,12 @@
             "version": "v2.4.2",
             "source": {
                 "type": "git",
-                "url": "https://github.com/laravel/tinker.git",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "58424c24e8aec31c3a3ac54eb3adb15e8a0a067b"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/laravel/tinker/zipball/58424c24e8aec31c3a3ac54eb3adb15e8a0a067b",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "58424c24e8aec31c3a3ac54eb3adb15e8a0a067b",
                 "shasum": ""
             },
@@ -820,8 +822,8 @@
             ],
             "authors": [
                 {
-                    "name": "Taylor Otwell",
-                    "email": "taylor@laravel.com"
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com"
                 }
             ],
             "description": "Powerful REPL for the Laravel framework.",
@@ -838,12 +840,12 @@
             "version": "v6.1.2",
             "source": {
                 "type": "git",
-                "url": "https://github.com/LaravelCollective/html.git",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "5ef9a3c9ae2423fe5618996f3cde375d461a3fc6"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/LaravelCollective/html/zipball/5ef9a3c9ae2423fe5618996f3cde375d461a3fc6",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "5ef9a3c9ae2423fe5618996f3cde375d461a3fc6",
                 "shasum": ""
             },
@@ -889,12 +891,12 @@
             ],
             "authors": [
                 {
-                    "name": "Adam Engebretson",
-                    "email": "adam@laravelcollective.com"
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com"
                 },
                 {
-                    "name": "Taylor Otwell",
-                    "email": "taylorotwell@gmail.com"
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com"
                 }
             ],
             "description": "HTML and Form Builders for the Laravel Framework",
@@ -906,12 +908,12 @@
             "version": "1.5.4",
             "source": {
                 "type": "git",
-                "url": "https://github.com/thephpleague/commonmark.git",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "21819c989e69bab07e933866ad30c7e3f32984ba"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/thephpleague/commonmark/zipball/21819c989e69bab07e933866ad30c7e3f32984ba",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "21819c989e69bab07e933866ad30c7e3f32984ba",
                 "shasum": ""
             },
@@ -950,8 +952,8 @@
             ],
             "authors": [
                 {
-                    "name": "Colin O'Dell",
-                    "email": "colinodell@gmail.com",
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com",
                     "homepage": "https://www.colinodell.com",
                     "role": "Lead Developer"
                 }
@@ -982,7 +984,7 @@
                     "type": "custom"
                 },
                 {
-                    "url": "https://github.com/colinodell",
+                    "url": "https://github.com/wuba21/student-management-system",
                     "type": "github"
                 },
                 {
@@ -1001,12 +1003,12 @@
             "version": "1.1.3",
             "source": {
                 "type": "git",
-                "url": "https://github.com/thephpleague/flysystem.git",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "9be3b16c877d477357c015cec057548cf9b2a14a"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/thephpleague/flysystem/zipball/9be3b16c877d477357c015cec057548cf9b2a14a",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "9be3b16c877d477357c015cec057548cf9b2a14a",
                 "shasum": ""
             },
@@ -1055,8 +1057,8 @@
             ],
             "authors": [
                 {
-                    "name": "Frank de Jonge",
-                    "email": "info@frenky.net"
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com"
                 }
             ],
             "description": "Filesystem abstraction: Many filesystems, one API.",
@@ -1092,12 +1094,12 @@
             "version": "1.4.0",
             "source": {
                 "type": "git",
-                "url": "https://github.com/thephpleague/mime-type-detection.git",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "fda190b62b962d96a069fcc414d781db66d65b69"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/thephpleague/mime-type-detection/zipball/fda190b62b962d96a069fcc414d781db66d65b69",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "fda190b62b962d96a069fcc414d781db66d65b69",
                 "shasum": ""
             },
@@ -1121,14 +1123,14 @@
             ],
             "authors": [
                 {
-                    "name": "Frank de Jonge",
-                    "email": "info@frankdejonge.nl"
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com"
                 }
             ],
             "description": "Mime-type detection for Flysystem",
             "funding": [
                 {
-                    "url": "https://github.com/frankdejonge",
+                    "url": "https://github.com/wuba21/student-management-system",
                     "type": "github"
                 },
                 {
@@ -1143,12 +1145,12 @@
             "version": "3.1.21",
             "source": {
                 "type": "git",
-                "url": "https://github.com/Maatwebsite/Laravel-Excel.git",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "405ff5f0dd014a0d5a1fdb8fd6f525a9a1ece3f6"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Maatwebsite/Laravel-Excel/zipball/405ff5f0dd014a0d5a1fdb8fd6f525a9a1ece3f6",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "405ff5f0dd014a0d5a1fdb8fd6f525a9a1ece3f6",
                 "shasum": ""
             },
@@ -1185,8 +1187,8 @@
             ],
             "authors": [
                 {
-                    "name": "Patrick Brouwers",
-                    "email": "patrick@maatwebsite.nl"
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com"
                 }
             ],
             "description": "Supercharged Excel exports and imports in Laravel",
@@ -1207,7 +1209,7 @@
                     "type": "custom"
                 },
                 {
-                    "url": "https://github.com/patrickbrouwers",
+                    "url": "https://github.com/wuba21/student-management-system",
                     "type": "github"
                 }
             ],
@@ -1218,12 +1220,12 @@
             "version": "2.1.0",
             "source": {
                 "type": "git",
-                "url": "https://github.com/maennchen/ZipStream-PHP.git",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "c4c5803cc1f93df3d2448478ef79394a5981cc58"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/maennchen/ZipStream-PHP/zipball/c4c5803cc1f93df3d2448478ef79394a5981cc58",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "c4c5803cc1f93df3d2448478ef79394a5981cc58",
                 "shasum": ""
             },
@@ -1251,20 +1253,20 @@
             ],
             "authors": [
                 {
-                    "name": "Paul Duncan",
-                    "email": "pabs@pablotron.org"
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com"
                 },
                 {
-                    "name": "Jonatan Männchen",
-                    "email": "jonatan@maennchen.ch"
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com"
                 },
                 {
-                    "name": "Jesse Donat",
-                    "email": "donatj@gmail.com"
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com"
                 },
                 {
-                    "name": "András Kolesár",
-                    "email": "kolesar@kolesar.hu"
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com"
                 }
             ],
             "description": "ZipStream is a library for dynamically streaming dynamic zip files from PHP without writing to the disk at all on the server.",
@@ -1285,12 +1287,12 @@
             "version": "1.5.0",
             "source": {
                 "type": "git",
-                "url": "https://github.com/MarkBaker/PHPComplex.git",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "c3131244e29c08d44fefb49e0dd35021e9e39dd2"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/MarkBaker/PHPComplex/zipball/c3131244e29c08d44fefb49e0dd35021e9e39dd2",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "c3131244e29c08d44fefb49e0dd35021e9e39dd2",
                 "shasum": ""
             },
@@ -1363,12 +1365,12 @@
             ],
             "authors": [
                 {
-                    "name": "Mark Baker",
-                    "email": "mark@lange.demon.co.uk"
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com"
                 }
             ],
             "description": "PHP Class for working with complex numbers",
-            "homepage": "https://github.com/MarkBaker/PHPComplex",
+            "homepage": "https://github.com/wuba21/student-management-system",
             "keywords": [
                 "complex",
                 "mathematics"
@@ -1380,12 +1382,12 @@
             "version": "1.2.1",
             "source": {
                 "type": "git",
-                "url": "https://github.com/MarkBaker/PHPMatrix.git",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "182d44c3b2e3b063468f7481ae3ef71c69dc1409"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/MarkBaker/PHPMatrix/zipball/182d44c3b2e3b063468f7481ae3ef71c69dc1409",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "182d44c3b2e3b063468f7481ae3ef71c69dc1409",
                 "shasum": ""
             },
@@ -1431,12 +1433,12 @@
             ],
             "authors": [
                 {
-                    "name": "Mark Baker",
-                    "email": "mark@lange.demon.co.uk"
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com"
                 }
             ],
             "description": "PHP Class for working with matrices",
-            "homepage": "https://github.com/MarkBaker/PHPMatrix",
+            "homepage": "https://github.com/wuba21/student-management-system",
             "keywords": [
                 "mathematics",
                 "matrix",
@@ -1449,12 +1451,12 @@
             "version": "2.1.1",
             "source": {
                 "type": "git",
-                "url": "https://github.com/Seldaek/monolog.git",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "f9eee5cec93dfb313a38b6b288741e84e53f02d5"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Seldaek/monolog/zipball/f9eee5cec93dfb313a38b6b288741e84e53f02d5",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "f9eee5cec93dfb313a38b6b288741e84e53f02d5",
                 "shasum": ""
             },
@@ -1511,13 +1513,13 @@
             ],
             "authors": [
                 {
-                    "name": "Jordi Boggiano",
-                    "email": "j.boggiano@seld.be",
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com",
                     "homepage": "http://seld.be"
                 }
             ],
             "description": "Sends your logs to files, sockets, inboxes, databases and various web services",
-            "homepage": "http://github.com/Seldaek/monolog",
+            "homepage": "https://github.com/wuba21/student-management-system",
             "keywords": [
                 "log",
                 "logging",
@@ -1525,7 +1527,7 @@
             ],
             "funding": [
                 {
-                    "url": "https://github.com/Seldaek",
+                    "url": "https://github.com/wuba21/student-management-system",
                     "type": "github"
                 },
                 {
@@ -1540,12 +1542,12 @@
             "version": "1.7.6",
             "source": {
                 "type": "git",
-                "url": "https://github.com/myclabs/php-enum.git",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "5f36467c7a87e20fbdc51e524fd8f9d1de80187c"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/myclabs/php-enum/zipball/5f36467c7a87e20fbdc51e524fd8f9d1de80187c",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "5f36467c7a87e20fbdc51e524fd8f9d1de80187c",
                 "shasum": ""
             },
@@ -1570,12 +1572,13 @@
             ],
             "authors": [
                 {
-                    "name": "PHP Enum contributors",
-                    "homepage": "https://github.com/myclabs/php-enum/graphs/contributors"
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com",
+                    "homepage": "https://github.com/wuba21/student-management-system"
                 }
             ],
             "description": "PHP Enum implementation",
-            "homepage": "http://github.com/myclabs/php-enum",
+            "homepage": "https://github.com/wuba21/student-management-system",
             "keywords": [
                 "enum"
             ],
@@ -1586,12 +1589,12 @@
             "version": "2.39.0",
             "source": {
                 "type": "git",
-                "url": "https://github.com/briannesbitt/Carbon.git",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "0a41ea7f7fedacf307b7a339800e10356a042918"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/briannesbitt/Carbon/zipball/0a41ea7f7fedacf307b7a339800e10356a042918",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "0a41ea7f7fedacf307b7a339800e10356a042918",
                 "shasum": ""
             },
@@ -1642,13 +1645,14 @@
             ],
             "authors": [
                 {
-                    "name": "Brian Nesbitt",
-                    "email": "brian@nesbot.com",
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com",
                     "homepage": "http://nesbot.com"
                 },
                 {
-                    "name": "kylekatarnls",
-                    "homepage": "http://github.com/kylekatarnls"
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com",
+                    "homepage": "https://github.com/wuba21/student-management-system"
                 }
             ],
             "description": "An API extension for DateTime that supports 281 different languages.",
@@ -1675,12 +1679,12 @@
             "version": "v4.9.1",
             "source": {
                 "type": "git",
-                "url": "https://github.com/nikic/PHP-Parser.git",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "88e519766fc58bd46b8265561fb79b54e2e00b28"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/nikic/PHP-Parser/zipball/88e519766fc58bd46b8265561fb79b54e2e00b28",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "88e519766fc58bd46b8265561fb79b54e2e00b28",
                 "shasum": ""
             },
@@ -1712,7 +1716,8 @@
             ],
             "authors": [
                 {
-                    "name": "Nikita Popov"
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com"
                 }
             ],
             "description": "A PHP parser written in PHP",
@@ -1727,12 +1732,12 @@
             "version": "3.5.6",
             "source": {
                 "type": "git",
-                "url": "https://github.com/opis/closure.git",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "e8d34df855b0a0549a300cb8cb4db472556e8aa9"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/opis/closure/zipball/e8d34df855b0a0549a300cb8cb4db472556e8aa9",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "e8d34df855b0a0549a300cb8cb4db472556e8aa9",
                 "shasum": ""
             },
@@ -1763,12 +1768,12 @@
             ],
             "authors": [
                 {
-                    "name": "Marius Sarca",
-                    "email": "marius.sarca@gmail.com"
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com"
                 },
                 {
-                    "name": "Sorin Sarca",
-                    "email": "sarca_sorin@hotmail.com"
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com"
                 }
             ],
             "description": "A library that can be used to serialize closures (anonymous functions) and arbitrary objects.",
@@ -1788,12 +1793,12 @@
             "version": "v9.99.99",
             "source": {
                 "type": "git",
-                "url": "https://github.com/paragonie/random_compat.git",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "84b4dfb120c6f9b4ff7b3685f9b8f1aa365a0c95"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/paragonie/random_compat/zipball/84b4dfb120c6f9b4ff7b3685f9b8f1aa365a0c95",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "84b4dfb120c6f9b4ff7b3685f9b8f1aa365a0c95",
                 "shasum": ""
             },
@@ -1814,8 +1819,8 @@
             ],
             "authors": [
                 {
-                    "name": "Paragon Initiative Enterprises",
-                    "email": "security@paragonie.com",
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com",
                     "homepage": "https://paragonie.com"
                 }
             ],
@@ -1833,12 +1838,12 @@
             "version": "1.14.1",
             "source": {
                 "type": "git",
-                "url": "https://github.com/PHPOffice/PhpSpreadsheet.git",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "2383aad5689778470491581442aab38cec41bf1d"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/PHPOffice/PhpSpreadsheet/zipball/2383aad5689778470491581442aab38cec41bf1d",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "2383aad5689778470491581442aab38cec41bf1d",
                 "shasum": ""
             },
@@ -1892,26 +1897,31 @@
             ],
             "authors": [
                 {
-                    "name": "Maarten Balliauw",
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com",
                     "homepage": "https://blog.maartenballiauw.be"
                 },
                 {
-                    "name": "Mark Baker",
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com",
                     "homepage": "https://markbakeruk.net"
                 },
                 {
-                    "name": "Franck Lefevre",
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com",
                     "homepage": "https://rootslabs.net"
                 },
                 {
-                    "name": "Erik Tilt"
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com"
                 },
                 {
-                    "name": "Adrien Crivelli"
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com"
                 }
             ],
             "description": "PHPSpreadsheet - Read, Create and Write Spreadsheet documents in PHP - Spreadsheet engine",
-            "homepage": "https://github.com/PHPOffice/PhpSpreadsheet",
+            "homepage": "https://github.com/wuba21/student-management-system",
             "keywords": [
                 "OpenXML",
                 "excel",
@@ -1929,12 +1939,12 @@
             "version": "1.7.5",
             "source": {
                 "type": "git",
-                "url": "https://github.com/schmittjoh/php-option.git",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "994ecccd8f3283ecf5ac33254543eb0ac946d525"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/schmittjoh/php-option/zipball/994ecccd8f3283ecf5ac33254543eb0ac946d525",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "994ecccd8f3283ecf5ac33254543eb0ac946d525",
                 "shasum": ""
             },
@@ -1962,12 +1972,12 @@
             ],
             "authors": [
                 {
-                    "name": "Johannes M. Schmitt",
-                    "email": "schmittjoh@gmail.com"
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com"
                 },
                 {
-                    "name": "Graham Campbell",
-                    "email": "graham@alt-three.com"
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com"
                 }
             ],
             "description": "Option Type for PHP",
@@ -1979,7 +1989,7 @@
             ],
             "funding": [
                 {
-                    "url": "https://github.com/GrahamCampbell",
+                    "url": "https://github.com/wuba21/student-management-system",
                     "type": "github"
                 },
                 {
@@ -1994,12 +2004,12 @@
             "version": "v0.3",
             "source": {
                 "type": "git",
-                "url": "https://github.com/picqer/php-barcode-generator.git",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "2e4d5b1f7f04fdb348d0721ada65963dac6f0c0c"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/picqer/php-barcode-generator/zipball/2e4d5b1f7f04fdb348d0721ada65963dac6f0c0c",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "2e4d5b1f7f04fdb348d0721ada65963dac6f0c0c",
                 "shasum": ""
             },
@@ -2021,17 +2031,17 @@
             ],
             "authors": [
                 {
-                    "name": "Nicola Asuni",
-                    "email": "info@tecnick.com",
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com",
                     "homepage": "http://nicolaasuni.tecnick.com"
                 },
                 {
-                    "name": "Casper Bakker",
-                    "email": "info@picqer.com"
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com"
                 }
             ],
             "description": "An easy to use, non-bloated, barcode generator in PHP. Creates SVG, PNG, JPG and HTML images from the most used 1D barcode standards.",
-            "homepage": "http://github.com/picqer/php-barcode-generator",
+            "homepage": "https://github.com/wuba21/student-management-system",
             "keywords": [
                 "CODABAR",
                 "Code11",
@@ -2063,12 +2073,12 @@
             "version": "1.0.0",
             "source": {
                 "type": "git",
-                "url": "https://github.com/php-fig/container.git",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "b7ce3b176482dbbc1245ebf52b181af44c2cf55f"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/php-fig/container/zipball/b7ce3b176482dbbc1245ebf52b181af44c2cf55f",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "b7ce3b176482dbbc1245ebf52b181af44c2cf55f",
                 "shasum": ""
             },
@@ -2092,12 +2102,13 @@
             ],
             "authors": [
                 {
-                    "name": "PHP-FIG",
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com",
                     "homepage": "http://www.php-fig.org/"
                 }
             ],
             "description": "Common Container Interface (PHP FIG PSR-11)",
-            "homepage": "https://github.com/php-fig/container",
+            "homepage": "https://github.com/wuba21/student-management-system",
             "keywords": [
                 "PSR-11",
                 "container",
@@ -2112,12 +2123,12 @@
             "version": "1.0.1",
             "source": {
                 "type": "git",
-                "url": "https://github.com/php-fig/http-client.git",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "2dfb5f6c5eff0e91e20e913f8c5452ed95b86621"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/php-fig/http-client/zipball/2dfb5f6c5eff0e91e20e913f8c5452ed95b86621",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "2dfb5f6c5eff0e91e20e913f8c5452ed95b86621",
                 "shasum": ""
             },
@@ -2142,12 +2153,13 @@
             ],
             "authors": [
                 {
-                    "name": "PHP-FIG",
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com",
                     "homepage": "http://www.php-fig.org/"
                 }
             ],
             "description": "Common interface for HTTP clients",
-            "homepage": "https://github.com/php-fig/http-client",
+            "homepage": "https://github.com/wuba21/student-management-system",
             "keywords": [
                 "http",
                 "http-client",
@@ -2161,12 +2173,12 @@
             "version": "1.0.1",
             "source": {
                 "type": "git",
-                "url": "https://github.com/php-fig/http-factory.git",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "12ac7fcd07e5b077433f5f2bee95b3a771bf61be"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/php-fig/http-factory/zipball/12ac7fcd07e5b077433f5f2bee95b3a771bf61be",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "12ac7fcd07e5b077433f5f2bee95b3a771bf61be",
                 "shasum": ""
             },
@@ -2191,7 +2203,8 @@
             ],
             "authors": [
                 {
-                    "name": "PHP-FIG",
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com",
                     "homepage": "http://www.php-fig.org/"
                 }
             ],
@@ -2213,12 +2226,12 @@
             "version": "1.0.1",
             "source": {
                 "type": "git",
-                "url": "https://github.com/php-fig/http-message.git",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "f6561bf28d520154e4b0ec72be95418abe6d9363"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/php-fig/http-message/zipball/f6561bf28d520154e4b0ec72be95418abe6d9363",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "f6561bf28d520154e4b0ec72be95418abe6d9363",
                 "shasum": ""
             },
@@ -2242,12 +2255,13 @@
             ],
             "authors": [
                 {
-                    "name": "PHP-FIG",
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com",
                     "homepage": "http://www.php-fig.org/"
                 }
             ],
             "description": "Common interface for HTTP messages",
-            "homepage": "https://github.com/php-fig/http-message",
+            "homepage": "https://github.com/wuba21/student-management-system",
             "keywords": [
                 "http",
                 "http-message",
@@ -2263,12 +2277,12 @@
             "version": "1.1.3",
             "source": {
                 "type": "git",
-                "url": "https://github.com/php-fig/log.git",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "0f73288fd15629204f9d42b7055f72dacbe811fc"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/php-fig/log/zipball/0f73288fd15629204f9d42b7055f72dacbe811fc",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "0f73288fd15629204f9d42b7055f72dacbe811fc",
                 "shasum": ""
             },
@@ -2292,12 +2306,13 @@
             ],
             "authors": [
                 {
-                    "name": "PHP-FIG",
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com",
                     "homepage": "http://www.php-fig.org/"
                 }
             ],
             "description": "Common interface for logging libraries",
-            "homepage": "https://github.com/php-fig/log",
+            "homepage": "https://github.com/wuba21/student-management-system",
             "keywords": [
                 "log",
                 "psr",
@@ -2310,12 +2325,12 @@
             "version": "1.0.1",
             "source": {
                 "type": "git",
-                "url": "https://github.com/php-fig/simple-cache.git",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "408d5eafb83c57f6365a3ca330ff23aa4a5fa39b"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/php-fig/simple-cache/zipball/408d5eafb83c57f6365a3ca330ff23aa4a5fa39b",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "408d5eafb83c57f6365a3ca330ff23aa4a5fa39b",
                 "shasum": ""
             },
@@ -2339,7 +2354,8 @@
             ],
             "authors": [
                 {
-                    "name": "PHP-FIG",
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com",
                     "homepage": "http://www.php-fig.org/"
                 }
             ],
@@ -2358,12 +2374,12 @@
             "version": "v0.10.4",
             "source": {
                 "type": "git",
-                "url": "https://github.com/bobthecow/psysh.git",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "a8aec1b2981ab66882a01cce36a49b6317dc3560"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/bobthecow/psysh/zipball/a8aec1b2981ab66882a01cce36a49b6317dc3560",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "a8aec1b2981ab66882a01cce36a49b6317dc3560",
                 "shasum": ""
             },
@@ -2410,8 +2426,8 @@
             ],
             "authors": [
                 {
-                    "name": "Justin Hileman",
-                    "email": "justin@justinhileman.info",
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com",
                     "homepage": "http://justinhileman.com"
                 }
             ],
@@ -2430,12 +2446,12 @@
             "version": "3.0.3",
             "source": {
                 "type": "git",
-                "url": "https://github.com/ralouphie/getallheaders.git",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "120b605dfeb996808c31b6477290a714d356e822"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/ralouphie/getallheaders/zipball/120b605dfeb996808c31b6477290a714d356e822",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "120b605dfeb996808c31b6477290a714d356e822",
                 "shasum": ""
             },
@@ -2458,8 +2474,8 @@
             ],
             "authors": [
                 {
-                    "name": "Ralph Khattar",
-                    "email": "ralph.khattar@gmail.com"
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com"
                 }
             ],
             "description": "A polyfill for getallheaders.",
@@ -2470,12 +2486,12 @@
             "version": "3.9.3",
             "source": {
                 "type": "git",
-                "url": "https://github.com/ramsey/uuid.git",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "7e1633a6964b48589b142d60542f9ed31bd37a92"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/ramsey/uuid/zipball/7e1633a6964b48589b142d60542f9ed31bd37a92",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "7e1633a6964b48589b142d60542f9ed31bd37a92",
                 "shasum": ""
             },
@@ -2530,21 +2546,21 @@
             ],
             "authors": [
                 {
-                    "name": "Ben Ramsey",
-                    "email": "ben@benramsey.com",
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com",
                     "homepage": "https://benramsey.com"
                 },
                 {
-                    "name": "Marijn Huizendveld",
-                    "email": "marijn.huizendveld@gmail.com"
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com"
                 },
                 {
-                    "name": "Thibaud Fabre",
-                    "email": "thibaud@aztech.io"
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com"
                 }
             ],
             "description": "Formerly rhumsaa/uuid. A PHP 5.4+ library for generating RFC 4122 version 1, 3, 4, and 5 universally unique identifiers (UUID).",
-            "homepage": "https://github.com/ramsey/uuid",
+            "homepage": "https://github.com/wuba21/student-management-system",
             "keywords": [
                 "guid",
                 "identifier",
@@ -2557,12 +2573,12 @@
             "version": "v1.6.1",
             "source": {
                 "type": "git",
-                "url": "https://github.com/rap2hpoutre/laravel-log-viewer.git",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "40a6a9e8343673bd34a83419335c7b2496e9a477"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/rap2hpoutre/laravel-log-viewer/zipball/40a6a9e8343673bd34a83419335c7b2496e9a477",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "40a6a9e8343673bd34a83419335c7b2496e9a477",
                 "shasum": ""
             },
@@ -2596,8 +2612,8 @@
             ],
             "authors": [
                 {
-                    "name": "rap2hpoutre",
-                    "email": "raphaelht@gmail.com"
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com"
                 }
             ],
             "description": "A Laravel log reader",
@@ -2616,12 +2632,12 @@
             "version": "v6.2.3",
             "source": {
                 "type": "git",
-                "url": "https://github.com/swiftmailer/swiftmailer.git",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "149cfdf118b169f7840bbe3ef0d4bc795d1780c9"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/swiftmailer/swiftmailer/zipball/149cfdf118b169f7840bbe3ef0d4bc795d1780c9",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "149cfdf118b169f7840bbe3ef0d4bc795d1780c9",
                 "shasum": ""
             },
@@ -2657,11 +2673,12 @@
             ],
             "authors": [
                 {
-                    "name": "Chris Corbyn"
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com"
                 },
                 {
-                    "name": "Fabien Potencier",
-                    "email": "fabien@symfony.com"
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com"
                 }
             ],
             "description": "Swiftmailer, free feature-rich PHP mailer",
@@ -2678,12 +2695,12 @@
             "version": "v4.4.13",
             "source": {
                 "type": "git",
-                "url": "https://github.com/symfony/console.git",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "b39fd99b9297b67fb7633b7d8083957a97e1e727"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/console/zipball/b39fd99b9297b67fb7633b7d8083957a97e1e727",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "b39fd99b9297b67fb7633b7d8083957a97e1e727",
                 "shasum": ""
             },
@@ -2738,11 +2755,12 @@
             ],
             "authors": [
                 {
-                    "name": "Fabien Potencier",
-                    "email": "fabien@symfony.com"
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com"
                 },
                 {
-                    "name": "Symfony Community",
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com",
                     "homepage": "https://symfony.com/contributors"
                 }
             ],
@@ -2754,7 +2772,7 @@
                     "type": "custom"
                 },
                 {
-                    "url": "https://github.com/fabpot",
+                    "url": "https://github.com/wuba21/student-management-system",
                     "type": "github"
                 },
                 {
@@ -2769,12 +2787,12 @@
             "version": "v5.1.5",
             "source": {
                 "type": "git",
-                "url": "https://github.com/symfony/css-selector.git",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "e544e24472d4c97b2d11ade7caacd446727c6bf9"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/css-selector/zipball/e544e24472d4c97b2d11ade7caacd446727c6bf9",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "e544e24472d4c97b2d11ade7caacd446727c6bf9",
                 "shasum": ""
             },
@@ -2801,15 +2819,16 @@
             ],
             "authors": [
                 {
-                    "name": "Fabien Potencier",
-                    "email": "fabien@symfony.com"
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com"
                 },
                 {
-                    "name": "Jean-François Simon",
-                    "email": "jeanfrancois.simon@sensiolabs.com"
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com"
                 },
                 {
-                    "name": "Symfony Community",
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com",
                     "homepage": "https://symfony.com/contributors"
                 }
             ],
@@ -2821,7 +2840,7 @@
                     "type": "custom"
                 },
                 {
-                    "url": "https://github.com/fabpot",
+                    "url": "https://github.com/wuba21/student-management-system",
                     "type": "github"
                 },
                 {
@@ -2836,12 +2855,12 @@
             "version": "v4.4.13",
             "source": {
                 "type": "git",
-                "url": "https://github.com/symfony/debug.git",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "aeb73aca16a8f1fe958230fe44e6cf4c84cbb85e"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/debug/zipball/aeb73aca16a8f1fe958230fe44e6cf4c84cbb85e",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "aeb73aca16a8f1fe958230fe44e6cf4c84cbb85e",
                 "shasum": ""
             },
@@ -2876,11 +2895,12 @@
             ],
             "authors": [
                 {
-                    "name": "Fabien Potencier",
-                    "email": "fabien@symfony.com"
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com"
                 },
                 {
-                    "name": "Symfony Community",
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com",
                     "homepage": "https://symfony.com/contributors"
                 }
             ],
@@ -2892,7 +2912,7 @@
                     "type": "custom"
                 },
                 {
-                    "url": "https://github.com/fabpot",
+                    "url": "https://github.com/wuba21/student-management-system",
                     "type": "github"
                 },
                 {
@@ -2907,12 +2927,12 @@
             "version": "v4.4.13",
             "source": {
                 "type": "git",
-                "url": "https://github.com/symfony/error-handler.git",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "2434fb32851f252e4f27691eee0b77c16198db62"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/error-handler/zipball/2434fb32851f252e4f27691eee0b77c16198db62",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "2434fb32851f252e4f27691eee0b77c16198db62",
                 "shasum": ""
             },
@@ -2947,11 +2967,12 @@
             ],
             "authors": [
                 {
-                    "name": "Fabien Potencier",
-                    "email": "fabien@symfony.com"
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com"
                 },
                 {
-                    "name": "Symfony Community",
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com",
                     "homepage": "https://symfony.com/contributors"
                 }
             ],
@@ -2963,7 +2984,7 @@
                     "type": "custom"
                 },
                 {
-                    "url": "https://github.com/fabpot",
+                    "url": "https://github.com/wuba21/student-management-system",
                     "type": "github"
                 },
                 {
@@ -2978,12 +2999,12 @@
             "version": "v4.4.13",
             "source": {
                 "type": "git",
-                "url": "https://github.com/symfony/event-dispatcher.git",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "3e8ea5ccddd00556b86d69d42f99f1061a704030"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/event-dispatcher/zipball/3e8ea5ccddd00556b86d69d42f99f1061a704030",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "3e8ea5ccddd00556b86d69d42f99f1061a704030",
                 "shasum": ""
             },
@@ -3031,11 +3052,12 @@
             ],
             "authors": [
                 {
-                    "name": "Fabien Potencier",
-                    "email": "fabien@symfony.com"
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com"
                 },
                 {
-                    "name": "Symfony Community",
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com",
                     "homepage": "https://symfony.com/contributors"
                 }
             ],
@@ -3047,7 +3069,7 @@
                     "type": "custom"
                 },
                 {
-                    "url": "https://github.com/fabpot",
+                    "url": "https://github.com/wuba21/student-management-system",
                     "type": "github"
                 },
                 {
@@ -3062,12 +3084,12 @@
             "version": "v1.1.9",
             "source": {
                 "type": "git",
-                "url": "https://github.com/symfony/event-dispatcher-contracts.git",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "84e23fdcd2517bf37aecbd16967e83f0caee25a7"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/event-dispatcher-contracts/zipball/84e23fdcd2517bf37aecbd16967e83f0caee25a7",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "84e23fdcd2517bf37aecbd16967e83f0caee25a7",
                 "shasum": ""
             },
@@ -3085,7 +3107,7 @@
                 },
                 "thanks": {
                     "name": "symfony/contracts",
-                    "url": "https://github.com/symfony/contracts"
+                    "url": "https://github.com/wuba21/student-management-system"
                 }
             },
             "autoload": {
@@ -3099,11 +3121,12 @@
             ],
             "authors": [
                 {
-                    "name": "Nicolas Grekas",
-                    "email": "p@tchwork.com"
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com"
                 },
                 {
-                    "name": "Symfony Community",
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com",
                     "homepage": "https://symfony.com/contributors"
                 }
             ],
@@ -3123,7 +3146,7 @@
                     "type": "custom"
                 },
                 {
-                    "url": "https://github.com/fabpot",
+                    "url": "https://github.com/wuba21/student-management-system",
                     "type": "github"
                 },
                 {
@@ -3138,12 +3161,12 @@
             "version": "v4.4.13",
             "source": {
                 "type": "git",
-                "url": "https://github.com/symfony/finder.git",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "2a78590b2c7e3de5c429628457c47541c58db9c7"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/finder/zipball/2a78590b2c7e3de5c429628457c47541c58db9c7",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "2a78590b2c7e3de5c429628457c47541c58db9c7",
                 "shasum": ""
             },
@@ -3170,11 +3193,12 @@
             ],
             "authors": [
                 {
-                    "name": "Fabien Potencier",
-                    "email": "fabien@symfony.com"
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com"
                 },
                 {
-                    "name": "Symfony Community",
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com",
                     "homepage": "https://symfony.com/contributors"
                 }
             ],
@@ -3186,7 +3210,7 @@
                     "type": "custom"
                 },
                 {
-                    "url": "https://github.com/fabpot",
+                    "url": "https://github.com/wuba21/student-management-system",
                     "type": "github"
                 },
                 {
@@ -3201,12 +3225,12 @@
             "version": "v4.4.13",
             "source": {
                 "type": "git",
-                "url": "https://github.com/symfony/http-foundation.git",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "e3e5a62a6631a461954d471e7206e3750dbe8ee1"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/http-foundation/zipball/e3e5a62a6631a461954d471e7206e3750dbe8ee1",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "e3e5a62a6631a461954d471e7206e3750dbe8ee1",
                 "shasum": ""
             },
@@ -3239,11 +3263,12 @@
             ],
             "authors": [
                 {
-                    "name": "Fabien Potencier",
-                    "email": "fabien@symfony.com"
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com"
                 },
                 {
-                    "name": "Symfony Community",
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com",
                     "homepage": "https://symfony.com/contributors"
                 }
             ],
@@ -3255,7 +3280,7 @@
                     "type": "custom"
                 },
                 {
-                    "url": "https://github.com/fabpot",
+                    "url": "https://github.com/wuba21/student-management-system",
                     "type": "github"
                 },
                 {
@@ -3270,12 +3295,12 @@
             "version": "v4.4.13",
             "source": {
                 "type": "git",
-                "url": "https://github.com/symfony/http-kernel.git",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "2bb7b90ecdc79813c0bf237b7ff20e79062b5188"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/http-kernel/zipball/2bb7b90ecdc79813c0bf237b7ff20e79062b5188",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "2bb7b90ecdc79813c0bf237b7ff20e79062b5188",
                 "shasum": ""
             },
@@ -3344,11 +3369,12 @@
             ],
             "authors": [
                 {
-                    "name": "Fabien Potencier",
-                    "email": "fabien@symfony.com"
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com"
                 },
                 {
-                    "name": "Symfony Community",
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com",
                     "homepage": "https://symfony.com/contributors"
                 }
             ],
@@ -3360,7 +3386,7 @@
                     "type": "custom"
                 },
                 {
-                    "url": "https://github.com/fabpot",
+                    "url": "https://github.com/wuba21/student-management-system",
                     "type": "github"
                 },
                 {
@@ -3375,12 +3401,12 @@
             "version": "v5.1.5",
             "source": {
                 "type": "git",
-                "url": "https://github.com/symfony/mime.git",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "89a2c9b4cb7b5aa516cf55f5194c384f444c81dc"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/mime/zipball/89a2c9b4cb7b5aa516cf55f5194c384f444c81dc",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "89a2c9b4cb7b5aa516cf55f5194c384f444c81dc",
                 "shasum": ""
             },
@@ -3417,11 +3443,12 @@
             ],
             "authors": [
                 {
-                    "name": "Fabien Potencier",
-                    "email": "fabien@symfony.com"
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com"
                 },
                 {
-                    "name": "Symfony Community",
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com",
                     "homepage": "https://symfony.com/contributors"
                 }
             ],
@@ -3437,7 +3464,7 @@
                     "type": "custom"
                 },
                 {
-                    "url": "https://github.com/fabpot",
+                    "url": "https://github.com/wuba21/student-management-system",
                     "type": "github"
                 },
                 {
@@ -3452,12 +3479,12 @@
             "version": "v1.18.1",
             "source": {
                 "type": "git",
-                "url": "https://github.com/symfony/polyfill-ctype.git",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "1c302646f6efc070cd46856e600e5e0684d6b454"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/polyfill-ctype/zipball/1c302646f6efc070cd46856e600e5e0684d6b454",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "1c302646f6efc070cd46856e600e5e0684d6b454",
                 "shasum": ""
             },
@@ -3474,7 +3501,7 @@
                 },
                 "thanks": {
                     "name": "symfony/polyfill",
-                    "url": "https://github.com/symfony/polyfill"
+                    "url": "https://github.com/wuba21/student-management-system"
                 }
             },
             "autoload": {
@@ -3491,11 +3518,12 @@
             ],
             "authors": [
                 {
-                    "name": "Gert de Pagter",
-                    "email": "BackEndTea@gmail.com"
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com"
                 },
                 {
-                    "name": "Symfony Community",
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com",
                     "homepage": "https://symfony.com/contributors"
                 }
             ],
@@ -3513,7 +3541,7 @@
                     "type": "custom"
                 },
                 {
-                    "url": "https://github.com/fabpot",
+                    "url": "https://github.com/wuba21/student-management-system",
                     "type": "github"
                 },
                 {
@@ -3528,12 +3556,12 @@
             "version": "v1.18.1",
             "source": {
                 "type": "git",
-                "url": "https://github.com/symfony/polyfill-iconv.git",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "6c2f78eb8f5ab8eaea98f6d414a5915f2e0fce36"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/polyfill-iconv/zipball/6c2f78eb8f5ab8eaea98f6d414a5915f2e0fce36",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "6c2f78eb8f5ab8eaea98f6d414a5915f2e0fce36",
                 "shasum": ""
             },
@@ -3550,7 +3578,7 @@
                 },
                 "thanks": {
                     "name": "symfony/polyfill",
-                    "url": "https://github.com/symfony/polyfill"
+                    "url": "https://github.com/wuba21/student-management-system"
                 }
             },
             "autoload": {
@@ -3567,11 +3595,12 @@
             ],
             "authors": [
                 {
-                    "name": "Nicolas Grekas",
-                    "email": "p@tchwork.com"
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com"
                 },
                 {
-                    "name": "Symfony Community",
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com",
                     "homepage": "https://symfony.com/contributors"
                 }
             ],
@@ -3590,7 +3619,7 @@
                     "type": "custom"
                 },
                 {
-                    "url": "https://github.com/fabpot",
+                    "url": "https://github.com/wuba21/student-management-system",
                     "type": "github"
                 },
                 {
@@ -3605,12 +3634,12 @@
             "version": "v1.18.1",
             "source": {
                 "type": "git",
-                "url": "https://github.com/symfony/polyfill-intl-idn.git",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "5dcab1bc7146cf8c1beaa4502a3d9be344334251"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/polyfill-intl-idn/zipball/5dcab1bc7146cf8c1beaa4502a3d9be344334251",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "5dcab1bc7146cf8c1beaa4502a3d9be344334251",
                 "shasum": ""
             },
@@ -3630,7 +3659,7 @@
                 },
                 "thanks": {
                     "name": "symfony/polyfill",
-                    "url": "https://github.com/symfony/polyfill"
+                    "url": "https://github.com/wuba21/student-management-system"
                 }
             },
             "autoload": {
@@ -3647,15 +3676,16 @@
             ],
             "authors": [
                 {
-                    "name": "Laurent Bassin",
-                    "email": "laurent@bassin.info"
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com"
                 },
                 {
-                    "name": "Trevor Rowbotham",
-                    "email": "trevor.rowbotham@pm.me"
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com"
                 },
                 {
-                    "name": "Symfony Community",
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com",
                     "homepage": "https://symfony.com/contributors"
                 }
             ],
@@ -3675,7 +3705,7 @@
                     "type": "custom"
                 },
                 {
-                    "url": "https://github.com/fabpot",
+                    "url": "https://github.com/wuba21/student-management-system",
                     "type": "github"
                 },
                 {
@@ -3690,12 +3720,12 @@
             "version": "v1.18.1",
             "source": {
                 "type": "git",
-                "url": "https://github.com/symfony/polyfill-intl-normalizer.git",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "37078a8dd4a2a1e9ab0231af7c6cb671b2ed5a7e"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/polyfill-intl-normalizer/zipball/37078a8dd4a2a1e9ab0231af7c6cb671b2ed5a7e",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "37078a8dd4a2a1e9ab0231af7c6cb671b2ed5a7e",
                 "shasum": ""
             },
@@ -3712,7 +3742,7 @@
                 },
                 "thanks": {
                     "name": "symfony/polyfill",
-                    "url": "https://github.com/symfony/polyfill"
+                    "url": "https://github.com/wuba21/student-management-system"
                 }
             },
             "autoload": {
@@ -3732,11 +3762,12 @@
             ],
             "authors": [
                 {
-                    "name": "Nicolas Grekas",
-                    "email": "p@tchwork.com"
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com"
                 },
                 {
-                    "name": "Symfony Community",
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com",
                     "homepage": "https://symfony.com/contributors"
                 }
             ],
@@ -3756,7 +3787,7 @@
                     "type": "custom"
                 },
                 {
-                    "url": "https://github.com/fabpot",
+                    "url": "https://github.com/wuba21/student-management-system",
                     "type": "github"
                 },
                 {
@@ -3771,12 +3802,12 @@
             "version": "v1.18.1",
             "source": {
                 "type": "git",
-                "url": "https://github.com/symfony/polyfill-mbstring.git",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "a6977d63bf9a0ad4c65cd352709e230876f9904a"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/polyfill-mbstring/zipball/a6977d63bf9a0ad4c65cd352709e230876f9904a",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "a6977d63bf9a0ad4c65cd352709e230876f9904a",
                 "shasum": ""
             },
@@ -3793,7 +3824,7 @@
                 },
                 "thanks": {
                     "name": "symfony/polyfill",
-                    "url": "https://github.com/symfony/polyfill"
+                    "url": "https://github.com/wuba21/student-management-system"
                 }
             },
             "autoload": {
@@ -3810,11 +3841,12 @@
             ],
             "authors": [
                 {
-                    "name": "Nicolas Grekas",
-                    "email": "p@tchwork.com"
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com"
                 },
                 {
-                    "name": "Symfony Community",
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com",
                     "homepage": "https://symfony.com/contributors"
                 }
             ],
@@ -3833,7 +3865,7 @@
                     "type": "custom"
                 },
                 {
-                    "url": "https://github.com/fabpot",
+                    "url": "https://github.com/wuba21/student-management-system",
                     "type": "github"
                 },
                 {
@@ -3848,12 +3880,12 @@
             "version": "v1.18.1",
             "source": {
                 "type": "git",
-                "url": "https://github.com/symfony/polyfill-php70.git",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "0dd93f2c578bdc9c72697eaa5f1dd25644e618d3"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/polyfill-php70/zipball/0dd93f2c578bdc9c72697eaa5f1dd25644e618d3",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "0dd93f2c578bdc9c72697eaa5f1dd25644e618d3",
                 "shasum": ""
             },
@@ -3868,7 +3900,7 @@
                 },
                 "thanks": {
                     "name": "symfony/polyfill",
-                    "url": "https://github.com/symfony/polyfill"
+                    "url": "https://github.com/wuba21/student-management-system"
                 }
             },
             "autoload": {
@@ -3888,11 +3920,12 @@
             ],
             "authors": [
                 {
-                    "name": "Nicolas Grekas",
-                    "email": "p@tchwork.com"
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com"
                 },
                 {
-                    "name": "Symfony Community",
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com",
                     "homepage": "https://symfony.com/contributors"
                 }
             ],
@@ -3910,7 +3943,7 @@
                     "type": "custom"
                 },
                 {
-                    "url": "https://github.com/fabpot",
+                    "url": "https://github.com/wuba21/student-management-system",
                     "type": "github"
                 },
                 {
@@ -3925,12 +3958,12 @@
             "version": "v1.18.1",
             "source": {
                 "type": "git",
-                "url": "https://github.com/symfony/polyfill-php72.git",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "639447d008615574653fb3bc60d1986d7172eaae"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/polyfill-php72/zipball/639447d008615574653fb3bc60d1986d7172eaae",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "639447d008615574653fb3bc60d1986d7172eaae",
                 "shasum": ""
             },
@@ -3944,7 +3977,7 @@
                 },
                 "thanks": {
                     "name": "symfony/polyfill",
-                    "url": "https://github.com/symfony/polyfill"
+                    "url": "https://github.com/wuba21/student-management-system"
                 }
             },
             "autoload": {
@@ -3961,11 +3994,12 @@
             ],
             "authors": [
                 {
-                    "name": "Nicolas Grekas",
-                    "email": "p@tchwork.com"
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com"
                 },
                 {
-                    "name": "Symfony Community",
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com",
                     "homepage": "https://symfony.com/contributors"
                 }
             ],
@@ -3983,7 +4017,7 @@
                     "type": "custom"
                 },
                 {
-                    "url": "https://github.com/fabpot",
+                    "url": "https://github.com/wuba21/student-management-system",
                     "type": "github"
                 },
                 {
@@ -3998,12 +4032,12 @@
             "version": "v1.18.1",
             "source": {
                 "type": "git",
-                "url": "https://github.com/symfony/polyfill-php73.git",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "fffa1a52a023e782cdcc221d781fe1ec8f87fcca"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/polyfill-php73/zipball/fffa1a52a023e782cdcc221d781fe1ec8f87fcca",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "fffa1a52a023e782cdcc221d781fe1ec8f87fcca",
                 "shasum": ""
             },
@@ -4017,7 +4051,7 @@
                 },
                 "thanks": {
                     "name": "symfony/polyfill",
-                    "url": "https://github.com/symfony/polyfill"
+                    "url": "https://github.com/wuba21/student-management-system"
                 }
             },
             "autoload": {
@@ -4037,11 +4071,12 @@
             ],
             "authors": [
                 {
-                    "name": "Nicolas Grekas",
-                    "email": "p@tchwork.com"
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com"
                 },
                 {
-                    "name": "Symfony Community",
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com",
                     "homepage": "https://symfony.com/contributors"
                 }
             ],
@@ -4059,7 +4094,7 @@
                     "type": "custom"
                 },
                 {
-                    "url": "https://github.com/fabpot",
+                    "url": "https://github.com/wuba21/student-management-system",
                     "type": "github"
                 },
                 {
@@ -4074,12 +4109,12 @@
             "version": "v1.18.1",
             "source": {
                 "type": "git",
-                "url": "https://github.com/symfony/polyfill-php80.git",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "d87d5766cbf48d72388a9f6b85f280c8ad51f981"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/polyfill-php80/zipball/d87d5766cbf48d72388a9f6b85f280c8ad51f981",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "d87d5766cbf48d72388a9f6b85f280c8ad51f981",
                 "shasum": ""
             },
@@ -4093,7 +4128,7 @@
                 },
                 "thanks": {
                     "name": "symfony/polyfill",
-                    "url": "https://github.com/symfony/polyfill"
+                    "url": "https://github.com/wuba21/student-management-system"
                 }
             },
             "autoload": {
@@ -4113,15 +4148,16 @@
             ],
             "authors": [
                 {
-                    "name": "Ion Bazan",
-                    "email": "ion.bazan@gmail.com"
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com"
                 },
                 {
-                    "name": "Nicolas Grekas",
-                    "email": "p@tchwork.com"
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com"
                 },
                 {
-                    "name": "Symfony Community",
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com",
                     "homepage": "https://symfony.com/contributors"
                 }
             ],
@@ -4139,7 +4175,7 @@
                     "type": "custom"
                 },
                 {
-                    "url": "https://github.com/fabpot",
+                    "url": "https://github.com/wuba21/student-management-system",
                     "type": "github"
                 },
                 {
@@ -4154,12 +4190,12 @@
             "version": "v4.4.13",
             "source": {
                 "type": "git",
-                "url": "https://github.com/symfony/process.git",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "65e70bab62f3da7089a8d4591fb23fbacacb3479"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/process/zipball/65e70bab62f3da7089a8d4591fb23fbacacb3479",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "65e70bab62f3da7089a8d4591fb23fbacacb3479",
                 "shasum": ""
             },
@@ -4186,11 +4222,12 @@
             ],
             "authors": [
                 {
-                    "name": "Fabien Potencier",
-                    "email": "fabien@symfony.com"
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com"
                 },
                 {
-                    "name": "Symfony Community",
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com",
                     "homepage": "https://symfony.com/contributors"
                 }
             ],
@@ -4202,7 +4239,7 @@
                     "type": "custom"
                 },
                 {
-                    "url": "https://github.com/fabpot",
+                    "url": "https://github.com/wuba21/student-management-system",
                     "type": "github"
                 },
                 {
@@ -4217,12 +4254,12 @@
             "version": "v4.4.13",
             "source": {
                 "type": "git",
-                "url": "https://github.com/symfony/routing.git",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "e3387963565da9bae51d1d3ab8041646cc93bd04"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/routing/zipball/e3387963565da9bae51d1d3ab8041646cc93bd04",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "e3387963565da9bae51d1d3ab8041646cc93bd04",
                 "shasum": ""
             },
@@ -4270,11 +4307,12 @@
             ],
             "authors": [
                 {
-                    "name": "Fabien Potencier",
-                    "email": "fabien@symfony.com"
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com"
                 },
                 {
-                    "name": "Symfony Community",
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com",
                     "homepage": "https://symfony.com/contributors"
                 }
             ],
@@ -4292,7 +4330,7 @@
                     "type": "custom"
                 },
                 {
-                    "url": "https://github.com/fabpot",
+                    "url": "https://github.com/wuba21/student-management-system",
                     "type": "github"
                 },
                 {
@@ -4307,12 +4345,12 @@
             "version": "v2.1.3",
             "source": {
                 "type": "git",
-                "url": "https://github.com/symfony/service-contracts.git",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "58c7475e5457c5492c26cc740cc0ad7464be9442"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/service-contracts/zipball/58c7475e5457c5492c26cc740cc0ad7464be9442",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "58c7475e5457c5492c26cc740cc0ad7464be9442",
                 "shasum": ""
             },
@@ -4330,7 +4368,7 @@
                 },
                 "thanks": {
                     "name": "symfony/contracts",
-                    "url": "https://github.com/symfony/contracts"
+                    "url": "https://github.com/wuba21/student-management-system"
                 }
             },
             "autoload": {
@@ -4344,11 +4382,12 @@
             ],
             "authors": [
                 {
-                    "name": "Nicolas Grekas",
-                    "email": "p@tchwork.com"
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com"
                 },
                 {
-                    "name": "Symfony Community",
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com",
                     "homepage": "https://symfony.com/contributors"
                 }
             ],
@@ -4368,7 +4407,7 @@
                     "type": "custom"
                 },
                 {
-                    "url": "https://github.com/fabpot",
+                    "url": "https://github.com/wuba21/student-management-system",
                     "type": "github"
                 },
                 {
@@ -4383,12 +4422,12 @@
             "version": "v4.4.13",
             "source": {
                 "type": "git",
-                "url": "https://github.com/symfony/translation.git",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "700e6e50174b0cdcf0fa232773bec5c314680575"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/translation/zipball/700e6e50174b0cdcf0fa232773bec5c314680575",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "700e6e50174b0cdcf0fa232773bec5c314680575",
                 "shasum": ""
             },
@@ -4442,11 +4481,12 @@
             ],
             "authors": [
                 {
-                    "name": "Fabien Potencier",
-                    "email": "fabien@symfony.com"
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com"
                 },
                 {
-                    "name": "Symfony Community",
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com",
                     "homepage": "https://symfony.com/contributors"
                 }
             ],
@@ -4458,7 +4498,7 @@
                     "type": "custom"
                 },
                 {
-                    "url": "https://github.com/fabpot",
+                    "url": "https://github.com/wuba21/student-management-system",
                     "type": "github"
                 },
                 {
@@ -4473,12 +4513,12 @@
             "version": "v2.1.3",
             "source": {
                 "type": "git",
-                "url": "https://github.com/symfony/translation-contracts.git",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "616a9773c853097607cf9dd6577d5b143ffdcd63"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/translation-contracts/zipball/616a9773c853097607cf9dd6577d5b143ffdcd63",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "616a9773c853097607cf9dd6577d5b143ffdcd63",
                 "shasum": ""
             },
@@ -4495,7 +4535,7 @@
                 },
                 "thanks": {
                     "name": "symfony/contracts",
-                    "url": "https://github.com/symfony/contracts"
+                    "url": "https://github.com/wuba21/student-management-system"
                 }
             },
             "autoload": {
@@ -4509,11 +4549,12 @@
             ],
             "authors": [
                 {
-                    "name": "Nicolas Grekas",
-                    "email": "p@tchwork.com"
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com"
                 },
                 {
-                    "name": "Symfony Community",
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com",
                     "homepage": "https://symfony.com/contributors"
                 }
             ],
@@ -4533,7 +4574,7 @@
                     "type": "custom"
                 },
                 {
-                    "url": "https://github.com/fabpot",
+                    "url": "https://github.com/wuba21/student-management-system",
                     "type": "github"
                 },
                 {
@@ -4548,12 +4589,12 @@
             "version": "v4.4.13",
             "source": {
                 "type": "git",
-                "url": "https://github.com/symfony/var-dumper.git",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "1bef32329f3166486ab7cb88599cae4875632b99"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/var-dumper/zipball/1bef32329f3166486ab7cb88599cae4875632b99",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "1bef32329f3166486ab7cb88599cae4875632b99",
                 "shasum": ""
             },
@@ -4604,11 +4645,12 @@
             ],
             "authors": [
                 {
-                    "name": "Nicolas Grekas",
-                    "email": "p@tchwork.com"
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com"
                 },
                 {
-                    "name": "Symfony Community",
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com",
                     "homepage": "https://symfony.com/contributors"
                 }
             ],
@@ -4624,7 +4666,7 @@
                     "type": "custom"
                 },
                 {
-                    "url": "https://github.com/fabpot",
+                    "url": "https://github.com/wuba21/student-management-system",
                     "type": "github"
                 },
                 {
@@ -4639,12 +4681,12 @@
             "version": "2.2.3",
             "source": {
                 "type": "git",
-                "url": "https://github.com/tijsverkoyen/CssToInlineStyles.git",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "b43b05cf43c1b6d849478965062b6ef73e223bb5"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/tijsverkoyen/CssToInlineStyles/zipball/b43b05cf43c1b6d849478965062b6ef73e223bb5",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "b43b05cf43c1b6d849478965062b6ef73e223bb5",
                 "shasum": ""
             },
@@ -4674,13 +4716,13 @@
             ],
             "authors": [
                 {
-                    "name": "Tijs Verkoyen",
-                    "email": "css_to_inline_styles@verkoyen.eu",
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com",
                     "role": "Developer"
                 }
             ],
             "description": "CssToInlineStyles is a class that enables you to convert HTML-pages/files into HTML-pages/files with inline styles. This is very useful when you're sending emails.",
-            "homepage": "https://github.com/tijsverkoyen/CssToInlineStyles",
+            "homepage": "https://github.com/wuba21/student-management-system",
             "time": "2020-07-13T06:12:54+00:00"
         },
         {
@@ -4688,12 +4730,12 @@
             "version": "6.10.0",
             "source": {
                 "type": "git",
-                "url": "https://github.com/twilio/twilio-php.git",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "ed7d54168a437794c4bb9ee52fe173c328402b1b"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/twilio/twilio-php/zipball/ed7d54168a437794c4bb9ee52fe173c328402b1b",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "ed7d54168a437794c4bb9ee52fe173c328402b1b",
                 "shasum": ""
             },
@@ -4720,12 +4762,12 @@
             ],
             "authors": [
                 {
-                    "name": "Twilio API Team",
-                    "email": "api@twilio.com"
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com"
                 }
             ],
             "description": "A PHP wrapper for Twilio's API",
-            "homepage": "http://github.com/twilio/twilio-php",
+            "homepage": "https://github.com/wuba21/student-management-system",
             "keywords": [
                 "api",
                 "sms",
@@ -4738,12 +4780,12 @@
             "version": "v3.6.7",
             "source": {
                 "type": "git",
-                "url": "https://github.com/vlucas/phpdotenv.git",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "2065beda6cbe75e2603686907b2e45f6f3a5ad82"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/vlucas/phpdotenv/zipball/2065beda6cbe75e2603686907b2e45f6f3a5ad82",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "2065beda6cbe75e2603686907b2e45f6f3a5ad82",
                 "shasum": ""
             },
@@ -4778,13 +4820,13 @@
             ],
             "authors": [
                 {
-                    "name": "Graham Campbell",
-                    "email": "graham@alt-three.com",
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com",
                     "homepage": "https://gjcampbell.co.uk/"
                 },
                 {
-                    "name": "Vance Lucas",
-                    "email": "vance@vancelucas.com",
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com",
                     "homepage": "https://vancelucas.com/"
                 }
             ],
@@ -4796,7 +4838,7 @@
             ],
             "funding": [
                 {
-                    "url": "https://github.com/GrahamCampbell",
+                    "url": "https://github.com/wuba21/student-management-system",
                     "type": "github"
                 },
                 {
@@ -4813,12 +4855,12 @@
             "version": "v3.4.2",
             "source": {
                 "type": "git",
-                "url": "https://github.com/barryvdh/laravel-debugbar.git",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "91ee8b3acf0d72a4937f4855bd245acbda9910ac"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/barryvdh/laravel-debugbar/zipball/91ee8b3acf0d72a4937f4855bd245acbda9910ac",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "91ee8b3acf0d72a4937f4855bd245acbda9910ac",
                 "shasum": ""
             },
@@ -4863,8 +4905,8 @@
             ],
             "authors": [
                 {
-                    "name": "Barry vd. Heuvel",
-                    "email": "barryvdh@gmail.com"
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com"
                 }
             ],
             "description": "PHP Debugbar integration for Laravel",
@@ -4877,7 +4919,7 @@
             ],
             "funding": [
                 {
-                    "url": "https://github.com/barryvdh",
+                    "url": "https://github.com/wuba21/student-management-system",
                     "type": "github"
                 }
             ],
@@ -4888,12 +4930,12 @@
             "version": "1.3.1",
             "source": {
                 "type": "git",
-                "url": "https://github.com/doctrine/instantiator.git",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "f350df0268e904597e3bd9c4685c53e0e333feea"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/doctrine/instantiator/zipball/f350df0268e904597e3bd9c4685c53e0e333feea",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "f350df0268e904597e3bd9c4685c53e0e333feea",
                 "shasum": ""
             },
@@ -4926,9 +4968,9 @@
             ],
             "authors": [
                 {
-                    "name": "Marco Pivetta",
-                    "email": "ocramius@gmail.com",
-                    "homepage": "http://ocramius.github.com/"
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com",
+                    "homepage": "https://github.com/wuba21/student-management-system"
                 }
             ],
             "description": "A small, lightweight utility to instantiate objects in PHP without invoking their constructors",
@@ -4958,12 +5000,12 @@
             "version": "1.3.5",
             "source": {
                 "type": "git",
-                "url": "https://github.com/facade/flare-client-php.git",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "25907a113bfc212a38d458ae365bfb902b4e7fb8"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/facade/flare-client-php/zipball/25907a113bfc212a38d458ae365bfb902b4e7fb8",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "25907a113bfc212a38d458ae365bfb902b4e7fb8",
                 "shasum": ""
             },
@@ -5000,7 +5042,7 @@
                 "MIT"
             ],
             "description": "Send PHP errors to Flare",
-            "homepage": "https://github.com/facade/flare-client-php",
+            "homepage": "https://github.com/wuba21/student-management-system",
             "keywords": [
                 "exception",
                 "facade",
@@ -5009,7 +5051,7 @@
             ],
             "funding": [
                 {
-                    "url": "https://github.com/spatie",
+                    "url": "https://github.com/wuba21/student-management-system",
                     "type": "github"
                 }
             ],
@@ -5020,12 +5062,12 @@
             "version": "1.16.3",
             "source": {
                 "type": "git",
-                "url": "https://github.com/facade/ignition.git",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "19674150bb46a4de0ba138c747f538fe7be11dbc"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/facade/ignition/zipball/19674150bb46a4de0ba138c747f538fe7be11dbc",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "19674150bb46a4de0ba138c747f538fe7be11dbc",
                 "shasum": ""
             },
@@ -5077,7 +5119,7 @@
                 "MIT"
             ],
             "description": "A beautiful error page for Laravel applications.",
-            "homepage": "https://github.com/facade/ignition",
+            "homepage": "https://github.com/wuba21/student-management-system",
             "keywords": [
                 "error",
                 "flare",
@@ -5091,12 +5133,12 @@
             "version": "1.0.1",
             "source": {
                 "type": "git",
-                "url": "https://github.com/facade/ignition-contracts.git",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "aeab1ce8b68b188a43e81758e750151ad7da796b"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/facade/ignition-contracts/zipball/aeab1ce8b68b188a43e81758e750151ad7da796b",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "aeab1ce8b68b188a43e81758e750151ad7da796b",
                 "shasum": ""
             },
@@ -5120,14 +5162,14 @@
             ],
             "authors": [
                 {
-                    "name": "Freek Van der Herten",
-                    "email": "freek@spatie.be",
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com",
                     "homepage": "https://flareapp.io",
                     "role": "Developer"
                 }
             ],
             "description": "Solution contracts for Ignition",
-            "homepage": "https://github.com/facade/ignition-contracts",
+            "homepage": "https://github.com/wuba21/student-management-system",
             "keywords": [
                 "contracts",
                 "flare",
@@ -5140,12 +5182,12 @@
             "version": "2.7.3",
             "source": {
                 "type": "git",
-                "url": "https://github.com/filp/whoops.git",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "5d5fe9bb3d656b514d455645b3addc5f7ba7714d"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/filp/whoops/zipball/5d5fe9bb3d656b514d455645b3addc5f7ba7714d",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "5d5fe9bb3d656b514d455645b3addc5f7ba7714d",
                 "shasum": ""
             },
@@ -5179,8 +5221,9 @@
             ],
             "authors": [
                 {
-                    "name": "Filipe Dobreira",
-                    "homepage": "https://github.com/filp",
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com",
+                    "homepage": "https://github.com/wuba21/student-management-system",
                     "role": "Developer"
                 }
             ],
@@ -5201,12 +5244,12 @@
             "version": "v1.9.1",
             "source": {
                 "type": "git",
-                "url": "https://github.com/fzaninotto/Faker.git",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "fc10d778e4b84d5bd315dad194661e091d307c6f"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/fzaninotto/Faker/zipball/fc10d778e4b84d5bd315dad194661e091d307c6f",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "fc10d778e4b84d5bd315dad194661e091d307c6f",
                 "shasum": ""
             },
@@ -5235,7 +5278,8 @@
             ],
             "authors": [
                 {
-                    "name": "François Zaninotto"
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com"
                 }
             ],
             "description": "Faker is a PHP library that generates fake data for you.",
@@ -5251,12 +5295,12 @@
             "version": "v2.0.1",
             "source": {
                 "type": "git",
-                "url": "https://github.com/hamcrest/hamcrest-php.git",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "8c3d0a3f6af734494ad8f6fbbee0ba92422859f3"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/hamcrest/hamcrest-php/zipball/8c3d0a3f6af734494ad8f6fbbee0ba92422859f3",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "8c3d0a3f6af734494ad8f6fbbee0ba92422859f3",
                 "shasum": ""
             },
@@ -5298,12 +5342,12 @@
             "version": "v0.2",
             "source": {
                 "type": "git",
-                "url": "https://github.com/JakubOnderka/PHP-Console-Color.git",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "d5deaecff52a0d61ccb613bb3804088da0307191"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/JakubOnderka/PHP-Console-Color/zipball/d5deaecff52a0d61ccb613bb3804088da0307191",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "d5deaecff52a0d61ccb613bb3804088da0307191",
                 "shasum": ""
             },
@@ -5329,8 +5373,8 @@
             ],
             "authors": [
                 {
-                    "name": "Jakub Onderka",
-                    "email": "jakub.onderka@gmail.com"
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com"
                 }
             ],
             "abandoned": "php-parallel-lint/php-console-color",
@@ -5341,12 +5385,12 @@
             "version": "v0.4",
             "source": {
                 "type": "git",
-                "url": "https://github.com/JakubOnderka/PHP-Console-Highlighter.git",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "9f7a229a69d52506914b4bc61bfdb199d90c5547"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/JakubOnderka/PHP-Console-Highlighter/zipball/9f7a229a69d52506914b4bc61bfdb199d90c5547",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "9f7a229a69d52506914b4bc61bfdb199d90c5547",
                 "shasum": ""
             },
@@ -5374,8 +5418,8 @@
             ],
             "authors": [
                 {
-                    "name": "Jakub Onderka",
-                    "email": "acci@acci.cz",
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com",
                     "homepage": "http://www.acci.cz/"
                 }
             ],
@@ -5388,12 +5432,12 @@
             "version": "v1.16.3",
             "source": {
                 "type": "git",
-                "url": "https://github.com/maximebf/php-debugbar.git",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "1a1605b8e9bacb34cc0c6278206d699772e1d372"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/maximebf/php-debugbar/zipball/1a1605b8e9bacb34cc0c6278206d699772e1d372",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "1a1605b8e9bacb34cc0c6278206d699772e1d372",
                 "shasum": ""
             },
@@ -5427,17 +5471,17 @@
             ],
             "authors": [
                 {
-                    "name": "Maxime Bouroumeau-Fuseau",
-                    "email": "maxime.bouroumeau@gmail.com",
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com",
                     "homepage": "http://maximebf.com"
                 },
                 {
-                    "name": "Barry vd. Heuvel",
-                    "email": "barryvdh@gmail.com"
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com"
                 }
             ],
             "description": "Debug bar in the browser for php application",
-            "homepage": "https://github.com/maximebf/php-debugbar",
+            "homepage": "https://github.com/wuba21/student-management-system",
             "keywords": [
                 "debug",
                 "debugbar"
@@ -5449,12 +5493,12 @@
             "version": "1.3.3",
             "source": {
                 "type": "git",
-                "url": "https://github.com/mockery/mockery.git",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "60fa2f67f6e4d3634bb4a45ff3171fa52215800d"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/mockery/mockery/zipball/60fa2f67f6e4d3634bb4a45ff3171fa52215800d",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "60fa2f67f6e4d3634bb4a45ff3171fa52215800d",
                 "shasum": ""
             },
@@ -5483,18 +5527,18 @@
             ],
             "authors": [
                 {
-                    "name": "Pádraic Brady",
-                    "email": "padraic.brady@gmail.com",
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com",
                     "homepage": "http://blog.astrumfutura.com"
                 },
                 {
-                    "name": "Dave Marshall",
-                    "email": "dave.marshall@atstsolutions.co.uk",
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com",
                     "homepage": "http://davedevelopment.co.uk"
                 }
             ],
             "description": "Mockery is a simple yet flexible PHP mock object framework",
-            "homepage": "https://github.com/mockery/mockery",
+            "homepage": "https://github.com/wuba21/student-management-system",
             "keywords": [
                 "BDD",
                 "TDD",
@@ -5514,12 +5558,12 @@
             "version": "1.10.1",
             "source": {
                 "type": "git",
-                "url": "https://github.com/myclabs/DeepCopy.git",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "969b211f9a51aa1f6c01d1d2aef56d3bd91598e5"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/myclabs/DeepCopy/zipball/969b211f9a51aa1f6c01d1d2aef56d3bd91598e5",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "969b211f9a51aa1f6c01d1d2aef56d3bd91598e5",
                 "shasum": ""
             },
@@ -5568,12 +5612,12 @@
             "version": "v3.0.1",
             "source": {
                 "type": "git",
-                "url": "https://github.com/nunomaduro/collision.git",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "af42d339fe2742295a54f6fdd42aaa6f8c4aca68"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/nunomaduro/collision/zipball/af42d339fe2742295a54f6fdd42aaa6f8c4aca68",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "af42d339fe2742295a54f6fdd42aaa6f8c4aca68",
                 "shasum": ""
             },
@@ -5608,8 +5652,8 @@
             ],
             "authors": [
                 {
-                    "name": "Nuno Maduro",
-                    "email": "enunomaduro@gmail.com"
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com"
                 }
             ],
             "description": "Cli error handling for console/command-line PHP applications.",
@@ -5632,12 +5676,12 @@
             "version": "1.0.3",
             "source": {
                 "type": "git",
-                "url": "https://github.com/phar-io/manifest.git",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "7761fcacf03b4d4f16e7ccb606d4879ca431fcf4"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/phar-io/manifest/zipball/7761fcacf03b4d4f16e7ccb606d4879ca431fcf4",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "7761fcacf03b4d4f16e7ccb606d4879ca431fcf4",
                 "shasum": ""
             },
@@ -5664,18 +5708,18 @@
             ],
             "authors": [
                 {
-                    "name": "Arne Blankerts",
-                    "email": "arne@blankerts.de",
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com",
                     "role": "Developer"
                 },
                 {
-                    "name": "Sebastian Heuer",
-                    "email": "sebastian@phpeople.de",
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com",
                     "role": "Developer"
                 },
                 {
-                    "name": "Sebastian Bergmann",
-                    "email": "sebastian@phpunit.de",
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com",
                     "role": "Developer"
                 }
             ],
@@ -5687,12 +5731,12 @@
             "version": "2.0.1",
             "source": {
                 "type": "git",
-                "url": "https://github.com/phar-io/version.git",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "45a2ec53a73c70ce41d55cedef9063630abaf1b6"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/phar-io/version/zipball/45a2ec53a73c70ce41d55cedef9063630abaf1b6",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "45a2ec53a73c70ce41d55cedef9063630abaf1b6",
                 "shasum": ""
             },
@@ -5711,18 +5755,18 @@
             ],
             "authors": [
                 {
-                    "name": "Arne Blankerts",
-                    "email": "arne@blankerts.de",
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com",
                     "role": "Developer"
                 },
                 {
-                    "name": "Sebastian Heuer",
-                    "email": "sebastian@phpeople.de",
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com",
                     "role": "Developer"
                 },
                 {
-                    "name": "Sebastian Bergmann",
-                    "email": "sebastian@phpunit.de",
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com",
                     "role": "Developer"
                 }
             ],
@@ -5734,12 +5778,12 @@
             "version": "2.2.0",
             "source": {
                 "type": "git",
-                "url": "https://github.com/phpDocumentor/ReflectionCommon.git",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "1d01c49d4ed62f25aa84a747ad35d5a16924662b"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/phpDocumentor/ReflectionCommon/zipball/1d01c49d4ed62f25aa84a747ad35d5a16924662b",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "1d01c49d4ed62f25aa84a747ad35d5a16924662b",
                 "shasum": ""
             },
@@ -5763,8 +5807,8 @@
             ],
             "authors": [
                 {
-                    "name": "Jaap van Otterdijk",
-                    "email": "opensource@ijaap.nl"
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com"
                 }
             ],
             "description": "Common reflection classes used by phpdocumentor to reflect the code structure",
@@ -5783,12 +5827,12 @@
             "version": "5.2.1",
             "source": {
                 "type": "git",
-                "url": "https://github.com/phpDocumentor/ReflectionDocBlock.git",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "d870572532cd70bc3fab58f2e23ad423c8404c44"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/phpDocumentor/ReflectionDocBlock/zipball/d870572532cd70bc3fab58f2e23ad423c8404c44",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "d870572532cd70bc3fab58f2e23ad423c8404c44",
                 "shasum": ""
             },
@@ -5819,12 +5863,12 @@
             ],
             "authors": [
                 {
-                    "name": "Mike van Riel",
-                    "email": "me@mikevanriel.com"
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com"
                 },
                 {
-                    "name": "Jaap van Otterdijk",
-                    "email": "account@ijaap.nl"
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com"
                 }
             ],
             "description": "With this component, a library can provide support for annotations via DocBlocks or otherwise retrieve information that is embedded in a DocBlock.",
@@ -5835,12 +5879,12 @@
             "version": "1.3.0",
             "source": {
                 "type": "git",
-                "url": "https://github.com/phpDocumentor/TypeResolver.git",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "e878a14a65245fbe78f8080eba03b47c3b705651"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/phpDocumentor/TypeResolver/zipball/e878a14a65245fbe78f8080eba03b47c3b705651",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "e878a14a65245fbe78f8080eba03b47c3b705651",
                 "shasum": ""
             },
@@ -5868,8 +5912,8 @@
             ],
             "authors": [
                 {
-                    "name": "Mike van Riel",
-                    "email": "me@mikevanriel.com"
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com"
                 }
             ],
             "description": "A PSR-5 based resolver of Class names, Types and Structural Element Names",
@@ -5880,12 +5924,12 @@
             "version": "1.11.1",
             "source": {
                 "type": "git",
-                "url": "https://github.com/phpspec/prophecy.git",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "b20034be5efcdab4fb60ca3a29cba2949aead160"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/phpspec/prophecy/zipball/b20034be5efcdab4fb60ca3a29cba2949aead160",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "b20034be5efcdab4fb60ca3a29cba2949aead160",
                 "shasum": ""
             },
@@ -5917,17 +5961,17 @@
             ],
             "authors": [
                 {
-                    "name": "Konstantin Kudryashov",
-                    "email": "ever.zet@gmail.com",
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com",
                     "homepage": "http://everzet.com"
                 },
                 {
-                    "name": "Marcello Duarte",
-                    "email": "marcello.duarte@gmail.com"
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com"
                 }
             ],
             "description": "Highly opinionated mocking framework for PHP 5.3+",
-            "homepage": "https://github.com/phpspec/prophecy",
+            "homepage": "https://github.com/wuba21/student-management-system",
             "keywords": [
                 "Double",
                 "Dummy",
@@ -5943,12 +5987,12 @@
             "version": "7.0.10",
             "source": {
                 "type": "git",
-                "url": "https://github.com/sebastianbergmann/php-code-coverage.git",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "f1884187926fbb755a9aaf0b3836ad3165b478bf"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/sebastianbergmann/php-code-coverage/zipball/f1884187926fbb755a9aaf0b3836ad3165b478bf",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "f1884187926fbb755a9aaf0b3836ad3165b478bf",
                 "shasum": ""
             },
@@ -5987,13 +6031,13 @@
             ],
             "authors": [
                 {
-                    "name": "Sebastian Bergmann",
-                    "email": "sebastian@phpunit.de",
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com",
                     "role": "lead"
                 }
             ],
             "description": "Library that provides collection, processing, and rendering functionality for PHP code coverage information.",
-            "homepage": "https://github.com/sebastianbergmann/php-code-coverage",
+            "homepage": "https://github.com/wuba21/student-management-system",
             "keywords": [
                 "coverage",
                 "testing",
@@ -6006,12 +6050,12 @@
             "version": "2.0.2",
             "source": {
                 "type": "git",
-                "url": "https://github.com/sebastianbergmann/php-file-iterator.git",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "050bedf145a257b1ff02746c31894800e5122946"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/sebastianbergmann/php-file-iterator/zipball/050bedf145a257b1ff02746c31894800e5122946",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "050bedf145a257b1ff02746c31894800e5122946",
                 "shasum": ""
             },
@@ -6038,13 +6082,13 @@
             ],
             "authors": [
                 {
-                    "name": "Sebastian Bergmann",
-                    "email": "sebastian@phpunit.de",
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com",
                     "role": "lead"
                 }
             ],
             "description": "FilterIterator implementation that filters files based on a list of suffixes.",
-            "homepage": "https://github.com/sebastianbergmann/php-file-iterator/",
+            "homepage": "https://github.com/wuba21/student-management-system",
             "keywords": [
                 "filesystem",
                 "iterator"
@@ -6056,12 +6100,12 @@
             "version": "1.2.1",
             "source": {
                 "type": "git",
-                "url": "https://github.com/sebastianbergmann/php-text-template.git",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "31f8b717e51d9a2afca6c9f046f5d69fc27c8686"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/sebastianbergmann/php-text-template/zipball/31f8b717e51d9a2afca6c9f046f5d69fc27c8686",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "31f8b717e51d9a2afca6c9f046f5d69fc27c8686",
                 "shasum": ""
             },
@@ -6080,13 +6124,13 @@
             ],
             "authors": [
                 {
-                    "name": "Sebastian Bergmann",
-                    "email": "sebastian@phpunit.de",
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com",
                     "role": "lead"
                 }
             ],
             "description": "Simple template engine.",
-            "homepage": "https://github.com/sebastianbergmann/php-text-template/",
+            "homepage": "https://github.com/wuba21/student-management-system",
             "keywords": [
                 "template"
             ],
@@ -6097,12 +6141,12 @@
             "version": "2.1.2",
             "source": {
                 "type": "git",
-                "url": "https://github.com/sebastianbergmann/php-timer.git",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "1038454804406b0b5f5f520358e78c1c2f71501e"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/sebastianbergmann/php-timer/zipball/1038454804406b0b5f5f520358e78c1c2f71501e",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "1038454804406b0b5f5f520358e78c1c2f71501e",
                 "shasum": ""
             },
@@ -6129,13 +6173,13 @@
             ],
             "authors": [
                 {
-                    "name": "Sebastian Bergmann",
-                    "email": "sebastian@phpunit.de",
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com",
                     "role": "lead"
                 }
             ],
             "description": "Utility class for timing",
-            "homepage": "https://github.com/sebastianbergmann/php-timer/",
+            "homepage": "https://github.com/wuba21/student-management-system",
             "keywords": [
                 "timer"
             ],
@@ -6146,12 +6190,12 @@
             "version": "3.1.1",
             "source": {
                 "type": "git",
-                "url": "https://github.com/sebastianbergmann/php-token-stream.git",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "995192df77f63a59e47f025390d2d1fdf8f425ff"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/sebastianbergmann/php-token-stream/zipball/995192df77f63a59e47f025390d2d1fdf8f425ff",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "995192df77f63a59e47f025390d2d1fdf8f425ff",
                 "shasum": ""
             },
@@ -6179,12 +6223,12 @@
             ],
             "authors": [
                 {
-                    "name": "Sebastian Bergmann",
-                    "email": "sebastian@phpunit.de"
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com"
                 }
             ],
             "description": "Wrapper around PHP's tokenizer extension.",
-            "homepage": "https://github.com/sebastianbergmann/php-token-stream/",
+            "homepage": "https://github.com/wuba21/student-management-system",
             "keywords": [
                 "tokenizer"
             ],
@@ -6196,12 +6240,12 @@
             "version": "8.5.8",
             "source": {
                 "type": "git",
-                "url": "https://github.com/sebastianbergmann/phpunit.git",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "34c18baa6a44f1d1fbf0338907139e9dce95b997"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/sebastianbergmann/phpunit/zipball/34c18baa6a44f1d1fbf0338907139e9dce95b997",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "34c18baa6a44f1d1fbf0338907139e9dce95b997",
                 "shasum": ""
             },
@@ -6260,8 +6304,8 @@
             ],
             "authors": [
                 {
-                    "name": "Sebastian Bergmann",
-                    "email": "sebastian@phpunit.de",
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com",
                     "role": "lead"
                 }
             ],
@@ -6278,7 +6322,7 @@
                     "type": "custom"
                 },
                 {
-                    "url": "https://github.com/sebastianbergmann",
+                    "url": "https://github.com/wuba21/student-management-system",
                     "type": "github"
                 }
             ],
@@ -6289,12 +6333,12 @@
             "version": "v9.18.1.2",
             "source": {
                 "type": "git",
-                "url": "https://github.com/scrivo/highlight.php.git",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "efb6e445494a9458aa59b0af5edfa4bdcc6809d9"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/scrivo/highlight.php/zipball/efb6e445494a9458aa59b0af5edfa4bdcc6809d9",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "efb6e445494a9458aa59b0af5edfa4bdcc6809d9",
                 "shasum": ""
             },
@@ -6328,17 +6372,20 @@
             ],
             "authors": [
                 {
-                    "name": "Geert Bergman",
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com",
                     "homepage": "http://www.scrivo.org/",
                     "role": "Project Author"
                 },
                 {
-                    "name": "Vladimir Jimenez",
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com",
                     "homepage": "https://allejo.io",
                     "role": "Maintainer"
                 },
                 {
-                    "name": "Martin Folkers",
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com",
                     "homepage": "https://twobrain.io",
                     "role": "Contributor"
                 }
@@ -6353,7 +6400,7 @@
             ],
             "funding": [
                 {
-                    "url": "https://github.com/allejo",
+                    "url": "https://github.com/wuba21/student-management-system",
                     "type": "github"
                 }
             ],
@@ -6364,12 +6411,12 @@
             "version": "1.0.1",
             "source": {
                 "type": "git",
-                "url": "https://github.com/sebastianbergmann/code-unit-reverse-lookup.git",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "4419fcdb5eabb9caa61a27c7a1db532a6b55dd18"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/sebastianbergmann/code-unit-reverse-lookup/zipball/4419fcdb5eabb9caa61a27c7a1db532a6b55dd18",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "4419fcdb5eabb9caa61a27c7a1db532a6b55dd18",
                 "shasum": ""
             },
@@ -6396,12 +6443,12 @@
             ],
             "authors": [
                 {
-                    "name": "Sebastian Bergmann",
-                    "email": "sebastian@phpunit.de"
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com"
                 }
             ],
             "description": "Looks up which function or method a line of code belongs to",
-            "homepage": "https://github.com/sebastianbergmann/code-unit-reverse-lookup/",
+            "homepage": "https://github.com/wuba21/student-management-system",
             "time": "2017-03-04T06:30:41+00:00"
         },
         {
@@ -6409,12 +6456,12 @@
             "version": "3.0.2",
             "source": {
                 "type": "git",
-                "url": "https://github.com/sebastianbergmann/comparator.git",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "5de4fc177adf9bce8df98d8d141a7559d7ccf6da"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/sebastianbergmann/comparator/zipball/5de4fc177adf9bce8df98d8d141a7559d7ccf6da",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "5de4fc177adf9bce8df98d8d141a7559d7ccf6da",
                 "shasum": ""
             },
@@ -6443,24 +6490,24 @@
             ],
             "authors": [
                 {
-                    "name": "Jeff Welch",
-                    "email": "whatthejeff@gmail.com"
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com"
                 },
                 {
-                    "name": "Volker Dusch",
-                    "email": "github@wallbash.com"
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com"
                 },
                 {
-                    "name": "Bernhard Schussek",
-                    "email": "bschussek@2bepublished.at"
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com"
                 },
                 {
-                    "name": "Sebastian Bergmann",
-                    "email": "sebastian@phpunit.de"
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com"
                 }
             ],
             "description": "Provides the functionality to compare PHP values for equality",
-            "homepage": "https://github.com/sebastianbergmann/comparator",
+            "homepage": "https://github.com/wuba21/student-management-system",
             "keywords": [
                 "comparator",
                 "compare",
@@ -6473,12 +6520,12 @@
             "version": "3.0.2",
             "source": {
                 "type": "git",
-                "url": "https://github.com/sebastianbergmann/diff.git",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "720fcc7e9b5cf384ea68d9d930d480907a0c1a29"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/sebastianbergmann/diff/zipball/720fcc7e9b5cf384ea68d9d930d480907a0c1a29",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "720fcc7e9b5cf384ea68d9d930d480907a0c1a29",
                 "shasum": ""
             },
@@ -6506,16 +6553,16 @@
             ],
             "authors": [
                 {
-                    "name": "Kore Nordmann",
-                    "email": "mail@kore-nordmann.de"
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com"
                 },
                 {
-                    "name": "Sebastian Bergmann",
-                    "email": "sebastian@phpunit.de"
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com"
                 }
             ],
             "description": "Diff implementation",
-            "homepage": "https://github.com/sebastianbergmann/diff",
+            "homepage": "https://github.com/wuba21/student-management-system",
             "keywords": [
                 "diff",
                 "udiff",
@@ -6529,12 +6576,12 @@
             "version": "4.2.3",
             "source": {
                 "type": "git",
-                "url": "https://github.com/sebastianbergmann/environment.git",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "464c90d7bdf5ad4e8a6aea15c091fec0603d4368"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/sebastianbergmann/environment/zipball/464c90d7bdf5ad4e8a6aea15c091fec0603d4368",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "464c90d7bdf5ad4e8a6aea15c091fec0603d4368",
                 "shasum": ""
             },
@@ -6564,12 +6611,12 @@
             ],
             "authors": [
                 {
-                    "name": "Sebastian Bergmann",
-                    "email": "sebastian@phpunit.de"
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com"
                 }
             ],
             "description": "Provides functionality to handle HHVM/PHP environments",
-            "homepage": "http://www.github.com/sebastianbergmann/environment",
+            "homepage": "https://github.com/wuba21/student-management-system",
             "keywords": [
                 "Xdebug",
                 "environment",
@@ -6582,12 +6629,12 @@
             "version": "3.1.2",
             "source": {
                 "type": "git",
-                "url": "https://github.com/sebastianbergmann/exporter.git",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "68609e1261d215ea5b21b7987539cbfbe156ec3e"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/sebastianbergmann/exporter/zipball/68609e1261d215ea5b21b7987539cbfbe156ec3e",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "68609e1261d215ea5b21b7987539cbfbe156ec3e",
                 "shasum": ""
             },
@@ -6616,28 +6663,28 @@
             ],
             "authors": [
                 {
-                    "name": "Sebastian Bergmann",
-                    "email": "sebastian@phpunit.de"
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com"
                 },
                 {
-                    "name": "Jeff Welch",
-                    "email": "whatthejeff@gmail.com"
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com"
                 },
                 {
-                    "name": "Volker Dusch",
-                    "email": "github@wallbash.com"
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com"
                 },
                 {
-                    "name": "Adam Harvey",
-                    "email": "aharvey@php.net"
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com"
                 },
                 {
-                    "name": "Bernhard Schussek",
-                    "email": "bschussek@gmail.com"
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com"
                 }
             ],
             "description": "Provides the functionality to export PHP variables for visualization",
-            "homepage": "http://www.github.com/sebastianbergmann/exporter",
+            "homepage": "https://github.com/wuba21/student-management-system",
             "keywords": [
                 "export",
                 "exporter"
@@ -6649,12 +6696,12 @@
             "version": "3.0.0",
             "source": {
                 "type": "git",
-                "url": "https://github.com/sebastianbergmann/global-state.git",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "edf8a461cf1d4005f19fb0b6b8b95a9f7fa0adc4"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/sebastianbergmann/global-state/zipball/edf8a461cf1d4005f19fb0b6b8b95a9f7fa0adc4",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "edf8a461cf1d4005f19fb0b6b8b95a9f7fa0adc4",
                 "shasum": ""
             },
@@ -6687,12 +6734,12 @@
             ],
             "authors": [
                 {
-                    "name": "Sebastian Bergmann",
-                    "email": "sebastian@phpunit.de"
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com"
                 }
             ],
             "description": "Snapshotting of global state",
-            "homepage": "http://www.github.com/sebastianbergmann/global-state",
+            "homepage": "https://github.com/wuba21/student-management-system",
             "keywords": [
                 "global state"
             ],
@@ -6703,12 +6750,12 @@
             "version": "3.0.3",
             "source": {
                 "type": "git",
-                "url": "https://github.com/sebastianbergmann/object-enumerator.git",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "7cfd9e65d11ffb5af41198476395774d4c8a84c5"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/sebastianbergmann/object-enumerator/zipball/7cfd9e65d11ffb5af41198476395774d4c8a84c5",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "7cfd9e65d11ffb5af41198476395774d4c8a84c5",
                 "shasum": ""
             },
@@ -6737,12 +6784,12 @@
             ],
             "authors": [
                 {
-                    "name": "Sebastian Bergmann",
-                    "email": "sebastian@phpunit.de"
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com"
                 }
             ],
             "description": "Traverses array structures and object graphs to enumerate all referenced objects",
-            "homepage": "https://github.com/sebastianbergmann/object-enumerator/",
+            "homepage": "https://github.com/wuba21/student-management-system",
             "time": "2017-08-03T12:35:26+00:00"
         },
         {
@@ -6750,12 +6797,12 @@
             "version": "1.1.1",
             "source": {
                 "type": "git",
-                "url": "https://github.com/sebastianbergmann/object-reflector.git",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "773f97c67f28de00d397be301821b06708fca0be"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/sebastianbergmann/object-reflector/zipball/773f97c67f28de00d397be301821b06708fca0be",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "773f97c67f28de00d397be301821b06708fca0be",
                 "shasum": ""
             },
@@ -6782,12 +6829,12 @@
             ],
             "authors": [
                 {
-                    "name": "Sebastian Bergmann",
-                    "email": "sebastian@phpunit.de"
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com"
                 }
             ],
             "description": "Allows reflection of object attributes, including inherited and non-public ones",
-            "homepage": "https://github.com/sebastianbergmann/object-reflector/",
+            "homepage": "https://github.com/wuba21/student-management-system",
             "time": "2017-03-29T09:07:27+00:00"
         },
         {
@@ -6795,12 +6842,12 @@
             "version": "3.0.0",
             "source": {
                 "type": "git",
-                "url": "https://github.com/sebastianbergmann/recursion-context.git",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "5b0cd723502bac3b006cbf3dbf7a1e3fcefe4fa8"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/sebastianbergmann/recursion-context/zipball/5b0cd723502bac3b006cbf3dbf7a1e3fcefe4fa8",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "5b0cd723502bac3b006cbf3dbf7a1e3fcefe4fa8",
                 "shasum": ""
             },
@@ -6827,20 +6874,20 @@
             ],
             "authors": [
                 {
-                    "name": "Jeff Welch",
-                    "email": "whatthejeff@gmail.com"
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com"
                 },
                 {
-                    "name": "Sebastian Bergmann",
-                    "email": "sebastian@phpunit.de"
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com"
                 },
                 {
-                    "name": "Adam Harvey",
-                    "email": "aharvey@php.net"
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com"
                 }
             ],
             "description": "Provides functionality to recursively process PHP variables",
-            "homepage": "http://www.github.com/sebastianbergmann/recursion-context",
+            "homepage": "https://github.com/wuba21/student-management-system",
             "time": "2017-03-03T06:23:57+00:00"
         },
         {
@@ -6848,12 +6895,12 @@
             "version": "2.0.1",
             "source": {
                 "type": "git",
-                "url": "https://github.com/sebastianbergmann/resource-operations.git",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "4d7a795d35b889bf80a0cc04e08d77cedfa917a9"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/sebastianbergmann/resource-operations/zipball/4d7a795d35b889bf80a0cc04e08d77cedfa917a9",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "4d7a795d35b889bf80a0cc04e08d77cedfa917a9",
                 "shasum": ""
             },
@@ -6877,12 +6924,12 @@
             ],
             "authors": [
                 {
-                    "name": "Sebastian Bergmann",
-                    "email": "sebastian@phpunit.de"
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com"
                 }
             ],
             "description": "Provides a list of PHP built-in functions that operate on resources",
-            "homepage": "https://www.github.com/sebastianbergmann/resource-operations",
+            "homepage": "https://github.com/wuba21/student-management-system",
             "time": "2018-10-04T04:07:39+00:00"
         },
         {
@@ -6890,12 +6937,12 @@
             "version": "1.1.3",
             "source": {
                 "type": "git",
-                "url": "https://github.com/sebastianbergmann/type.git",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "3aaaa15fa71d27650d62a948be022fe3b48541a3"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/sebastianbergmann/type/zipball/3aaaa15fa71d27650d62a948be022fe3b48541a3",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "3aaaa15fa71d27650d62a948be022fe3b48541a3",
                 "shasum": ""
             },
@@ -6922,13 +6969,13 @@
             ],
             "authors": [
                 {
-                    "name": "Sebastian Bergmann",
-                    "email": "sebastian@phpunit.de",
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com",
                     "role": "lead"
                 }
             ],
             "description": "Collection of value objects that represent the types of the PHP type system",
-            "homepage": "https://github.com/sebastianbergmann/type",
+            "homepage": "https://github.com/wuba21/student-management-system",
             "time": "2019-07-02T08:10:15+00:00"
         },
         {
@@ -6936,12 +6983,12 @@
             "version": "2.0.1",
             "source": {
                 "type": "git",
-                "url": "https://github.com/sebastianbergmann/version.git",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "99732be0ddb3361e16ad77b68ba41efc8e979019"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/sebastianbergmann/version/zipball/99732be0ddb3361e16ad77b68ba41efc8e979019",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "99732be0ddb3361e16ad77b68ba41efc8e979019",
                 "shasum": ""
             },
@@ -6965,13 +7012,13 @@
             ],
             "authors": [
                 {
-                    "name": "Sebastian Bergmann",
-                    "email": "sebastian@phpunit.de",
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com",
                     "role": "lead"
                 }
             ],
             "description": "Library that helps with managing the version number of Git-hosted PHP projects",
-            "homepage": "https://github.com/sebastianbergmann/version",
+            "homepage": "https://github.com/wuba21/student-management-system",
             "time": "2016-10-03T07:35:21+00:00"
         },
         {
@@ -6979,12 +7026,12 @@
             "version": "1.2.0",
             "source": {
                 "type": "git",
-                "url": "https://github.com/theseer/tokenizer.git",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "75a63c33a8577608444246075ea0af0d052e452a"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/theseer/tokenizer/zipball/75a63c33a8577608444246075ea0af0d052e452a",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "75a63c33a8577608444246075ea0af0d052e452a",
                 "shasum": ""
             },
@@ -7006,15 +7053,15 @@
             ],
             "authors": [
                 {
-                    "name": "Arne Blankerts",
-                    "email": "arne@blankerts.de",
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com",
                     "role": "Developer"
                 }
             ],
             "description": "A small library for converting tokenized PHP source code into XML and potentially other formats",
             "funding": [
                 {
-                    "url": "https://github.com/theseer",
+                    "url": "https://github.com/wuba21/student-management-system",
                     "type": "github"
                 }
             ],
@@ -7025,12 +7072,12 @@
             "version": "1.9.1",
             "source": {
                 "type": "git",
-                "url": "https://github.com/webmozart/assert.git",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "bafc69caeb4d49c39fd0779086c03a3738cbb389"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/webmozart/assert/zipball/bafc69caeb4d49c39fd0779086c03a3738cbb389",
+                "url": "https://github.com/wuba21/student-management-system",
                 "reference": "bafc69caeb4d49c39fd0779086c03a3738cbb389",
                 "shasum": ""
             },
@@ -7057,8 +7104,8 @@
             ],
             "authors": [
                 {
-                    "name": "Bernhard Schussek",
-                    "email": "bschussek@gmail.com"
+                    "name": "wubante",
+                    "email": "wubante92@gmail.com"
                 }
             ],
             "description": "Assertions to validate method input/output with nice error messages.",
