@@ -3,8 +3,11 @@
 namespace Tests\Feature;
 
 use App\Http\Helpers\AppHelper;
+use App\Http\Controllers\Backend\MarkController;
+use App\IClass;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Schema;
 use RuntimeException;
 use Tests\TestCase;
@@ -12,6 +15,7 @@ use DatabaseSeeder;
 use DemoAppDataSeeder;
 use DemoSiteDataSeeder;
 use UsersTableSeeder;
+use EthiopianEducationStructureSeeder;
 
 class SystemInitializationSeederTest extends TestCase
 {
@@ -64,10 +68,41 @@ class SystemInitializationSeederTest extends TestCase
         $schema->create('i_classes', function (Blueprint $table) {
             $table->increments('id');
             $table->string('name');
+            $table->integer('numeric_value')->nullable();
+            $table->integer('order')->default(0);
+            $table->string('group',20)->nullable();
+            $table->boolean('have_elective_subject')->default(false);
+            $table->boolean('have_selective_subject')->default(false);
+            $table->unsignedInteger('max_selective_subject')->nullable();
+            $table->unsignedInteger('duration')->default(1);
+            $table->unsignedInteger('is_open_for_admission')->default(0);
+            $table->string('status',1)->default('1');
+            $table->timestamps();
+            $table->softDeletes();
+            $table->unsignedInteger('created_by')->nullable();
+            $table->unsignedInteger('updated_by')->nullable();
+            $table->unsignedInteger('deleted_by')->nullable();
         });
         $schema->create('students', function (Blueprint $table) {
             $table->increments('id');
             $table->string('name');
+        });
+        $schema->create('sections', function (Blueprint $table) {
+            $table->increments('id');
+            $table->string('name');
+            $table->unsignedInteger('class_id');
+            $table->unsignedInteger('capacity');
+            $table->string('status', 1)->default('1');
+            $table->softDeletes();
+        });
+        $schema->create('registrations', function (Blueprint $table) {
+            $table->increments('id');
+            $table->unsignedInteger('academic_year_id');
+            $table->unsignedInteger('class_id');
+            $table->unsignedInteger('section_id');
+            $table->unsignedInteger('roll_no')->nullable();
+            $table->string('status', 1)->default('1');
+            $table->softDeletes();
         });
     }
 
@@ -213,6 +248,98 @@ class SystemInitializationSeederTest extends TestCase
         }
 
         $this->assertSame(0, DB::table('i_classes')->count());
+    }
+
+    public function test_ethiopian_grade_structure_uses_grade_and_stream_order()
+    {
+        $this->seed(EthiopianEducationStructureSeeder::class);
+
+        $grades = IClass::orderBy('order', 'asc')
+            ->orderBy('name', 'asc')
+            ->get()
+            ->map(function ($class) {
+                return [
+                    'name' => $class->name,
+                    'code' => (int) $class->numeric_value,
+                    'order' => (int) $class->order,
+                    'group' => $class->group,
+                ];
+            })
+            ->all();
+
+        $this->assertCount(6, $grades);
+        $this->assertSame([92, 93, 94, 95, 96, 97], array_column($grades, 'code'));
+        $this->assertSame([9, 10, 11, 11, 12, 12], array_column($grades, 'order'));
+        $this->assertTrue(IClass::where('name', 'Grade 11 - Natural Science')->exists());
+        $this->assertTrue(IClass::where('name', 'Grade 12 - Social Science')->exists());
+    }
+
+    public function test_superadmin_bypasses_undefined_sidebar_permissions()
+    {
+        $superAdmin = new \App\User();
+        $superAdmin->is_super_admin = true;
+
+        $this->assertTrue(Gate::forUser($superAdmin)->allows('missing.sidebar.permission'));
+    }
+
+    public function test_promotion_allocates_only_free_section_seats_and_unused_roll_numbers()
+    {
+        DB::table('sections')->insert([
+            ['id' => 1, 'name' => 'A', 'class_id' => 20, 'capacity' => 2, 'status' => '1'],
+            ['id' => 2, 'name' => 'B', 'class_id' => 20, 'capacity' => 3, 'status' => '1'],
+        ]);
+        DB::table('registrations')->insert([
+            [
+                'academic_year_id' => 2026,
+                'class_id' => 20,
+                'section_id' => 1,
+                'roll_no' => 1,
+                'status' => '1',
+                'deleted_at' => null,
+            ],
+            [
+                'academic_year_id' => 2026,
+                'class_id' => 20,
+                'section_id' => 1,
+                'roll_no' => 2,
+                'status' => '1',
+                'deleted_at' => null,
+            ],
+            [
+                'academic_year_id' => 2026,
+                'class_id' => 20,
+                'section_id' => 2,
+                'roll_no' => 1,
+                'status' => '1',
+                'deleted_at' => null,
+            ],
+            [
+                'academic_year_id' => 2026,
+                'class_id' => 20,
+                'section_id' => 2,
+                'roll_no' => 2,
+                'status' => '1',
+                'deleted_at' => now(),
+            ],
+        ]);
+
+        $controller = new MarkController();
+        $getSections = new \ReflectionMethod(MarkController::class, 'getPromotionSections');
+        $getSections->setAccessible(true);
+        $sections = $getSections->invoke($controller, 20, 2026);
+
+        $this->assertSame([0, 2], array_column($sections, 'remaining_capacity'));
+
+        $allocateSection = new \ReflectionMethod(MarkController::class, 'allocatePromotionSection');
+        $allocateSection->setAccessible(true);
+        $sectionIndex = 0;
+        $arguments = [&$sections, &$sectionIndex];
+        $this->assertSame([2, 2], $allocateSection->invokeArgs($controller, $arguments));
+        $this->assertSame([2, 3], $allocateSection->invokeArgs($controller, $arguments));
+        $this->assertSame([0, 0], array_column($sections, 'remaining_capacity'));
+
+        $this->expectException(RuntimeException::class);
+        $allocateSection->invokeArgs($controller, $arguments);
     }
 
     public function test_legacy_migrations_refuse_to_replace_existing_history_tables()

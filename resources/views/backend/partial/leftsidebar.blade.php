@@ -281,9 +281,42 @@
 
             </li>
 
+            @canany(['settings.institute', 'administrator.academic_year', 'settings.report'])
+                <li class="treeview">
+                    <a href="#">
+                        <i class="fa fa-cogs"></i>
+                        <span>@lang('backend.settings')</span>
+                        <span class="pull-right-container"><i class="fa fa-angle-left pull-right"></i></span>
+                    </a>
+                    <ul class="treeview-menu">
+                        @can('settings.institute')
+                            <li>
+                                <a href="{{ URL::route('settings.institute') }}">
+                                    <i class="fa fa-building"></i> <span>@lang('backend.institute_settings')</span>
+                                </a>
+                            </li>
+                        @endcan
+                        @can('administrator.academic_year')
+                            <li>
+                                <a href="{{ URL::route('administrator.academic_year') }}">
+                                    <i class="fa fa-calendar-plus-o"></i> <span>@lang('backend.academic_year')</span>
+                                </a>
+                            </li>
+                        @endcan
+                        @can('settings.report')
+                            <li>
+                                <a href="{{ URL::route('settings.report') }}">
+                                    <i class="fa fa-file-pdf-o"></i> <span>@lang('backend.report_settings')</span>
+                                </a>
+                            </li>
+                        @endcan
+                    </ul>
+                </li>
+            @endcanany
+
             <!-- Frontend Website links and settings -->
             @notrole('Student')
-            @if($frontend_website)
+            @if($frontend_website || auth()->user()->is_super_admin)
                 <li class="treeview">
                     <a href="#"><i class="fa fa-globe"></i>
                         <span>@lang('backend.site')</span>
@@ -406,27 +439,6 @@
                     <span>@lang('backend.administrator')</span><span class="pull-right-container"><i class="fa fa-angle-left pull-right"></i></span>
                 </a>
                 <ul class="treeview-menu">
-                   @can('settings.institute')
-                        <li>
-                            <a href="{{ URL::route('settings.institute') }}">
-                                <i class="fa fa-building"></i> <span>@lang('backend.institute_settings')</span>
-                            </a>
-                        </li>
-                   @endcan
-                   @can('administrator.academic_year')
-                        <li>
-                            <a href="{{ URL::route('administrator.academic_year') }}">
-                                <i class="fa fa-calendar-plus-o"></i> <span>@lang('backend.academic_year')</span>
-                            </a>
-                        </li>
-                   @endcan
-                   @can('settings.report')
-                       <li>
-                           <a href="{{ URL::route('settings.report') }}">
-                               <i class="fa fa-file-pdf-o"></i> <span>@lang('backend.report_settings')</span>
-                           </a>
-                       </li>
-                   @endcan
                    @can('user.role_index')
                        <li>
                            <a href="{{URL::route('user.role_index')}}">

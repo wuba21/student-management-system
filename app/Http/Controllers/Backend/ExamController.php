@@ -308,17 +308,21 @@ class ExamController extends Controller
                 ->where('id',$grade_id)
                 ->first();
             if($gradeInfo){
-                $marks = [];
-                foreach (json_decode($gradeInfo->rules) as $rule){
-                    $marks[] = $rule->marks_from;
-                    $marks[] = $rule->marks_upto;
+                $rules = json_decode($gradeInfo->rules);
+                $marksUpto = [];
+                foreach ($rules as $rule) {
+                    $marksUpto[] = floatval($rule->marks_upto);
                 }
 
-                sort($marks);
-                //passing marks will be the last position in the array
-                $totalMarks = $marks[count($marks) - 1];
-                //passing marks will be the 3rd position in the array
-                $passingMarks = $marks[2];
+                $totalMarks = count($marksUpto) ? max($marksUpto) : 0;
+                $passingRules = array_filter($rules, function ($rule) {
+                    return intval($rule->grade) !== 7;
+                });
+                $passingMarks = count($passingRules)
+                    ? min(array_map(function ($rule) {
+                        return floatval($rule->marks_from);
+                    }, $passingRules))
+                    : 0;
 
                 $data = [
                     'totalMarks' => $totalMarks,
@@ -366,7 +370,15 @@ class ExamController extends Controller
 
             $rules = [];
             $inputs = $request->all();
+            if(count($inputs['grade']) !== count($inputs['point'])
+                || count($inputs['grade']) !== count($inputs['marks_from'])
+                || count($inputs['grade']) !== count($inputs['marks_upto'])){
+                return redirect()->back()->with('error', 'Grading rules are incomplete.');
+            }
             foreach ($inputs['grade'] as $key => $value){
+                if(floatval($inputs['marks_from'][$key]) > floatval($inputs['marks_upto'][$key])){
+                    return redirect()->back()->with('error', 'A grade marks-from value cannot exceed its marks-up-to value.');
+                }
                 $rules[] = [
                     'grade' => $value,
                     'point' => $inputs['point'][$key],
@@ -491,6 +503,36 @@ class ExamController extends Controller
             $this->validate($request, $validateRules);
 
             $inputs = $request->all();
+            if(count($inputs['type']) !== count($inputs['total_marks'])
+                || count($inputs['type']) !== count($inputs['pass_marks'])){
+                return redirect()->back()->with('error', 'Marks distribution components are incomplete.');
+            }
+            $subject = Subject::where('id', $inputs['subject_id'])
+                ->where('class_id', $inputs['class_id'])
+                ->where('status', AppHelper::ACTIVE)
+                ->first();
+            $exam = Exam::where('id', $inputs['exam_id'])
+                ->where('class_id', $inputs['class_id'])
+                ->where('status', AppHelper::ACTIVE)
+                ->first();
+            if(!$subject || !$exam){
+                return redirect()->back()->with('error', 'Subject and exam must belong to the selected class.');
+            }
+            $totalDistributionMarks = 0;
+            foreach ($inputs['total_marks'] as $key => $totalMarks){
+                $passMarks = floatval($inputs['pass_marks'][$key]);
+                $totalMarks = floatval($totalMarks);
+                if($passMarks > $totalMarks){
+                    return redirect()->back()->with('error', 'A component passing mark cannot exceed its total mark.');
+                }
+                $totalDistributionMarks += $totalMarks;
+            }
+            if(floatval($inputs['total_exam_marks']) != $totalDistributionMarks){
+                return redirect()->back()->with('error', 'The sum of component total marks must equal the exam total marks.');
+            }
+            if(floatval($inputs['over_all_pass']) > floatval($inputs['total_exam_marks'])){
+                return redirect()->back()->with('error', 'Overall passing mark cannot exceed the exam total.');
+            }
 
             //validation check of existing rule
             $entryExists = ExamRule::where('subject_id', $inputs['subject_id'])
@@ -579,6 +621,32 @@ class ExamController extends Controller
             $this->validate($request, $validateRules);
 
             $inputs = $request->all();
+            if(count($inputs['type']) !== count($inputs['total_marks'])
+                || count($inputs['type']) !== count($inputs['pass_marks'])){
+                return redirect()->back()->with('error', 'Marks distribution components are incomplete.');
+            }
+            $exam = Exam::where('id', $inputs['exam_id'])
+                ->where('class_id', $rule->class_id)
+                ->where('status', AppHelper::ACTIVE)
+                ->first();
+            if(!$exam){
+                return redirect()->back()->with('error', 'Exam must belong to this class.');
+            }
+            $totalDistributionMarks = 0;
+            foreach ($inputs['total_marks'] as $key => $totalMarks){
+                $passMarks = floatval($inputs['pass_marks'][$key]);
+                $totalMarks = floatval($totalMarks);
+                if($passMarks > $totalMarks){
+                    return redirect()->back()->with('error', 'A component passing mark cannot exceed its total mark.');
+                }
+                $totalDistributionMarks += $totalMarks;
+            }
+            if(floatval($inputs['total_exam_marks']) != $totalDistributionMarks){
+                return redirect()->back()->with('error', 'The sum of component total marks must equal the exam total marks.');
+            }
+            if(floatval($inputs['over_all_pass']) > floatval($inputs['total_exam_marks'])){
+                return redirect()->back()->with('error', 'Overall passing mark cannot exceed the exam total.');
+            }
             unset($inputs['subject_id']);
             //validation end
 

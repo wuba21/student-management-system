@@ -16,6 +16,9 @@ class PermissionsServiceProvider extends ServiceProvider
      */
     public function boot()
     {
+            Gate::before(function ($user) {
+                return $user->is_super_admin ? true : null;
+            });
 
             AppHelper::getPermissions()->map(function ($permission) {
                 Gate::define($permission->slug, function ($user) use ($permission) {

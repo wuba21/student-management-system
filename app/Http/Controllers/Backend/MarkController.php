@@ -89,7 +89,7 @@ class MarkController extends Controller
                 ->where('section_id', $section_id)
                 ->where('subject_id', $subject_id)
                 ->where('exam_id', $exam_id)
-                ->select( 'registration_id', 'marks', 'total_marks', 'grade', 'point', 'present','id')
+                ->select( 'registration_id', 'section_id', 'marks', 'total_marks', 'grade', 'point', 'present','id')
                 ->get()
                 ->sortBy('student.roll_no');
 
@@ -417,6 +417,10 @@ class MarkController extends Controller
             if($isInvalid){
                 break;
             }
+            if(isset($absent[$student])){
+                $grade = 'F';
+                $point = 0.00;
+            }
 
             $data = [
                 'academic_year_id' => $acYear,
@@ -493,17 +497,22 @@ class MarkController extends Controller
             }
 
             $marks = floatval($studentMarks[$type]);
+            if($marks < 0){
+                $isInvalid = true;
+                $message = AppHelper::MARKS_DISTRIBUTION_TYPES[$type]. " marks cannot be negative!";
+                break;
+            }
             $typeWiseMarks[$type] = $marks;
             $totalMarks += $marks;
 
+            if($marks > $marksRule['total_marks']){
+                $isInvalid = true;
+                $message = AppHelper::MARKS_DISTRIBUTION_TYPES[$type]. " marks is too high from exam rules marks distribution!";
+                break;
+            }
+
             // AppHelper::PASSING_RULES
             if(in_array($examRule->passing_rule, [2,3])){
-                if($marks > $marksRule['total_marks']){
-                    $isInvalid = true;
-                    $message = AppHelper::MARKS_DISTRIBUTION_TYPES[$type]. " marks is too high from exam rules marks distribution!";
-                    break;
-                }
-
                 if($marks < $marksRule['pass_marks']){
                     $isFail = true;
                 }
@@ -546,14 +555,67 @@ class MarkController extends Controller
         return [$grade, $point];
     }
 
+    private function updateAllMarks($marks, $examRule, $gradingRules) {
+        $distributeMarksRules = [];
+        foreach (json_decode($examRule->marks_distribution) as $rule){
+            $distributeMarksRules[$rule->type] = [
+                'total_marks' => $rule->total_marks,
+                'pass_marks' => $rule->pass_marks
+            ];
+        }
+
+        $updates = [];
+        foreach ($marks as $mark) {
+            [$isInvalid, $message, $totalMarks, $grade, $point, $typeWiseMarks] =
+                $this->processMarksAndCalculateResult(
+                    $examRule,
+                    $gradingRules,
+                    $distributeMarksRules,
+                    json_decode($mark->marks, true)
+                );
+            if($isInvalid){
+                return [false, $message];
+            }
+            if(intval($mark->present) === 0){
+                $grade = 'F';
+                $point = 0.00;
+            }
+            $updates[] = [
+                'mark' => $mark,
+                'total_marks' => $totalMarks,
+                'grade' => $grade,
+                'point' => $point,
+                'marks' => json_encode($typeWiseMarks),
+            ];
+        }
+
+        DB::transaction(function () use ($updates) {
+            foreach ($updates as $update) {
+                $update['mark']->total_marks = $update['total_marks'];
+                $update['mark']->grade = $update['grade'];
+                $update['mark']->point = $update['point'];
+                $update['mark']->marks = $update['marks'];
+                $update['mark']->save();
+            }
+        });
+
+        return [true, 'Marks recalculated.'];
+    }
+
     private function findGradeFromPoint($point, $gradingRules) {
         $grade = 'F';
 
-        foreach ($gradingRules as $rule){
-            if($point >= floatval($rule->point)){
-                $grade = AppHelper::GRADE_TYPES[$rule->grade];
-                break;
-            }
+        $matchingRule = collect($gradingRules)
+            ->filter(function ($rule) use ($point) {
+                return $point >= floatval($rule->point);
+            })
+            ->sortByDesc(function ($rule) {
+                return floatval($rule->point);
+            })
+            ->first();
+
+        if($matchingRule){
+            $grade = AppHelper::GRADE_TYPES[$matchingRule->grade];
         }
 
         return $grade;
@@ -702,6 +764,10 @@ class MarkController extends Controller
 
         if($isInvalid){
             return redirect()->back()->with('error', $message);
+        }
+        if($request->has('absent')){
+            $grade = 'F';
+            $point = 0.00;
         }
 
         $data = [
@@ -1027,7 +1093,7 @@ class MarkController extends Controller
                             $totalMarks += $marks->total_marks;
                             $totalPoint += $marks->point;
                             $totalSubject++;
-                            if (intval($marks->point) == 0) {
+                            if (intval($marks->point) == 0 || intval($marks->present) == 0) {
                                 $isFail = true;
                                 $subjectFailCount++;
                             }
@@ -1073,6 +1139,9 @@ class MarkController extends Controller
                     }
 
 
+                    if ($totalSubject < 1) {
+                        throw new \RuntimeException('No result-counting subjects are configured for this student.');
+                    }
                     $finalPoint = ($totalPoint / $totalSubject);
                     if ($isFail) {
                         //AppHelper::GRADE_TYPES
@@ -1347,6 +1416,67 @@ class MarkController extends Controller
      * @param Request $request
      * @return \Illuminate\Http\Response
      */
+    private function getPromotionSections($classId, $academicYearId)
+    {
+        return Section::where('status', AppHelper::ACTIVE)
+            ->where('class_id', $classId)
+            ->orderBy('name', 'asc')
+            ->get(['id', 'capacity'])
+            ->map(function ($section) use ($classId, $academicYearId) {
+                $registrations = Registration::where('status', AppHelper::ACTIVE)
+                    ->where('academic_year_id', $academicYearId)
+                    ->where('class_id', $classId)
+                    ->where('section_id', $section->id)
+                    ->get(['roll_no']);
+                $rollNumbers = $registrations->pluck('roll_no')
+                    ->filter(function ($rollNo) {
+                        return $rollNo !== null;
+                    })
+                    ->map(function ($rollNo) {
+                        return (int) $rollNo;
+                    })
+                    ->values()
+                    ->all();
+                $capacity = (int) $section->capacity;
+
+                return [
+                    'id' => (int) $section->id,
+                    'capacity' => $capacity,
+                    'remaining_capacity' => max(0, $capacity - $registrations->count()),
+                    'roll_numbers' => $rollNumbers,
+                ];
+            })
+            ->all();
+    }
+
+    private function nextPromotionRollNumber(array $usedRollNumbers)
+    {
+        $rollNumber = 1;
+        while (in_array($rollNumber, $usedRollNumbers, true)) {
+            $rollNumber++;
+        }
+
+        return $rollNumber;
+    }
+
+    private function allocatePromotionSection(array &$sections, &$sectionIndex)
+    {
+        while ($sectionIndex < count($sections)
+            && $sections[$sectionIndex]['remaining_capacity'] < 1) {
+            $sectionIndex++;
+        }
+        if ($sectionIndex >= count($sections)) {
+            throw new \RuntimeException('No promotion section has available seats.');
+        }
+
+        $sectionId = $sections[$sectionIndex]['id'];
+        $rollNumber = $this->nextPromotionRollNumber($sections[$sectionIndex]['roll_numbers']);
+        $sections[$sectionIndex]['roll_numbers'][] = $rollNumber;
+        $sections[$sectionIndex]['remaining_capacity']--;
+
+        return [$sectionId, $rollNumber];
+    }
+
     public function promotion(Request $request){
 
         $classes = IClass::where('status', AppHelper::ACTIVE)
@@ -1422,6 +1552,11 @@ class MarkController extends Controller
         //lower class promotion protection
         $currentClassInfo = IClass::where('id', $current_class_id)->first();
         $promoteClassInfo = IClass::where('id', $promote_class_id)->first();
+        if(!$currentClassInfo || !$promoteClassInfo
+            || $currentClassInfo->status != AppHelper::ACTIVE
+            || $promoteClassInfo->status != AppHelper::ACTIVE) {
+            return redirect()->back()->with('error', 'Current or promoting class is invalid or inactive!');
+        }
         if($currentClassInfo->order > $promoteClassInfo->order){
             return redirect()->back()->with('error', 'Can not promote student from higher to lower class!');
         }
@@ -1439,35 +1574,27 @@ class MarkController extends Controller
                 $q->select('id','roll_no','student_id','shift','card_no');
             }])
             ->get();
+        if(count($meritWiseStudents) !== $promotableStudents){
+            return redirect()->back()->with(
+                'error',
+                'Promotion stopped: result records are missing for one or more students. Generate the complete result again.'
+            );
+        }
 
-        //get promote class section wise capacity
-        $totalClassSeatCapacity = 0;
-        $promoteClassSectionCollection = Section::where('status', AppHelper::ACTIVE)
-            ->where('class_id', $promote_class_id)
-            ->orderBy('name','asc')
-            ->get(['id','name','capacity']);
-        $promoteClassSections = [];
-        foreach($promoteClassSectionCollection as $record){
-            $promoteClassSections[] = [
-                'capacity' => $record->capacity,
-                'id' => $record->id
-            ];
-            $totalClassSeatCapacity += $record->capacity;
-        };
-        //get current class section wise capacity
-        $currentClassSections = Section::where('status', AppHelper::ACTIVE)
-            ->where('class_id', $current_class_id)
-            ->orderBy('name','asc')
-            ->get(['id','name','capacity'])
-            ->reduce(function ($currentClassSections, $record){
-                $currentClassSections[] = [
-                    'capacity' => $record->capacity,
-                    'id' => $record->id
-                ];
-
-                return $currentClassSections;
-            });
-
+        $promoteClassSections = $this->getPromotionSections(
+            $promote_class_id,
+            $promote_academic_year_id
+        );
+        $currentClassSections = $this->getPromotionSections(
+            $current_class_id,
+            $promote_academic_year_id
+        );
+        if(count($promoteClassSections) === 0) {
+            return redirect()->back()->with('error', 'Promoting class has no active sections!');
+        }
+        if(count($currentClassSections) === 0) {
+            return redirect()->back()->with('error', 'Current class has no active sections!');
+        }
         $nextClassPromotingStudents = [];
         $currentClassPromotingStudents = [];
         $promoteableStudentCount = 0;
@@ -1487,8 +1614,13 @@ class MarkController extends Controller
         if($promoteableStudentCount < 1 && $readmitableStudentCount < 1) {
             return redirect()->back()->with('error', 'Class'.$currentClassInfo->name.' has no student to promote or re-admit.');
         }
+        $totalClassSeatCapacity = array_sum(array_column($promoteClassSections, 'remaining_capacity'));
         if($promoteableStudentCount > $totalClassSeatCapacity){
             return redirect()->back()->with('error', 'Class'.$promoteClassInfo->name.' has less capacity than promoting students! Create another section and try again.');
+        }
+        $totalCurrentSeatCapacity = array_sum(array_column($currentClassSections, 'remaining_capacity'));
+        if($readmitableStudentCount > $totalCurrentSeatCapacity){
+            return redirect()->back()->with('error', 'Class '.$currentClassInfo->name.' has less section capacity than re-admitting students!');
         }
 
         // pull subjects of promoting class[ core only]
@@ -1511,7 +1643,6 @@ class MarkController extends Controller
         $acYearInfo = AcademicYear::where('id', $current_academic_year_id)->first();
         $newClassInfo = IClass::where('id', $promote_class_id)->first();
         $newAcYearInfo = AcademicYear::where('id', $promote_academic_year_id)->first();
-        $prefixRegi = substr($acYearInfo->start_date->format('y'),1,1);
 
 
         DB::beginTransaction();
@@ -1519,26 +1650,23 @@ class MarkController extends Controller
 
             //first promote next class
             if($promoteableStudentCount > 0) {
-                $rollNo = 1;
                 $sectionIndex = 0;
-                $totalPromoted = 0;
                 foreach ($nextClassPromotingStudents as $oldStudent) {
                     $regiNo = $newAcYearInfo->start_date->format('y') . (string)$newClassInfo->numeric_value;
                     $totalStudent = Registration::where('academic_year_id', $newAcYearInfo->id)
                         ->where('class_id', $newClassInfo->id)->withTrashed()->count();
                     $regiNo .= str_pad(++$totalStudent, 3, '0', STR_PAD_LEFT);
 
-                    if ($promoteClassSections[$sectionIndex]['capacity'] == $totalPromoted) {
-                        $rollNo = 1;
-                        $sectionIndex++;
-                        $totalPromoted = 0;
-                    }
+                    [$sectionId, $rollNo] = $this->allocatePromotionSection(
+                        $promoteClassSections,
+                        $sectionIndex
+                    );
 
                     $registrationData = [
                         'regi_no' => $regiNo,
                         'student_id' => $oldStudent->student->student_id,
                         'class_id' => $newClassInfo->id,
-                        'section_id' => $promoteClassSections[$sectionIndex]['id'],
+                        'section_id' => $sectionId,
                         'academic_year_id' => $newAcYearInfo->id,
                         'roll_no' => $rollNo,
                         'shift' => $oldStudent->student->shift,
@@ -1554,35 +1682,29 @@ class MarkController extends Controller
                         $newStudent->subjects()->sync($subjects);
                     }
 
-                    $rollNo++;
-                    $totalPromoted++;
                 }
             }
 
             //re-admission start
             if($readmitableStudentCount > 0) {
-                $rollNo = null;
                 $sectionIndex = 0;
-                $totalPromoted = 0;
                 $oldAndNewStudents = [];
                 foreach ($currentClassPromotingStudents as $oldStudent) {
-                    $regiNo = $prefixRegi;
-                    $regiNo .= $newAcYearInfo->start_date->format('y') . (string)$currentClassInfo->numeric_value;
+                    $regiNo = $newAcYearInfo->start_date->format('y') . (string)$currentClassInfo->numeric_value;
                     $totalStudent = Registration::where('academic_year_id', $newAcYearInfo->id)
                         ->where('class_id', $currentClassInfo->id)->withTrashed()->count();
                     $regiNo .= str_pad(++$totalStudent, 3, '0', STR_PAD_LEFT);
 
-                    if ($currentClassSections[$sectionIndex]['capacity'] == $totalPromoted) {
-                        $rollNo = null;
-                        $sectionIndex++;
-                        $totalPromoted = 0;
-                    }
+                    [$sectionId, $rollNo] = $this->allocatePromotionSection(
+                        $currentClassSections,
+                        $sectionIndex
+                    );
 
                     $registrationData = [
                         'regi_no' => $regiNo,
                         'student_id' => $oldStudent->student->student_id,
                         'class_id' => $currentClassInfo->id,
-                        'section_id' => $currentClassSections[$sectionIndex]['id'],
+                        'section_id' => $sectionId,
                         'academic_year_id' => $newAcYearInfo->id,
                         'roll_no' => $rollNo,
                         'shift' => $oldStudent->student->shift,
@@ -1595,7 +1717,6 @@ class MarkController extends Controller
                     $newStudent = Registration::create($registrationData);
                     $oldAndNewStudents[$oldStudent->registration_id] = $newStudent;
 
-                    $totalPromoted++;
                 }
 
                 //now add subject for old student

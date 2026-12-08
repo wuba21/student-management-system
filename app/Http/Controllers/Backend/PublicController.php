@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Backend;
 
 use App\AcademicYear;
 use App\Exam;
+use App\ExamRule;
 use App\Http\Helpers\AppHelper;
 use App\IClass;
 use App\Registration;
@@ -187,13 +188,34 @@ class PublicController extends Controller
         $examId = $request->query->get('examId',0);
 
         if($examId){
-
-            $totalSubjects = DB::table('student_subjects')
-                ->select(DB::raw("registration_id, count(subject_id) as total"))
-                ->groupBy('registration_id')
-                ->get()
-                ->max('total');
-
+            $rules = ExamRule::where('class_id', $classId)
+                ->where('exam_id', $examId)
+                ->with(['subject' => function ($query) {
+                    $query->select('id', 'type', 'exclude_in_result');
+                }])
+                ->get();
+            $combineTargets = [];
+            $totalSubjects = 0;
+            foreach ($rules as $rule) {
+                if ($rule->subject && $rule->combine_subject_id) {
+                    $combineTargets[] = (int) $rule->combine_subject_id;
+                }
+            }
+            foreach ($rules as $rule) {
+                if (!$rule->subject
+                    || intval($rule->subject->getOriginal('type')) === 2
+                    || $rule->subject->exclude_in_result) {
+                    continue;
+                }
+                if ($rule->combine_subject_id) {
+                    $totalSubjects++;
+                    continue;
+                }
+                if (in_array((int) $rule->subject_id, $combineTargets, true)) {
+                    continue;
+                }
+                $totalSubjects++;
+            }
         }
         else {
             $totalSubjects = Subject::where('status', AppHelper::ACTIVE)

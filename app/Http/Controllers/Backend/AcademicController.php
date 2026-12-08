@@ -11,6 +11,8 @@ use App\Subject;
 use Illuminate\Http\Request;
 use App\IClass;
 use App\Employee;
+use App\ExamRule;
+use App\Mark;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 
@@ -336,11 +338,15 @@ class AcademicController extends Controller
                 abort(401);
             }
 
-            //todo: add delete protection here
-//            $haveExam = Exam::where('section_id', $subject->id)->count();
-//            if($haveExam){
-//                return redirect()->route('academic.section')->with('error', 'Can not delete! Section have student.');
-//            }
+            $haveRules = ExamRule::where('subject_id', $subject->id)->count();
+            $haveMarks = Mark::where('subject_id', $subject->id)->count();
+            $haveAssignments = DB::table('student_subjects')->where('subject_id', $subject->id)->count();
+            if($haveRules || $haveMarks || $haveAssignments){
+                return redirect()->route('academic.subject')->with(
+                    'error',
+                    'Can not delete! Subject is assigned to students or used in exam rules or marks.'
+                );
+            }
 
             $subject->delete();
 
