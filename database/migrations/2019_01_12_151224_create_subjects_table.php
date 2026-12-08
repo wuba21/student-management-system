@@ -13,6 +13,10 @@ class CreateSubjectsTable extends Migration
      */
     public function up()
     {
+        if (Schema::hasTable('subject_history')) {
+            throw new \RuntimeException('Refusing to replace existing subject_history; reconcile the migration state before continuing.');
+        }
+
         Schema::create('subjects', function (Blueprint $table) {
             $table->increments('id');
             $table->string('name');
@@ -30,7 +34,6 @@ class CreateSubjectsTable extends Migration
         });
 
         // create the history table
-        Schema::dropIfExists('subject_history');
         DB::unprepared("CREATE TABLE subject_history LIKE subjects;");
         // alter table
         DB::unprepared("ALTER TABLE subject_history MODIFY COLUMN id int(11) NOT NULL, 

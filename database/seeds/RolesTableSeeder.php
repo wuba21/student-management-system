@@ -2,6 +2,8 @@
 
 use Illuminate\Database\Seeder;
 use App\Role;
+use App\Http\Helpers\AppHelper;
+use Illuminate\Support\Facades\DB;
 
 class RolesTableSeeder extends Seeder
 {
@@ -12,53 +14,49 @@ class RolesTableSeeder extends Seeder
      */
     public function run()
     {
-        echo 'seeding roles...', PHP_EOL;
+        $roles = [
+            AppHelper::USER_ADMIN => 'Admin',
+            AppHelper::USER_TEACHER => 'Teacher',
+            AppHelper::USER_STUDENT => 'Student',
+            AppHelper::USER_PARENTS => 'Parents',
+            AppHelper::USER_ACCOUNTANT => 'Accountant',
+            AppHelper::USER_LIBRARIAN => 'Librarian',
+            AppHelper::USER_RECEPTIONIST => 'Receptionist',
+        ];
 
-        Role::create(
-            [
-                'name' => 'Admin',
-                'deletable' => false,
-            ]
-        );
-        Role::create(
-            [
-                'name' => 'Teacher',
-                'deletable' => false,
-            ]
-        );
+        DB::transaction(function () use ($roles) {
+            foreach ($roles as $id => $name) {
+                $existingRole = Role::withTrashed()
+                    ->whereRaw('LOWER(name) = ?', [strtolower($name)])
+                    ->first();
 
-        Role::create(
-            [
-                'name' => 'Student',
-                'deletable' => false,
-            ]
-        );
-        Role::create(
-            [
-                'name' => 'Parents',
-                'deletable' => false,
-            ]
-        );
-        Role::create(
-            [
-                'name' => 'Accountant',
-                'deletable' => false,
-            ]
-        );
-        Role::create(
-            [
-                'name' => 'Librarian',
-                'deletable' => false,
-            ]
-        );
-        Role::create(
-            [
-                'name' => 'Receptionist',
-                'deletable' => false,
-            ]
-        );
+                if ($existingRole) {
+                    if ((int) $existingRole->id !== (int) $id || $existingRole->trashed()) {
+                        throw new RuntimeException(
+                            "Cannot initialize role {$name}: its existing record conflicts with the required system role ID {$id}."
+                        );
+                    }
 
+                    continue;
+                }
 
+                if (Role::withTrashed()->whereKey($id)->exists()) {
+                    throw new RuntimeException(
+                        "Cannot initialize role {$name}: system role ID {$id} is already in use."
+                    );
+                }
+
+                DB::table('roles')->insert([
+                    'id' => $id,
+                    'name' => $name,
+                    'deletable' => false,
+                    'created_at' => now(),
+                    'updated_at' => now(),
+                    'created_by' => 0,
+                    'updated_by' => 0,
+                ]);
+            }
+        });
     }
 
 }

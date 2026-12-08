@@ -15,6 +15,20 @@ class UsersTableSeeder extends Seeder
      */
     public function run()
     {
+        $connectionName = config('database.default');
+        $activeDatabase = config('database.connections.'.$connectionName.'.database');
+        $demoDatabase = config('app.demo_seed_database');
+
+        if (!in_array(app()->environment(), ['local', 'testing'], true)
+            || !config('app.demo_seeders_enabled')
+            || !is_string($demoDatabase)
+            || $demoDatabase === ''
+            || $activeDatabase !== $demoDatabase) {
+            throw new RuntimeException(
+                'Default administrator accounts are restricted to local/testing with demo seeding enabled and DEMO_SEED_DATABASE matching the active database.'
+            );
+        }
+
         echo 'seeding users...', PHP_EOL;
 
         $superUsername = env('SEED_SUPERADMIN_USERNAME', 'tms_superadmin');

@@ -19,6 +19,8 @@ class DemoAppDataSeeder extends Seeder
      */
     public function run()
     {
+        $this->ensureDemoSeedingIsAllowed();
+
         //truncate previous data
         echo PHP_EOL, 'deleting old data.....';
         $this->deletePreviousData();
@@ -91,6 +93,23 @@ class DemoAppDataSeeder extends Seeder
         echo PHP_EOL , 'seeding exam result...', PHP_EOL;
         $this->generateResult();
 
+    }
+
+    private function ensureDemoSeedingIsAllowed()
+    {
+        $connectionName = config('database.default');
+        $activeDatabase = config('database.connections.'.$connectionName.'.database');
+        $demoDatabase = config('app.demo_seed_database');
+
+        if (!in_array(app()->environment(), ['local', 'testing'], true)
+            || !config('app.demo_seeders_enabled')
+            || !is_string($demoDatabase)
+            || $demoDatabase === ''
+            || $activeDatabase !== $demoDatabase) {
+            throw new RuntimeException(
+                'Demo data is allowed only in local/testing with demo seeding enabled and DEMO_SEED_DATABASE matching the active database.'
+            );
+        }
     }
 
 

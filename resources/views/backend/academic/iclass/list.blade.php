@@ -41,7 +41,7 @@
                             <tr>
                                 <th width="5%">#</th>
                                 <th width="25%">Name</th>
-                                <th width="5%">Numeric Value</th>
+                                <th width="5%">Registration Code</th>
                                 <th width="8%">Order</th>
                                 <th width="7%">Group</th>
                                 <th width="5%">Duration</th>
@@ -109,7 +109,7 @@
                             <tr>
                                 <th width="5%">#</th>
                                 <th width="25%">Name</th>
-                                <th width="5%">Numeric Value</th>
+                                <th width="5%">Registration Code</th>
                                 <th width="8%">Order</th>
                                 <th width="7%">Group</th>
                                 <th width="5%">Duration</th>

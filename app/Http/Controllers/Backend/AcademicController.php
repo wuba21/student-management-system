@@ -62,11 +62,32 @@ class AcademicController extends Controller
     {
         //for save on POST request
         if ($request->isMethod('post')) {
+            $numericValueRules = ['required', 'integer', 'min:1'];
+            if (!$id) {
+                $numericValueRules[] = 'unique:i_classes,numeric_value';
+                $numericValueRules[] = function ($attribute, $value, $fail) {
+                    $candidate = (string) $value;
+                    $hasPrefixConflict = IClass::withTrashed()
+                        ->where('numeric_value', '<>', $value)
+                        ->get(['numeric_value'])
+                        ->contains(function ($class) use ($candidate) {
+                            $existing = (string) $class->numeric_value;
+
+                            return strpos($candidate, $existing) === 0
+                                || strpos($existing, $candidate) === 0;
+                        });
+
+                    if ($hasPrefixConflict) {
+                        $fail('Registration codes cannot be prefixes of one another.');
+                    }
+                };
+            }
+
             $this->validate($request, [
                 'name' => 'required|min:2|max:255',
-                'numeric_value' => 'required|integer',
+                'numeric_value' => $numericValueRules,
                 'order' => 'required|integer',
-                'group' => 'nullable|max:20',
+                'group' => 'nullable|string|max:20',
                 'note' => 'max:500',
                 'duration' => 'integer',
                 'max_selective_subject' => 'nullable|integer'
@@ -123,20 +144,18 @@ class AcademicController extends Controller
 
         //for get request
         $iclass = IClass::find($id);
-        $group = 'None';
         $have_selective_subject = 0;
         $have_elective_subject = 0;
         $is_open_for_admission = 0;
 
         if($iclass){
-            $group = $iclass->group;
             $have_selective_subject = $iclass->have_selective_subject;
             $have_elective_subject = $iclass->have_elective_subject;
             $is_open_for_admission = $iclass->is_open_for_admission;
 
         }
 
-        return view('backend.academic.iclass.add', compact('iclass','group',
+        return view('backend.academic.iclass.add', compact('iclass',
             'have_elective_subject',
             'have_selective_subject',
             'is_open_for_admission'

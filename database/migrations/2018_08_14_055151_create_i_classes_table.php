@@ -13,6 +13,10 @@ class CreateIClassesTable extends Migration
      */
     public function up()
     {
+        if (Schema::hasTable('i_class_history')) {
+            throw new \RuntimeException('Refusing to replace existing i_class_history; reconcile the migration state before continuing.');
+        }
+
         Schema::create('i_classes', function (Blueprint $table) {
             $table->increments('id');
             $table->string('name');
@@ -34,7 +38,6 @@ class CreateIClassesTable extends Migration
         });
 
         // create the history table
-        Schema::dropIfExists('i_class_history');
         DB::unprepared("CREATE TABLE i_class_history LIKE i_classes;");
         // alter table
         DB::unprepared("ALTER TABLE i_class_history MODIFY COLUMN id int(11) NOT NULL, 

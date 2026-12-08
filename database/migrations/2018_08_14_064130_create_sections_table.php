@@ -13,6 +13,10 @@ class CreateSectionsTable extends Migration
      */
     public function up()
     {
+        if (Schema::hasTable('section_history')) {
+            throw new \RuntimeException('Refusing to replace existing section_history; reconcile the migration state before continuing.');
+        }
+
         Schema::create('sections', function (Blueprint $table) {
             $table->increments('id');
             $table->string('name');
@@ -31,7 +35,6 @@ class CreateSectionsTable extends Migration
         });
 
         // create the history table
-        Schema::dropIfExists('section_history');
         DB::unprepared("CREATE TABLE section_history LIKE sections;");
         // alter table
         DB::unprepared("ALTER TABLE section_history MODIFY COLUMN id int(11) NOT NULL, 

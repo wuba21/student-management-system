@@ -43,18 +43,18 @@
                                 </div>
                                 <div class="col-md-2">
                                     <div class="form-group has-feedback">
-                                        <label for="numeric_value">Numeric Value<span class="text-danger">*</span></label>
-                                        <input  type="number" class="form-control" name="numeric_value" placeholder="1,2,3,5" @if($iclass) readonly @endif value="@if($iclass){{ $iclass->numeric_value }}@else{{ old('numeric_value') }}@endif" required>
+                                        <label for="numeric_value">Registration Code<span class="text-danger">*</span></label>
+                                        <input  type="number" class="form-control" name="numeric_value" placeholder="Unique code" @if($iclass) readonly @endif value="@if($iclass){{ $iclass->numeric_value }}@else{{ old('numeric_value') }}@endif" required>
                                         <span class="fa fa-sort-numeric-asc form-control-feedback"></span>
+                                        <span class="help-block">Must be unique; neither code may be a prefix of another.</span>
                                         <span class="text-danger">{{ $errors->first('numeric_value') }}</span>
                                     </div>
                                 </div>
                                 <div class="col-md-3">
                                     <div class="form-group has-feedback">
-                                        <label for="group">Group
-                                            <i class="fa fa-question-circle" data-toggle="tooltip" data-placement="bottom" title="" data-original-title="Set group"></i>
-                                        </label>
-                                        {!! Form::select('group', ['None' => 'None', 'Science' => 'Science', 'Humanities' => 'Humanities', 'Business Studies' => 'Business Studies' ], $group , ['placeholder' => 'Pick a group...','class' => 'form-control select2', 'required' => 'true']) !!}
+                                        <label for="group">Stream / Group</label>
+                                        <input type="text" class="form-control" name="group" maxlength="20" placeholder="e.g. Natural Science" value="{{ old('group', $iclass ? $iclass->group : '') }}">
+                                        <span class="help-block">Optional label, up to 20 characters.</span>
                                         <span class="form-control-feedback"></span>
                                         <span class="text-danger">{{ $errors->first('group') }}</span>
                                     </div>

@@ -28,6 +28,9 @@ return [
 
     'env' => env('APP_ENV', 'production'),
 
+    'demo_seeders_enabled' => env('DEMO_SEEDING_ENABLED', false),
+    'demo_seed_database' => env('DEMO_SEED_DATABASE'),
+
     /*
     |--------------------------------------------------------------------------
     | Application Debug Mode

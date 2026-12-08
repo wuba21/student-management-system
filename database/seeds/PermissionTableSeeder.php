@@ -1,8 +1,10 @@
 <?php
 
 use Illuminate\Database\Seeder;
-use App\Permission;
 use App\Role;
+use App\Http\Helpers\AppHelper;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Cache;
 
 class PermissionTableSeeder extends Seeder
 {
@@ -897,29 +899,93 @@ class PermissionTableSeeder extends Seeder
             // Report
         ];
 
-        //merge all permissions and insert into db
-        $permissions = array_merge($commonPermissionList, $exclusiveAdministratorPermissionList,
+        // Merge duplicate slugs in the source list before inserting system permissions.
+        $permissionList = array_merge($commonPermissionList, $exclusiveAdministratorPermissionList,
             $administratorPermissionList, $academicPermissionList, $websitePermissionList, $hrmPermissionList,
             $examPermissionList, $reportsPermissionList);
 
+        $permissions = [];
+        foreach ($permissionList as $permission) {
+            if (!isset($permissions[$permission['slug']])) {
+                $permissions[$permission['slug']] = $permission;
+            }
+        }
 
-        echo PHP_EOL , 'seeding permissions...';
+        DB::transaction(function () use ($permissions) {
+            foreach ($permissions as $permission) {
+                if (!DB::table('permissions')->where('slug', $permission['slug'])->exists()) {
+                    DB::table('permissions')->insert(array_merge($permission, [
+                        'created_at' => now(),
+                    ]));
+                }
+            }
 
-        Permission::insert($permissions);
+            $permissionRecords = DB::table('permissions')
+                ->whereIn('slug', array_keys($permissions))
+                ->orderBy('id')
+                ->get(['id', 'slug', 'group'])
+                ->groupBy('slug');
 
-        echo PHP_EOL , 'seeding role permissions...', PHP_EOL;
-        //now add admin role permissions
-        $admin = Role::where('name', 'admin')->first();
-        $permissions = Permission::where('group', '!=', 'Administration Exclusive')->get();
-        $admin->permissions()->saveMany($permissions);
+            $commonPermissionIds = [];
+            foreach ($permissionRecords as $slug => $records) {
+                $permission = $records->first();
 
-        //now add other roles common permissions
-        $permissions = Permission::where('group', 'Common')->get();
+                if ($permission->group === 'Common') {
+                    $commonPermissionIds[] = $permission->id;
+                }
+            }
 
-        $roles = Role::where('name', '!=', 'admin')->get();
-        foreach ($roles as $role){
-            echo 'seeding '.$role->name.' permissions...', PHP_EOL;
-            $role->permissions()->saveMany($permissions);
+            $admin = Role::find(AppHelper::USER_ADMIN);
+            if (!$admin) {
+                throw new RuntimeException('Cannot initialize permissions: the Admin system role is missing.');
+            }
+
+            $adminPermissionIds = [];
+            foreach ($permissionRecords as $records) {
+                $permission = $records->first();
+                $adminPermissionIds[] = $permission->id;
+            }
+
+            $systemRoleIds = [
+                AppHelper::USER_TEACHER,
+                AppHelper::USER_STUDENT,
+                AppHelper::USER_PARENTS,
+                AppHelper::USER_ACCOUNTANT,
+                AppHelper::USER_LIBRARIAN,
+                AppHelper::USER_RECEPTIONIST,
+            ];
+            $roles = Role::whereIn('id', $systemRoleIds)->get()->keyBy('id');
+            if ($roles->count() !== count($systemRoleIds)) {
+                throw new RuntimeException('Cannot initialize permissions: one or more system roles are missing.');
+            }
+
+            $this->attachMissingPermissions($admin->id, $adminPermissionIds);
+            foreach ($systemRoleIds as $roleId) {
+                $this->attachMissingPermissions($roleId, $commonPermissionIds);
+            }
+        });
+
+        Cache::forget('app_permissions');
+    }
+
+    private function attachMissingPermissions($roleId, array $permissionIds)
+    {
+        foreach ($permissionIds as $permissionId) {
+            $exists = DB::table('roles_permissions')
+                ->where('role_id', $roleId)
+                ->where('permission_id', $permissionId)
+                ->exists();
+
+            if (!$exists) {
+                DB::table('roles_permissions')->insert([
+                    'role_id' => $roleId,
+                    'permission_id' => $permissionId,
+                    'created_at' => now(),
+                    'updated_at' => now(),
+                    'created_by' => 0,
+                    'updated_by' => 0,
+                ]);
+            }
         }
     }
 }

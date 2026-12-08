@@ -32,6 +32,23 @@ when redistributing this repository.
 - School website content, events, galleries, and contact settings.
 - Reports and printable school documents.
 
+## Ethiopian secondary grades
+
+The application supports configuring classes, streams, subjects, sections,
+enrollment, exams, and marks. Installations do not automatically create any
+school-specific curriculum or academic records. Configure these only after
+the school has authorized and verified its structure and applicable rules.
+
+The class form accepts a configurable stream/group label. Its registration code
+must be unique, and neither code may be a prefix of another because codes are
+included in student registration numbers.
+
+`EthiopianEducationStructureSeeder` remains available for an explicitly
+authorized setup. It adds fixed Grade 9–12 class records and registration codes;
+review those values before running
+`php artisan db:seed --class=EthiopianEducationStructureSeeder`. It is not part
+of the installation or system initialization commands.
+
 ## Requirements
 
 - PHP **7.2 through 7.x** with OpenSSL, PDO/MySQL, Mbstring, Tokenizer, XML,
@@ -68,23 +85,41 @@ runtime. Newer PHP versions may require a framework/dependency upgrade.
    composer install
    ```
 
-4. Initialize the database. **`fresh-install` drops and recreates all database
-   tables**, so run it only against a new or disposable database:
+4. Install the schema. This runs pending migrations and does not reset or seed
+   the database:
 
    ```sh
-   php artisan fresh-install
+   php artisan school:install
    ```
 
-   To load demo records and sample website content into that fresh database:
+5. Initialize application roles and permissions separately. This is safe to
+   repeat and does not create users, school settings, or academic records:
 
    ```sh
-   php artisan fresh-install --with-data
+   php artisan system:init
    ```
 
-   The `fresh-install` command creates the storage link, generates the
-   application key, runs migrations, and seeds essential data.
+   The legacy `fresh-install` command is now a non-destructive convenience
+   wrapper for these two steps. It no longer runs `migrate:fresh` or creates
+   school records. A first administrator must be provisioned through an
+   authorized account-setup process; the default seeded administrator accounts
+   are no longer created.
 
-5. Build the frontend assets:
+6. Demo data is destructive and must only be used with a dedicated disposable
+   local/testing database. Set `APP_ENV` to `local` or `testing`, set
+   `DEMO_SEEDING_ENABLED=true`, and set `DEMO_SEED_DATABASE` to exactly the
+   same database name as `DB_DATABASE` before running:
+
+   ```sh
+   php artisan demo:seed
+   ```
+
+   The command refuses to run unless all safeguards match. Demo seeders replace
+   academic and website demo data and remove selected stored media. Never point
+   them at a database containing real school records. `fresh-install
+   --with-data` is also guarded by the same checks.
+
+7. Build the frontend assets:
 
    ```sh
    npm ci
@@ -92,7 +127,7 @@ runtime. Newer PHP versions may require a framework/dependency upgrade.
    npm run frontend-prod
    ```
 
-6. Start the local development server:
+8. Start the local development server:
 
    ```sh
    php artisan serve
@@ -101,17 +136,10 @@ runtime. Newer PHP versions may require a framework/dependency upgrade.
    Open <http://127.0.0.1:8000> or the login page at
    <http://127.0.0.1:8000/login>.
 
-For an existing database, back it up before applying migrations. Do not run
-`fresh-install` on a database containing data you need to keep. Apply migrations
-using `php artisan migrate` only after configuring and backing up that database.
-
-## Seeded administrator accounts
-
-The `tms_superadmin` and `tms_admin` usernames are configurable with the
-`SEED_*` environment variables. Seeded passwords are randomly generated unless
-you set `SEED_SUPERADMIN_PASSWORD` and `SEED_ADMIN_PASSWORD`; the seeder prints
-the credentials during seeding. Treat that output as secret and change the
-passwords after first login. Never commit passwords or populated `.env` files.
+For an existing database, back it up and review pending migrations before
+running `php artisan school:install`. The command applies pending migrations
+only; it does not drop or recreate the database. Keep `.env` private and never
+commit passwords or populated environment files.
 
 ## Screenshots
 
