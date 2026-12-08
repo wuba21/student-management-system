@@ -46,7 +46,7 @@ class FrontendMasterComposer
         }
 
 
-        $view->with('maintainer', 'TINISHU METTI HIGH SCHOOL');
+        $view->with('maintainer', 'wubante');
         $view->with('maintainer_url', 'https://tinishumettischool.com');
         $view->with('siteInfo', $siteInfo);
         $view->with('event', $upComingEvent);

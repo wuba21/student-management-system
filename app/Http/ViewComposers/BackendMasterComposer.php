@@ -25,7 +25,7 @@ class BackendMasterComposer
         $view->with('locale', app()->getLocale());
 
 
-        $view->with('maintainer', 'CloudSchool (original developer); Tinishu Metti School (maintainer)');
+        $view->with('maintainer', 'wubante');
         $view->with('maintainer_url', 'https://tinishumettischool.com');
         $view->with('majorVersion', '3');
         $view->with('minorVersion', '0');

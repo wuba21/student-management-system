@@ -20,7 +20,7 @@ class ReportMasterComposer
             $logo = $instituteSettings['logo'] ??  '';
         }
 
-        $view->with('maintainer', 'TINISHU METTI HIGH SCHOOL');
+        $view->with('maintainer', 'wubante');
         $view->with('maintainer_url', 'https://tinishumettischool.com');
         $view->with('majorVersion', '3');
         $view->with('minorVersion', '0');

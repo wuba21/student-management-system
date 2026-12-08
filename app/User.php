@@ -5,7 +5,7 @@ namespace App;
  use Illuminate\Notifications\Notifiable;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Database\Eloquent\SoftDeletes;
-use Hrshadhin\Userstamps\UserstampsTrait;
+use App\Traits\UserstampsTrait;
 use App\Notifications\ResetPassword as ResetPasswordNotification;
 use App\Permissions\HasPermissionsTrait;
 

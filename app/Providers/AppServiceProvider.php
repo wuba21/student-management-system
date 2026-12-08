@@ -6,6 +6,7 @@ use App\Observers\UserObserver;
 use App\User;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Database\Query\Builder;
+use Illuminate\Database\Schema\Blueprint;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -37,6 +38,14 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register()
     {
-        //
+        Blueprint::macro('userstamps', function () {
+            $this->unsignedInteger('created_by')->nullable()->index();
+            $this->unsignedInteger('updated_by')->nullable()->index();
+            $this->unsignedInteger('deleted_by')->nullable()->index();
+        });
+
+        Blueprint::macro('dropUserstamps', function () {
+            $this->dropColumn(['created_by', 'updated_by', 'deleted_by']);
+        });
     }
 }

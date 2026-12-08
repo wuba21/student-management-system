@@ -2,7 +2,12 @@
     "name": "tinishu-metti-school-management-system",
     "version": "3.0.1",
     "description": "Tinishu Metti School management system",
-    "homepage": "https://tinishumettischool.com",
+    "author": "wubante <wubante92@gmail.com>",
+    "homepage": "https://github.com/wuba21/student-management-system",
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/wuba21/student-management-system.git"
+    },
     "private": true,
     "scripts": {
         "prefrontend-dev": "node -e \"require('fs').rmSync('public/frontend',{recursive:true,force:true})\"",

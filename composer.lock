@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "cc0d6406e038dea0442dd6cdb30c852f",
+    "content-hash": "2076e547fc426f6eb0de83120a7b7bf3",
     "packages": [
         {
             "name": "barryvdh/laravel-dompdf",
@@ -741,55 +741,6 @@
                 "url"
             ],
             "time": "2019-07-01T23:21:34+00:00"
-        },
-        {
-            "name": "hrshadhin/laravel-userstamps",
-            "version": "v2.0.1",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/hrshadhin/laravel-userstamps.git",
-                "reference": "f054f1d99fbe96d0af74723ab5afa9b9cf25dcbb"
-            },
-            "require": {
-                "illuminate/database": "^6.0",
-                "illuminate/support": "^6.0",
-                "php": "^7.2"
-            },
-            "type": "library",
-            "extra": {
-                "laravel": {
-                    "providers": [
-                        "Hrshadhin\\Userstamps\\UserstampsServiceProvider"
-                    ]
-                }
-            },
-            "autoload": {
-                "psr-4": {
-                    "Hrshadhin\\Userstamps\\": "src/"
-                }
-            },
-            "license": [
-                "MIT"
-            ],
-            "authors": [
-                {
-                    "name": "H.R.Shadhin",
-                    "email": "dev@hrshadhin.me"
-                }
-            ],
-            "description": "A simple Laravel package for Eloquent Model user specific feilds.",
-            "homepage": "https://github.com/hrshadhin/laravel-userstamps",
-            "keywords": [
-                "created_by",
-                "deleted_by",
-                "eloquent",
-                "hrshadhin",
-                "laravel",
-                "updated_by",
-                "userstamps",
-                "userstamps"
-            ],
-            "time": "2020-05-01T00:00:00+00:00"
         },
         {
             "name": "laravel/framework",
@@ -7365,12 +7316,12 @@
     ],
     "aliases": [],
     "minimum-stability": "dev",
-    "stability-flags": [],
+    "stability-flags": {},
     "prefer-stable": true,
     "prefer-lowest": false,
     "platform": {
         "php": "^7.2"
     },
-    "platform-dev": [],
-    "plugin-api-version": "1.1.0"
+    "platform-dev": {},
+    "plugin-api-version": "2.9.0"
 }

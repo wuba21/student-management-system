@@ -2,15 +2,14 @@
 
 [![License: AGPL v3 or later](https://img.shields.io/badge/license-AGPL--3.0--or--later-blue.svg)](LICENSE)
 
-Customized school management system maintained by **Tinishu Metti School**.
+Customized school management system maintained by **wubante**.
 
 - Website: <https://tinishumettischool.com>
 - Repository: <https://github.com/wuba21/student-management-system>
-- Support: <mailto:tininshumettischool@gmail.com>
+- Support: <mailto:wubante92@gmail.com>
 
-This repository is based on the CloudSchool/Laravel school management system.
-This is a customized fork. Preserve upstream copyright notices and required
-application footer attribution when redistributing it.
+Built with Laravel 6. Preserve existing copyright notices and license terms
+when redistributing this repository.
 
 ## Architecture
 
@@ -126,7 +125,7 @@ passwords after first login. Never commit passwords or populated `.env` files.
 
 - Composer package: `wuba21/student-management-system`
 - npm package: `tinishu-metti-school-management-system`
-- Maintainer: [Tinishu Metti School](https://github.com/wuba21)
+- Maintainer: [wubante](https://github.com/wuba21) <<wubante92@gmail.com>>
 - Version metadata: `3.0.1`
 
 Dependencies retain their upstream package names, namespaces, and licenses.
@@ -135,13 +134,12 @@ Dependencies retain their upstream package names, namespaces, and licenses.
 
 Please open issues or pull requests in the
 [GitHub repository](https://github.com/wuba21/student-management-system).
-For school support, email <tininshumettischool@gmail.com>.
+For support, email <wubante92@gmail.com>.
 
 ## License and attribution
 
 This project is distributed under the **GNU Affero General Public License,
 version 3 or (at your option) any later version**. See [LICENSE](LICENSE) for
-the license text. Preserve existing copyright, moral-rights, and application
-footer attributions when redistributing the project. Tinishu Metti School
-maintains this customized repository; this does not replace the original
-authors' notices.
+the license text. Preserve existing copyright notices and license terms when
+redistributing the project. **wubante** maintains this repository; dependencies
+retain their original authors' notices and licenses.

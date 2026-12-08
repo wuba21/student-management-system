@@ -24,32 +24,25 @@
     "license": "AGPL-3.0-or-later",
     "authors": [
         {
-            "name": "Tinishu Metti School",
-            "email": "tininshumettischool@gmail.com",
+            "name": "wubante",
+            "email": "wubante92@gmail.com",
             "homepage": "https://github.com/wuba21",
             "role": "Maintainer"
         }
     ],
-    "homepage": "https://tinishumettischool.com",
+    "homepage": "https://github.com/wuba21/student-management-system",
     "readme": "./readme.md",
     "support": {
-        "email": "tininshumettischool@gmail.com",
+        "email": "wubante92@gmail.com",
         "issues": "https://github.com/wuba21/student-management-system/issues",
         "source": "https://github.com/wuba21/student-management-system"
     },
-    "repositories": [
-        {
-            "url": "https://github.com/hrshadhin/laravel-userstamps.git",
-            "type": "git"
-        }
-    ],
     "require": {
         "php": "^7.2",
         "barryvdh/laravel-dompdf": "^0.8.4",
         "bonecms/laravel-captcha": "^2.1",
         "fideloper/proxy": "^4.0",
         "guzzlehttp/guzzle": "^6.3",
-        "hrshadhin/laravel-userstamps": "^2.0.1",
         "laravel/framework": "^6.0",
         "laravel/tinker": "^2.0",
         "laravelcollective/html": "^6.0",

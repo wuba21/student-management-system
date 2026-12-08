@@ -4,7 +4,7 @@ namespace App;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
-use Hrshadhin\Userstamps\UserstampsTrait;
+use App\Traits\UserstampsTrait;
 
 class Grade extends Model
 {

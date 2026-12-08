@@ -6,7 +6,7 @@ use App\Http\Helpers\AppHelper;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
-use Hrshadhin\Userstamps\UserstampsTrait;
+use App\Traits\UserstampsTrait;
 use Illuminate\Support\Arr;
 
 class Leave extends Model

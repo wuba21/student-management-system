@@ -253,7 +253,7 @@ class DemoSiteDataSeeder extends Seeder
     private function testimonialData()
     {
         $data = [
-            'writer' => 'Shadhin',
+            'writer' => 'wubante',
             'comments' => 'Awesome Academy',
             'avatar'    => null,
             'order'     => 1,
@@ -262,7 +262,7 @@ class DemoSiteDataSeeder extends Seeder
         Testimonial::create($data);
 
         $data = [
-            'writer' => 'HRS',
+            'writer' => 'Tinishu Metti',
             'comments' => 'Great school',
             'avatar'    => null,
             'order'     => 2,

@@ -2,7 +2,7 @@
 
 namespace App;
 
-use Hrshadhin\Userstamps\UserstampsTrait;
+use App\Traits\UserstampsTrait;
 use Illuminate\Database\Eloquent\Model;
 
 
