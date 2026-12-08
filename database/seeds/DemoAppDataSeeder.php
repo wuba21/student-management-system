@@ -202,7 +202,7 @@ class DemoAppDataSeeder extends Seeder
         $data['name'] = 'TINISHU METTI HIGH SCHOOL';
         $data['short_name'] = 'METTI';
         $data['establish'] = '2023';
-        $data['website_link'] = 'https://tinishumettischool.com';
+        $data['website_link'] = 'https://github.com/wuba21/student-management-system';
         $data['email'] = 'wubante92@gmail.com';
         $data['phone_no'] = '+2519xxxxxxxx';
         $data['address'] = 'Addis Ababa, Ethiopia';

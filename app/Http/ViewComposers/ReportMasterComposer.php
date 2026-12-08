@@ -21,7 +21,7 @@ class ReportMasterComposer
         }
 
         $view->with('maintainer', 'wubante');
-        $view->with('maintainer_url', 'https://tinishumettischool.com');
+        $view->with('maintainer_url', 'https://github.com/wuba21/student-management-system');
         $view->with('majorVersion', '3');
         $view->with('minorVersion', '0');
         $view->with('patchVersion', '1');

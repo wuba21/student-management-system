@@ -22,7 +22,7 @@ class UsersTableSeeder extends Seeder
         $superPassword = env('SEED_SUPERADMIN_PASSWORD') ?: Str::random(16);
 
         $adminUsername = env('SEED_ADMIN_USERNAME', 'tms_admin');
-        $adminEmail = env('SEED_ADMIN_EMAIL', 'admin@tinishumettischool.com');
+        $adminEmail = env('SEED_ADMIN_EMAIL', 'wubante92+admin@gmail.com');
         $adminPassword = env('SEED_ADMIN_PASSWORD') ?: Str::random(16);
 
         $superAdmin = User::create(

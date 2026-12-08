@@ -4,7 +4,7 @@
 
 Customized school management system maintained by **wubante**.
 
-- Website: <https://tinishumettischool.com>
+- Website: <https://github.com/wuba21/student-management-system>
 - Repository: <https://github.com/wuba21/student-management-system>
 - Support: <mailto:wubante92@gmail.com>
 

@@ -72,7 +72,7 @@
                                                 </div>
                                             </div>
                                             <div class="col-md-3">
-                                                <button type="submit" class="btn btn-info pull-left margin-top-24"><i class="fa fa-print"></i> Print</button>
+                                                <button type="submit" class="btn btn-info pull-left margin-top-24"><i class="fa fa-file-pdf-o"></i> Print / PDF</button>
                                             </div>
                                         </div>
                                     </form>
@@ -121,7 +121,7 @@
                                                 </div>
                                             </div>
                                             <div class="col-md-3">
-                                                <button type="submit" class="btn btn-info pull-left margin-top-24"><i class="fa fa-print"></i> Print</button>
+                                                <button type="submit" class="btn btn-info pull-left margin-top-24"><i class="fa fa-file-pdf-o"></i> Print / PDF</button>
                                             </div>
                                         </div>
                                     </form>

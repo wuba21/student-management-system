@@ -47,7 +47,7 @@ class FrontendMasterComposer
 
 
         $view->with('maintainer', 'wubante');
-        $view->with('maintainer_url', 'https://tinishumettischool.com');
+        $view->with('maintainer_url', 'https://github.com/wuba21/student-management-system');
         $view->with('siteInfo', $siteInfo);
         $view->with('event', $upComingEvent);
         $view->with('GA_TRACKING_ID', $GA_TRACKING_ID);

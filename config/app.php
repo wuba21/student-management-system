@@ -52,7 +52,7 @@ return [
     |
     */
 
-    'url' => env('APP_URL', 'https://tinishumettischool.com'),
+    'url' => env('APP_URL', 'https://github.com/wuba21/student-management-system'),
 
     /*
     |--------------------------------------------------------------------------
@@ -162,7 +162,6 @@ return [
         App\Providers\ComposerServiceProvider::class,
         App\Providers\PermissionsServiceProvider::class,
         Collective\Html\HtmlServiceProvider::class,
-        Barryvdh\DomPDF\ServiceProvider::class,
         Rap2hpoutre\LaravelLogViewer\LaravelLogViewerServiceProvider::class,
 
 
@@ -219,7 +218,6 @@ return [
         'ReportHelper' => App\Http\Helpers\ReportHelper::class,
         'Form' => Collective\Html\FormFacade::class,
         'Html' => Collective\Html\HtmlFacade::class,
-        'PDF' => Barryvdh\DomPDF\Facade::class,
 
     ],
 

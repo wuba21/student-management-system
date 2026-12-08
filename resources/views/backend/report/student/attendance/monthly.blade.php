@@ -81,7 +81,7 @@
                         </div>
                         <!-- /.box-body -->
                         <div class="box-footer">
-                            <button type="submit" class="btn btn-info pull-right"><i class="fa fa-print"></i> Print</button>
+                            <button type="submit" class="btn btn-info pull-right"><i class="fa fa-file-pdf-o"></i> Print / PDF</button>
                         </div>
                     </form>
                 </div>

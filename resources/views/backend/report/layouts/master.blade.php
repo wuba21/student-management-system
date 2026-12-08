@@ -23,6 +23,20 @@
     @yield("extraStyle")
 </head>
 <body>
+<div class="no-print" style="background:#f4f6f9;border-bottom:1px solid #d2d6de;padding:10px 15px;display:flex;align-items:center;justify-content:space-between;font-family:sans-serif;">
+    <div>
+        <strong>{{ $headerData->reportTitle }}</strong>
+        <span style="color:#666;font-size:12px;margin-left:8px;">Choose <b>Save as PDF</b> in the print dialog to download as a PDF file.</span>
+    </div>
+    <div>
+        <button type="button" onclick="window.print();" style="background:#00a65a;color:#fff;border:none;padding:6px 14px;border-radius:3px;cursor:pointer;font-size:13px;">
+            Save as PDF / Print
+        </button>
+        <button type="button" onclick="window.close();" style="background:#fff;color:#333;border:1px solid #ccc;padding:6px 12px;border-radius:3px;cursor:pointer;font-size:13px;margin-left:6px;">
+            Close
+        </button>
+    </div>
+</div>
 <div class="wrapper">
     <!-- Main content -->
     <section class="report">
@@ -45,10 +59,6 @@
 <script type="text/javascript">
     window.onload = function () {
         window.print();
-        window.addEventListener("afterprint", function(event) {
-            window.close();
-        });
-
     };
 </script>
 @endif
