@@ -45,7 +45,7 @@
                     <span class="text-danger">{{ $errors->first('email') }}</span>
                 </div>
                 <div class="form-group">
-                    @captcha
+                    {!! captcha_img() !!}
                     <input type='text' style="width: 180px;"  class="form-control" id="captcha" name="captcha" placeholder="enter captcha code here" value="" required />
                     <span class="text-danger">{{ $errors->first('captcha') }}</span>
                 </div>

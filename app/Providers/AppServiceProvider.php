@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use App\Observers\UserObserver;
+use App\Support\FormBuilder;
 use App\User;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Database\Query\Builder;
@@ -38,6 +39,10 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register()
     {
+        $this->app->singleton('school.form', function () {
+            return new FormBuilder();
+        });
+
         Blueprint::macro('userstamps', function () {
             $this->unsignedInteger('created_by')->nullable()->index();
             $this->unsignedInteger('updated_by')->nullable()->index();

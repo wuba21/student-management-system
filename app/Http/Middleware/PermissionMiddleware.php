@@ -14,7 +14,7 @@ class PermissionMiddleware
      * @param  \Closure  $next
      * @return mixed
      */
-    public function handle($request, Closure $next)
+    public function handle($request, Closure $next, $permission = null)
     {
         // Enforce pending force-logout before any role or permission bypass
         if($request->user()->force_logout){
@@ -32,7 +32,7 @@ class PermissionMiddleware
             return $next($request);
         }
 
-        $routeName = $request->route()->getName();
+        $routeName = $permission ?: $request->route()->getName();
 
         if(!$request->user()->can($routeName)) {
             if($request->ajax()) {

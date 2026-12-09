@@ -1,5 +1,7 @@
 <?php
 
+namespace Database\Seeders;
+
 use App\IClass;
 use Illuminate\Database\Seeder;
 

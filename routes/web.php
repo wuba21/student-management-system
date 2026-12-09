@@ -32,12 +32,29 @@ Route::group(
 
 Route::get('/public/exam', 'Backend\ExamController@indexPublic')->name('public.exam_list');
 Route::any('/online-result', 'Backend\ReportController@marksheetPublic')->name('report.marksheet_pub');
+Route::get('/admissions', 'Backend\AdmissionsController@index')->name('admissions.index');
+Route::get('/admissions/grade-9', 'Backend\AdmissionsController@grade9Form')->name('admissions.grade9_form');
+Route::post('/admissions/grade-9', 'Backend\AdmissionsController@submitGrade9')
+    ->middleware('throttle:10,1')->name('admissions.grade9_submit');
+Route::get('/admissions/transfer', 'Backend\AdmissionsController@transferForm')->name('admissions.transfer_form');
+Route::post('/admissions/transfer', 'Backend\AdmissionsController@submitTransfer')
+    ->middleware('throttle:10,1')->name('admissions.transfer_submit');
 
 Route::group(
     ['namespace' => 'Backend', 'middleware' => ['auth', 'permission']], function () {
     Route::get('/logout', 'UserController@logout')->name('logout');
     Route::get('/lock', 'UserController@lock')->name('lockscreen');
     Route::get('/dashboard', 'UserController@dashboard')->name('user.dashboard');
+    Route::get('/admissions/continuing', 'AdmissionsController@continuingForm')
+        ->name('admissions.continuing_form');
+    Route::post('/admissions/continuing', 'AdmissionsController@submitContinuing')
+        ->name('admissions.continuing_submit');
+    Route::get('/admissions/review', 'AdmissionsController@reviewIndex')
+        ->name('admissions.review_index');
+    Route::post('/admissions/review/{id}', 'AdmissionsController@reviewDecision')
+        ->name('admissions.review_decision');
+    Route::get('/admissions/review/{id}/document', 'AdmissionsController@document')
+        ->name('admissions.review_document');
 
     //user management
     Route::resource('user', 'UserController');
@@ -107,6 +124,14 @@ Route::group(
         ->name('settings.report');
     Route::post('settings/report', 'SettingsController@report')
         ->name('settings.report');
+
+    // SMS gateway settings
+    Route::get('settings/sms-gateway', 'SettingsController@smsGateway')
+        ->name('settings.sms_gateway');
+    Route::post('settings/sms-gateway', 'SettingsController@smsGateway')
+        ->name('settings.sms_gateway');
+    Route::post('settings/sms-gateway/test', 'SettingsController@testSmsGateway')
+        ->name('settings.sms_gateway_test');
 
 
     // administrator routes
@@ -320,15 +345,13 @@ Route::group(['namespace' => 'Backend', 'middleware' => ['auth']], function () {
         ->name('public.section');
 
 
-    Route::get('logs', '\Rap2hpoutre\LaravelLogViewer\LogViewerController@index')
-        ->name('app_log');
 });
 
 
 //web artisan routes
 
 //dev routes
-Route::get('/make-link/{code}', function ($code) {
+Route::post('/make-link/{code}', function ($code) {
     //check access
     AppHelper::check_dev_route_access($code);
 
@@ -340,9 +363,9 @@ Route::get('/make-link/{code}', function ($code) {
     //create symbolic link for public image storage
     App::make('files')->link(storage_path('app/public'), public_path('storage'));
     return 'Done link';
-});
+})->middleware(['auth', 'role:Admin']);
 
-Route::get('/cache-clear/{code}', function ($code) {
+Route::post('/cache-clear/{code}', function ($code) {
     //check access
     AppHelper::check_dev_route_access($code);
 
@@ -351,13 +374,13 @@ Route::get('/cache-clear/{code}', function ($code) {
     $exitCode = Artisan::call('view:clear');
     $exitCode = Artisan::call('route:clear');
     return 'clear cache';
-});
+})->middleware(['auth', 'role:Admin']);
 
 //create triggers
-Route::get('/create-triggers/{code}', function ($code) {
+Route::post('/create-triggers/{code}', function ($code) {
     //check access
     AppHelper::check_dev_route_access($code);
 
     AppHelper::createTriggers();
     return 'Triggers created :)';
-});
+})->middleware(['auth', 'role:Admin']);

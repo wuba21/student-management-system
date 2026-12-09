@@ -30,6 +30,8 @@ return [
 
     'demo_seeders_enabled' => env('DEMO_SEEDING_ENABLED', false),
     'demo_seed_database' => env('DEMO_SEED_DATABASE'),
+    'developer_mode_enabled' => env('DEVELOPER_MODE_ENABLED', false),
+    'developer_route_token' => env('DEVELOPER_ROUTE_TOKEN'),
 
     /*
     |--------------------------------------------------------------------------
@@ -164,11 +166,6 @@ return [
         App\Providers\RouteServiceProvider::class,
         App\Providers\ComposerServiceProvider::class,
         App\Providers\PermissionsServiceProvider::class,
-        Collective\Html\HtmlServiceProvider::class,
-        Rap2hpoutre\LaravelLogViewer\LaravelLogViewerServiceProvider::class,
-
-
-
     ],
 
     /*
@@ -219,8 +216,7 @@ return [
         'View' => Illuminate\Support\Facades\View::class,
         'AppHelper' => App\Http\Helpers\AppHelper::class,
         'ReportHelper' => App\Http\Helpers\ReportHelper::class,
-        'Form' => Collective\Html\FormFacade::class,
-        'Html' => Collective\Html\HtmlFacade::class,
+        'Form' => App\Support\FormFacade::class,
 
     ],
 

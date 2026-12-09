@@ -56,6 +56,25 @@ class RolesTableSeeder extends Seeder
                     'updated_by' => 0,
                 ]);
             }
+
+            $registrar = Role::withTrashed()
+                ->whereRaw('LOWER(name) = ?', ['registrar'])
+                ->first();
+
+            if ($registrar && $registrar->trashed()) {
+                throw new RuntimeException('Cannot initialize role Registrar: its existing record is deleted.');
+            }
+
+            if (!$registrar) {
+                DB::table('roles')->insert([
+                    'name' => 'Registrar',
+                    'deletable' => false,
+                    'created_at' => now(),
+                    'updated_at' => now(),
+                    'created_by' => 0,
+                    'updated_by' => 0,
+                ]);
+            }
         });
     }
 

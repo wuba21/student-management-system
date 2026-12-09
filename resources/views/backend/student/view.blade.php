@@ -63,6 +63,9 @@
                                 <p class="text-muted text-center">{{$student->class->name}}</p>
                                 <ul class="list-group list-group-unbordered">
                                     <li class="list-group-item" style="background-color: #FFF">
+                                        <b>Student ID</b> <a class="pull-right">{{$student->student->student_code ?: 'Not assigned'}}</a>
+                                    </li>
+                                    <li class="list-group-item" style="background-color: #FFF">
                                         <b>Registration No.</b> <a class="pull-right">{{$student->regi_no}}</a>
                                     </li>
                                     <li class="list-group-item" style="background-color: #FFF">

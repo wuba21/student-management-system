@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Backend;
 
 use App\AcademicYear;
+use App\AcademicRecord;
 use App\Exam;
 use App\ExamRule;
 use App\Grade;
@@ -1560,6 +1561,15 @@ class MarkController extends Controller
         if($currentClassInfo->order > $promoteClassInfo->order){
             return redirect()->back()->with('error', 'Can not promote student from higher to lower class!');
         }
+        if ((int) $currentClassInfo->numeric_value >= 9
+            && (int) $currentClassInfo->numeric_value <= 11
+            && (int) $promoteClassInfo->numeric_value !== (int) $currentClassInfo->numeric_value + 1) {
+            return redirect()->back()->with('error', 'High school students can only be promoted to the next grade.');
+        }
+        if ((int) $currentClassInfo->numeric_value === 12
+            && (int) $promoteClassInfo->numeric_value > 12) {
+            return redirect()->back()->with('error', 'Grade 12 is the final high school grade and cannot be promoted beyond Grade 12.');
+        }
         //validation end
 
         //pull merit students
@@ -1677,6 +1687,8 @@ class MarkController extends Controller
                     ];
 
                     $newStudent = Registration::create($registrationData);
+                    $newStudent->entry_type = 'CONTINUING';
+                    $newStudent->save();
                     # now assign subjects to him
                     if ($need_to_assign_subject) {
                         $newStudent->subjects()->sync($subjects);
@@ -1715,6 +1727,8 @@ class MarkController extends Controller
                     ];
 
                     $newStudent = Registration::create($registrationData);
+                    $newStudent->entry_type = 'CONTINUING';
+                    $newStudent->save();
                     $oldAndNewStudents[$oldStudent->registration_id] = $newStudent;
 
                 }
@@ -1745,6 +1759,24 @@ class MarkController extends Controller
                     ->where('academic_year_id', $current_academic_year_id)
                     ->where('class_id', $current_class_id)
                     ->update(['is_promoted' => '1']);
+
+                foreach ($meritWiseStudents as $result) {
+                    $passed = (int) $result->subject_fail_count <= (int) $fail_count;
+                    $grade = (int) $currentClassInfo->numeric_value;
+                    AcademicRecord::updateOrCreate(
+                        ['registration_id' => $result->registration_id],
+                        [
+                            'academic_year_id' => $current_academic_year_id,
+                            'grade_level' => $grade,
+                            'final_result' => $passed
+                                ? ($grade >= 12 ? 'PASSED' : 'PROMOTED')
+                                : 'RETAINED',
+                            'exam_id' => $exam_id,
+                            'published_at' => Carbon::now(),
+                            'recorded_by' => auth()->id(),
+                        ]
+                    );
+                }
 
                 // now commit the database
                 DB::commit();

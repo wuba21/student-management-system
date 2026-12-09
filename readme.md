@@ -141,6 +141,13 @@ running `php artisan school:install`. The command applies pending migrations
 only; it does not drop or recreate the database. Keep `.env` private and never
 commit passwords or populated environment files.
 
+The legacy browser maintenance endpoints are disabled unless the application
+is running locally, `DEVELOPER_MODE_ENABLED=true`, and a private
+`DEVELOPER_ROUTE_TOKEN` is configured. They require an authenticated Admin and
+POST requests. Prefer the corresponding Artisan commands for routine setup.
+For production HTTPS deployments, set `SESSION_SECURE_COOKIE=true`; leave it
+false only for local HTTP development.
+
 ## Screenshots
 
 | Administration dashboard | Administration menu |

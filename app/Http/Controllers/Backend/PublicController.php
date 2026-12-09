@@ -27,10 +27,12 @@ class PublicController extends Controller
             abort(401);
         }
 
-        $studentInfo = Student::where('user_id', auth()->user()->student->user_id)
-            ->first();
+        $studentInfo = auth()->user()->student;
         if(!$studentInfo){
-            abort(401);
+            return redirect()->route('user.dashboard')->with(
+                'warning',
+                'This Student login is not linked to a student record. Please contact a school administrator.'
+            );
         }
 
         $student = Registration::where('student_id', $studentInfo->id)
@@ -41,7 +43,10 @@ class PublicController extends Controller
             ->with('acYear')
             ->first();
         if(!$student){
-            abort(404);
+            return redirect()->route('user.dashboard')->with(
+                'warning',
+                'No current student registration is linked to this account. Please contact a school administrator.'
+            );
         }
 
         $username = '';
@@ -73,15 +78,26 @@ class PublicController extends Controller
 
     }
 
-    private function checkSanity4Student($id) {
-        // sanity check
-        if(session('user_role_id',0) == AppHelper::USER_STUDENT){
-            $studentInfo = auth()->user()->student;
-            if(!$studentInfo || $studentInfo->id != $id){
-                abort(401);
-            }
+    private function studentRegistration($registrationId)
+    {
+        $registration = Registration::where('status', AppHelper::ACTIVE)
+            ->where('id', $registrationId)
+            ->first();
+
+        if (!$registration) {
+            abort(404);
         }
-        //end check
+
+        if ((int) session('user_role_id', 0) !== AppHelper::USER_STUDENT) {
+            abort(403);
+        }
+
+        $student = auth()->user()->student;
+        if (!$student || (int) $student->id !== (int) $registration->student_id) {
+            abort(403);
+        }
+
+        return $registration;
     }
     /**
      * Student attendance list
@@ -89,13 +105,7 @@ class PublicController extends Controller
 
     public function getStudentAttendance(Request $request) {
 
-        $studentId = $request->query->get('student_id',0);
-        $student = Registration::where('status', AppHelper::ACTIVE)
-            ->where('id', $studentId)
-            ->first();
-        // sanity check
-        $this->checkSanity4Student($student->student_id);
-        //end check
+        $student = $this->studentRegistration($request->query->get('student_id', 0));
 
         $attendances = StudentAttendance::where('registration_id', $student->id)
             ->select('attendance_date', 'present','registration_id')
@@ -232,21 +242,13 @@ class PublicController extends Controller
     }
 
     public function getStudentResults(Request $request) {
-        $studentId = $request->query->get('student_id',0);
-        $student = Registration::where('status', AppHelper::ACTIVE)
-            ->where('id', $studentId)
-            ->first();
-        // sanity check
-        $this->checkSanity4Student($student->student_id);
-        //end check
-
-        if($student) {
-            $publishedExams = DB::table('result_publish')
+        $student = $this->studentRegistration($request->query->get('student_id', 0));
+        $publishedExams = DB::table('result_publish')
                 ->where('academic_year_id', $student->academic_year_id)
                 ->where('class_id', $student->class_id)
                 ->pluck('exam_id');
 
-            $examsData = Exam::where('class_id', $student->class_id)
+        $examsData = Exam::where('class_id', $student->class_id)
                 ->whereIn('id', $publishedExams)
                 ->with(['marks' => function($q) use($student){
                     $q->where('registration_id', $student->id)
@@ -263,70 +265,47 @@ class PublicController extends Controller
                 ->orderBy('id','asc')
                 ->get();
 
-            $examWithResults = [];
+        $examWithResults = [];
 
-            foreach ($examsData as $datum) {
-                $marksDistribution = [];
-                foreach (json_decode($datum->marks_distribution_types) as $mdtypes){
-                    $marksDistribution[$mdtypes] = AppHelper::MARKS_DISTRIBUTION_TYPES[$mdtypes];
-                }
-
-                $examWithResults[] = [
-                    'exam' => $datum->name,
-                    'marks' => $datum->marks,
-                    'result' => $datum->result->first(),
-                    'marks_distribution' => $marksDistribution
-                ];
+        foreach ($examsData as $datum) {
+            $marksDistribution = [];
+            foreach (json_decode($datum->marks_distribution_types) as $mdtypes){
+                $marksDistribution[$mdtypes] = AppHelper::MARKS_DISTRIBUTION_TYPES[$mdtypes];
             }
 
-            $response = [
-                'success' => true,
-                'message' => '',
-                'data' => $examWithResults
+            $examWithResults[] = [
+                'exam' => $datum->name,
+                'marks' => $datum->marks,
+                'result' => $datum->result->first(),
+                'marks_distribution' => $marksDistribution
             ];
         }
-        else{
-            $response = [
-                'success' => false,
-                'message' => 'Student Not Found!',
-                'data' => []
-            ];
-        }
+
+        $response = [
+            'success' => true,
+            'message' => '',
+            'data' => $examWithResults
+        ];
 
         return response()->json($response);
     }
 
     public function getStudentSubject(Request $request) {
-        $studentId = $request->query->get('student_id',0);
-        $student = Registration::where('status', AppHelper::ACTIVE)
-            ->where('id', $studentId)
-            ->first();
-        // sanity check
-        $this->checkSanity4Student($student->student_id);
-        //end check
+        $student = $this->studentRegistration($request->query->get('student_id', 0));
 
-        if($student) {
-            $subjects = $student->subjects->map(function ($subject){
-               return [
-                   "name" => $subject->name,
-                    "code" => $subject->code,
-                   "type"   => AppHelper::SUBJECT_TYPE[$subject->pivot->subject_type]
-                   ];
-            });
+        $subjects = $student->subjects->map(function ($subject){
+           return [
+               "name" => $subject->name,
+                "code" => $subject->code,
+               "type"   => AppHelper::SUBJECT_TYPE[$subject->pivot->subject_type]
+               ];
+        });
 
-            $response = [
-                'success' => true,
-                'message' => '',
-                'data' => $subjects
-            ];
-        }
-        else{
-            $response = [
-                'success' => false,
-                'message' => 'Student Not Found!',
-                'data' => []
-            ];
-        }
+        $response = [
+            'success' => true,
+            'message' => '',
+            'data' => $subjects
+        ];
 
         return response()->json($response);
     }

@@ -24,7 +24,7 @@
         <div class="lockscreen-item">
             <!-- lockscreen image -->
             <div class="lockscreen-image">
-                <img src="{{ asset('images/avatar.jpg') }}" alt="User Image">
+                <img src="{{ $photo ? asset('storage/'.$photo) : asset('images/avatar.jpg') }}" alt="User Image">
             </div>
             <!-- /.lockscreen-image -->
 

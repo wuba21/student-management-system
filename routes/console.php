@@ -27,12 +27,18 @@ $demoSeedingAllowed = function () {
 
 Artisan::command('school:install', function () {
     $storageLinkPath = public_path('storage');
-    if (file_exists($storageLinkPath) && !is_link($storageLinkPath)) {
+    $storageTarget = realpath(storage_path('app/public'));
+    $validStorageLink = is_link($storageLinkPath)
+        || ($storageTarget !== false
+            && is_dir($storageLinkPath)
+            && realpath($storageLinkPath) === $storageTarget);
+
+    if (file_exists($storageLinkPath) && !$validStorageLink) {
         $this->error('Cannot create the storage link because public/storage already exists and is not a symlink.');
         return 1;
     }
 
-    if (!is_link($storageLinkPath)) {
+    if (!$validStorageLink) {
         $result = $this->call('storage:link');
         if ($result !== 0) {
             return $result;

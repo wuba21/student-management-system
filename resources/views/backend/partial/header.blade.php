@@ -70,7 +70,7 @@
 <!-- User Account: style can be found in dropdown.less -->
 <li class="dropdown user user-menu">
     <a href="#" class="dropdown-toggle" data-toggle="dropdown">
-        <i class="fa fa-user"></i>
+        <img class="user-image" src="{{ auth()->user()->photo ? asset('storage/'.auth()->user()->photo) : asset('images/avatar.jpg') }}" alt="User profile image">
         <span class="hidden-xs">{{auth()->user()->name}}</span><i class="caret"></i>
     </a>
 

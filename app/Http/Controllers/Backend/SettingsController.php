@@ -5,15 +5,123 @@ namespace App\Http\Controllers\Backend;
 use App\AcademicYear;
 use App\Grade;
 use App\Http\Helpers\AppHelper;
+use App\SmsGatewaySetting;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use App\AppMeta;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Crypt;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\Validator;
+use Twilio\Exceptions\TwilioException;
+use Twilio\Rest\Client as TwilioClient;
 
 class SettingsController extends Controller
 {
+    public function smsGateway(Request $request)
+    {
+        if ($request->isMethod('post')) {
+            $existingSettings = SmsGatewaySetting::find(1);
+            $validator = Validator::make($request->only([
+                'account_sid',
+                'auth_token',
+                'from_number',
+                'enabled'
+            ]), [
+                'account_sid' => ['required', 'string', 'regex:/^AC[a-f0-9]{32}$/i'],
+                'auth_token' => $existingSettings && $existingSettings->auth_token
+                    ? 'nullable|string|max:255'
+                    : 'required|string|max:255',
+                'from_number' => ['required', 'string', 'regex:/^\+[1-9][0-9]{1,14}$/'],
+                'enabled' => 'nullable|boolean',
+            ]);
+
+            if ($validator->fails()) {
+                return redirect()->route('settings.sms_gateway')->withErrors($validator);
+            }
+
+            $settings = $existingSettings;
+            if (!$settings) {
+                $settings = new SmsGatewaySetting();
+                $settings->id = 1;
+            }
+
+            $settings->account_sid = $request->input('account_sid');
+            if ($request->filled('auth_token')) {
+                $settings->auth_token = Crypt::encrypt($request->input('auth_token'));
+            }
+            $settings->from_number = $request->input('from_number');
+            $settings->enabled = $request->has('enabled');
+            $settings->save();
+
+            return redirect()->route('settings.sms_gateway')->with('success', 'Twilio settings saved.');
+        }
+
+        $settings = SmsGatewaySetting::find(1);
+
+        return view('backend.settings.sms_gateway', [
+            'smsGateway' => [
+                'account_sid' => $settings ? $settings->account_sid : '',
+                'from_number' => $settings ? $settings->from_number : '',
+                'enabled' => $settings ? (bool) $settings->enabled : false,
+                'has_auth_token' => $settings && $settings->auth_token,
+            ],
+        ]);
+    }
+
+    public function testSmsGateway(Request $request)
+    {
+        $validator = Validator::make($request->only('test_phone'), [
+            'test_phone' => ['required', 'string', 'regex:/^\+[1-9][0-9]{1,14}$/'],
+        ]);
+
+        if ($validator->fails()) {
+            return redirect()->route('settings.sms_gateway')->withErrors($validator);
+        }
+
+        $settings = SmsGatewaySetting::find(1);
+        if (!$settings || !$settings->enabled || !$settings->auth_token) {
+            return redirect()->route('settings.sms_gateway')
+                ->with('error', 'Save and enable Twilio settings before sending a test message.');
+        }
+
+        if (!function_exists('curl_init')) {
+            return redirect()->route('settings.sms_gateway')
+                ->with('error', 'The PHP cURL extension is required to send SMS messages.');
+        }
+
+        try {
+            $authToken = Crypt::decrypt($settings->auth_token);
+        } catch (\Illuminate\Contracts\Encryption\DecryptException $exception) {
+            Log::error('Unable to decrypt saved Twilio credentials.');
+
+            return redirect()->route('settings.sms_gateway')
+                ->with('error', 'Saved Twilio credentials cannot be decrypted. Save the Auth Token again.');
+        }
+
+        try {
+            $client = new TwilioClient($settings->account_sid, $authToken);
+            $client->messages->create($request->input('test_phone'), [
+                'from' => $settings->from_number,
+                'body' => 'SMS gateway test from ' . config('app.name') . '.',
+            ]);
+        } catch (TwilioException $exception) {
+            Log::error('Twilio test SMS failed: ' . $exception->getMessage());
+
+            return redirect()->route('settings.sms_gateway')
+                ->with('error', 'Twilio could not send the test SMS. Check the credentials, sender number, and recipient.');
+        } catch (\ErrorException $exception) {
+            Log::error('Twilio test SMS transport failed: ' . $exception->getMessage());
+
+            return redirect()->route('settings.sms_gateway')
+                ->with('error', 'Twilio could not be reached. Check the server connection and try again.');
+        }
+
+        return redirect()->route('settings.sms_gateway')->with('success', 'Test SMS sent successfully.');
+    }
+
     /**
      * institute setting section content manage
      *

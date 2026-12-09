@@ -15,7 +15,7 @@ use DatabaseSeeder;
 use DemoAppDataSeeder;
 use DemoSiteDataSeeder;
 use UsersTableSeeder;
-use EthiopianEducationStructureSeeder;
+use Database\Seeders\EthiopianEducationStructureSeeder;
 
 class SystemInitializationSeederTest extends TestCase
 {
@@ -122,7 +122,16 @@ class SystemInitializationSeederTest extends TestCase
             DB::table('permissions')->count(),
             DB::table('roles_permissions')->count(),
         ]);
-        $this->assertSame(7, DB::table('roles')->count());
+        $this->assertSame(8, DB::table('roles')->count());
+        $registrarRoleId = DB::table('roles')->where('name', 'Registrar')->value('id');
+        $this->assertNotNull($registrarRoleId);
+        foreach (['admissions.review_index', 'admissions.review_decision', 'admissions.review_document'] as $slug) {
+            $permissionId = DB::table('permissions')->where('slug', $slug)->value('id');
+            $this->assertTrue(DB::table('roles_permissions')
+                ->where('role_id', $registrarRoleId)
+                ->where('permission_id', $permissionId)
+                ->exists(), "Registrar role is missing permission {$slug}.");
+        }
         $this->assertSame(0, DB::table('users')->count());
         $this->assertSame(0, DB::table('app_metas')->count());
         $this->assertSame(0, DB::table('i_classes')->count());
@@ -132,6 +141,7 @@ class SystemInitializationSeederTest extends TestCase
             'user.role_index',
             'administrator.user_index',
             'administrator.user_password_reset',
+            'app_log',
         ];
         foreach ($adminOnlyPermissions as $slug) {
             $permissionId = DB::table('permissions')->where('slug', $slug)->value('id');

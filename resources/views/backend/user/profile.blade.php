@@ -30,7 +30,7 @@
                 <!-- Profile Image -->
                 <div class="box box-primary">
                     <div class="box-body box-profile">
-                        <img class="profile-user-img img-responsive img-circle" src="{{ asset('images/avatar.jpg') }}" alt="User profile picture">
+                        <img class="profile-user-img img-responsive img-circle" src="{{ $user->photo ? asset('storage/'.$user->photo) : asset('images/avatar.jpg') }}" alt="User profile picture">
                         <h3 class="profile-username text-center">{{$user->name}}</h3>
                         <p class="text-muted text-center">{{$userRole->name}}</p>
 
@@ -66,7 +66,7 @@
                     <!-- /.box-body -->
                 </div>
                 <!-- About Me Box -->
-                <div class="box box-primary" @if(!$isPost)style="display: none;" @endif id="profileUpdate">
+                <div class="box box-primary" @if(!$isPost && !$errors->any())style="display: none;" @endif id="profileUpdate">
                     <div class="box-header with-border">
                         <h3 class="box-title">Update Information</h3>
                     </div>
@@ -96,6 +96,12 @@
                                 <span class="text-danger">{{ $errors->first('username') }}</span>
                             </div>
 
+                            <div class="form-group">
+                                <label for="profile-photo">Profile photo</label>
+                                <input id="profile-photo" type="file" class="form-control" name="photo" accept=".jpg,.jpeg,.png,image/jpeg,image/png">
+                                <small class="help-block">JPG or PNG, up to 2 MB.</small>
+                                <span class="text-danger">{{ $errors->first('photo') }}</span>
+                            </div>
 
                             <br>
                             <a href="#" class="btn btn-default btnCancel">Cancel</a>

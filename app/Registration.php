@@ -58,6 +58,11 @@ class Registration extends Model
         return $this->belongsTo('App\AcademicYear', 'academic_year_id');
     }
 
+    public function academicRecord()
+    {
+        return $this->hasOne('App\AcademicRecord', 'registration_id');
+    }
+
     public function attendance()
     {
         return $this->hasMany('App\StudentAttendance', 'registration_id');

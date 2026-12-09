@@ -394,6 +394,10 @@ class StudentController extends Controller
 
             $classInfo = IClass::find($data['class_id']);
             $academicYearInfo = AcademicYear::find($acYearId);
+            if (!$academicYearInfo) {
+                throw new \RuntimeException('The selected academic year does not exist.');
+            }
+            app(\App\Services\StudentCodeService::class)->assign($student, $academicYearInfo);
             $regiNo = $academicYearInfo->start_date->format('y') . (string)$classInfo->numeric_value;
 
             $totalStudent = Registration::where('academic_year_id', $academicYearInfo->id)
@@ -415,6 +419,10 @@ class StudentController extends Controller
             ];
 
            $registration =  Registration::create($registrationData);
+           $registration->entry_type = (int) $classInfo->numeric_value === 9
+               ? 'GRADE_9_NEW'
+               : 'STAFF_ENTRY';
+           $registration->save();
            $registration->subjects()->sync($subjects);
 
             // now commit the database

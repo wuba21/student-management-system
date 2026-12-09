@@ -845,13 +845,12 @@ class AppHelper
     }
 
     public static function check_dev_route_access($code) {
-        if ($code !== '007') {
-            dd("Wrong code!");
-        }
-
-        //check if developer mode enabled?
-        if (!env('DEVELOPER_MODE_ENABLED', false)) {
-            dd("Please enable developer mode in '.env' file." . PHP_EOL . "set 'DEVELOPER_MODE_ENABLED=true'");
+        $expectedToken = (string) config('app.developer_route_token');
+        if (!app()->environment('local')
+            || !config('app.developer_mode_enabled')
+            || $expectedToken === ''
+            || !hash_equals($expectedToken, (string) $code)) {
+            abort(404);
         }
     }
 

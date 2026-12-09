@@ -27,7 +27,11 @@ trait UserstampsTrait
      */
     public static function bootUserstampsTrait()
     {
-        static::observe(new UserstampsTraitObserver);
+        $observer = new UserstampsTraitObserver();
+
+        foreach (['creating', 'updating', 'saving', 'deleting', 'restoring'] as $event) {
+            static::registerModelEvent($event, [$observer, $event]);
+        }
     }
 
     /**

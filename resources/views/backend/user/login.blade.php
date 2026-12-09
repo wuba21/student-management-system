@@ -68,7 +68,9 @@
                 <br>
                 <button type="submit" class="btn btn-lg btn-block btn-flat login-button">@lang('backend.sign_in')</button>
             </form>
-
+            <p class="text-center" style="margin-top: 15px;">
+                <a href="{{ route('admissions.index') }}">Student registration and transfer applications</a>
+            </p>
 
         </div>
         <!-- /.login-box-body -->

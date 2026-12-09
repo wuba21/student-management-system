@@ -55,6 +55,16 @@ class PermissionTableSeeder extends Seeder
                 "slug" => "user.notification_all",
                 "name" => "Notification View",
                 "group" => "Common"
+            ],
+            [
+                "slug" => "admissions.continuing_form",
+                "name" => "Continuing Student Enrollment",
+                "group" => "Common"
+            ],
+            [
+                "slug" => "admissions.continuing_submit",
+                "name" => "Continuing Student Enrollment",
+                "group" => "Common"
             ]
 
         ];
@@ -124,6 +134,11 @@ class PermissionTableSeeder extends Seeder
 
         $administratorPermissionList = [
 
+            [
+                "slug" => "app_log",
+                "name" => "Application Log View",
+                "group" => "Administration"
+            ],
             [   "slug" => "user.store",
                 "name" => "User Create",
                 "group" => "Administration"
@@ -202,10 +217,33 @@ class PermissionTableSeeder extends Seeder
             [ "slug" => "settings.report",
                 "name" => "Report Settings Edit",
                 "group" => "Administration"
+            ],
+            [ "slug" => "settings.sms_gateway",
+                "name" => "SMS Gateway Settings",
+                "group" => "Administration"
+            ],
+            [ "slug" => "settings.sms_gateway_test",
+                "name" => "SMS Gateway Test",
+                "group" => "Administration"
             ]
         ];
 
         $academicPermissionList = [
+            [
+                "slug" => "admissions.review_index",
+                "name" => "Admission Application Review",
+                "group" => "Academic"
+            ],
+            [
+                "slug" => "admissions.review_decision",
+                "name" => "Admission Application Review",
+                "group" => "Academic"
+            ],
+            [
+                "slug" => "admissions.review_document",
+                "name" => "Admission Document View",
+                "group" => "Academic"
+            ],
             [
                 "slug" => "academic.class_destroy",
                 "name" => "Class Delete",
@@ -963,6 +1001,19 @@ class PermissionTableSeeder extends Seeder
             foreach ($systemRoleIds as $roleId) {
                 $this->attachMissingPermissions($roleId, $commonPermissionIds);
             }
+
+            $registrar = Role::whereRaw('LOWER(name) = ?', ['registrar'])->first();
+            if (!$registrar) {
+                throw new RuntimeException('Cannot initialize permissions: the Registrar role is missing.');
+            }
+
+            $registrarPermissionIds = $commonPermissionIds;
+            foreach (['admissions.review_index', 'admissions.review_decision', 'admissions.review_document'] as $slug) {
+                if (isset($permissionRecords[$slug])) {
+                    $registrarPermissionIds[] = $permissionRecords[$slug]->first()->id;
+                }
+            }
+            $this->attachMissingPermissions($registrar->id, array_unique($registrarPermissionIds));
         });
 
         Cache::forget('app_permissions');

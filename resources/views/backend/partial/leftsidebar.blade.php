@@ -16,13 +16,38 @@
                     </a>
                 </li>
             @endrole
-            @can('student.index')
-                <li>
-                    <a href="{{ URL::route('student.index') }}">
-                        <i class="fa icon-student"></i> <span>@lang('backend.students')</span>
+            @canany(['student.index', 'admissions.continuing_form', 'admissions.review_index'])
+                <li class="treeview">
+                    <a href="#">
+                        <i class="fa icon-student"></i>
+                        <span>@lang('backend.students')</span>
+                        <span class="pull-right-container"><i class="fa fa-angle-left pull-right"></i></span>
                     </a>
+                    <ul class="treeview-menu">
+                        @can('student.index')
+                            <li>
+                                <a href="{{ URL::route('student.index') }}">
+                                    <i class="fa icon-student"></i> <span>@lang('backend.students')</span>
+                                </a>
+                            </li>
+                        @endcan
+                        @can('admissions.continuing_form')
+                            <li>
+                                <a href="{{ URL::route('admissions.continuing_form') }}">
+                                    <i class="fa fa-level-up"></i> <span>Continue Enrollment</span>
+                                </a>
+                            </li>
+                        @endcan
+                        @can('admissions.review_index')
+                            <li>
+                                <a href="{{ URL::route('admissions.review_index') }}">
+                                    <i class="fa fa-check-square-o"></i> <span>Admission Applications</span>
+                                </a>
+                            </li>
+                        @endcan
+                    </ul>
                 </li>
-            @endcan
+            @endcanany
             @can('teacher.index')
                 <li>
                     <a href="{{ URL::route('teacher.index') }}">
@@ -264,13 +289,13 @@
                         </ul>
                     </li>
 
-                    @canany(['student_attendance.index', 'employee_attendance.index'])
+                    @can('app_log')
                         <li>
-                            <a href="{{route('app_log')}}">
+                            <a href="{{ route('log-viewer.index') }}">
                                 <i class="fa fa-list"></i> <span>@lang('backend.application_log')</span>
                             </a>
                         </li>
-                    @endcanany
+                    @endcan
                 @endnotrole
                 @role('Student')
                     <li>
@@ -281,7 +306,7 @@
 
             </li>
 
-            @canany(['settings.institute', 'administrator.academic_year', 'settings.report'])
+            @canany(['settings.institute', 'administrator.academic_year', 'settings.report', 'settings.sms_gateway'])
                 <li class="treeview">
                     <a href="#">
                         <i class="fa fa-cogs"></i>
@@ -300,6 +325,13 @@
                             <li>
                                 <a href="{{ URL::route('administrator.academic_year') }}">
                                     <i class="fa fa-calendar-plus-o"></i> <span>@lang('backend.academic_year')</span>
+                                </a>
+                            </li>
+                        @endcan
+                        @can('settings.sms_gateway')
+                            <li>
+                                <a href="{{ URL::route('settings.sms_gateway') }}">
+                                    <i class="fa fa-commenting-o"></i> <span>@lang('backend.sms_gateways')</span>
                                 </a>
                             </li>
                         @endcan
@@ -433,7 +465,7 @@
             @endif
             @endnotrole
 
-            @role('Admin')
+            @if(auth()->user()->is_super_admin || auth()->user()->hasRole('Admin'))
             <li class="treeview">
                 <a href="#"><i class="fa fa-user-secret"></i>
                     <span>@lang('backend.administrator')</span><span class="pull-right-container"><i class="fa fa-angle-left pull-right"></i></span>
@@ -475,7 +507,7 @@
 
                 </ul>
             </li>
-            @endrole
+            @endif
         </ul>
     </section>
     <!-- /.sidebar -->

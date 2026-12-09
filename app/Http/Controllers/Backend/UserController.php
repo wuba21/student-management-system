@@ -20,6 +20,7 @@ use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Password;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Contracts\Hashing\Hasher as HasherContract;
 use Illuminate\Support\Facades\Validator;
 use App\Http\Helpers\AppHelper;
@@ -109,12 +110,14 @@ class UserController extends Controller
      */
     public function lock(Request $request)
     {
-        $username = auth()->user()->username;
-        $name = auth()->user()->name;
+        $user = auth()->user();
+        $username = $user->username;
+        $name = $user->name;
+        $photo = $user->photo;
         Auth::logout();
         $request->session()->invalidate();
         $request->session()->regenerateToken();
-        return view('backend.user.lock', compact('username','name'));
+        return view('backend.user.lock', compact('username','name','photo'));
     }
 
     /**
@@ -275,6 +278,7 @@ class UserController extends Controller
                 'email' => 'required|email',
                 'name' => 'required|min:5|max:255',
                 'phone_no' => 'nullable|max:15',
+                'photo' => 'nullable|image|mimes:jpeg,jpg,png|max:2048',
             ]);
             $isExists = false;
             $oldUsername = $user->username;
@@ -300,11 +304,30 @@ class UserController extends Controller
             }
 
             if(!$isExists){
+                $oldPhotoPath = $user->photo;
+                $newPhotoPath = null;
+                if ($request->hasFile('photo')) {
+                    $newPhotoPath = $request->file('photo')->store('profile_photos', 'public');
+                    if (!$newPhotoPath) {
+                        return redirect()->route('profile')->with('error', 'Unable to save profile photo.');
+                    }
+                    $user->photo = $newPhotoPath;
+                }
+
                 $user->name = $request->get('name');
                 $user->phone_no = $request->get('phone_no','');
                 $user->email = $newEmail;
                 $user->username = $newUserName;
-                $user->save();
+                if (!$user->save()) {
+                    if ($newPhotoPath) {
+                        Storage::disk('public')->delete($newPhotoPath);
+                    }
+                    return redirect()->route('profile')->with('error', 'Unable to update profile.');
+                }
+
+                if ($oldPhotoPath && $newPhotoPath) {
+                    Storage::disk('public')->delete($oldPhotoPath);
+                }
 
                 return redirect()->route('profile')->with('success', 'Profile updated.');
 

@@ -9,6 +9,7 @@
 /public/mix-manifest.json
 /storage/*.key
 /vendor
+/.phpunit.cache
 /.idea
 /.vscode
 /.vagrant

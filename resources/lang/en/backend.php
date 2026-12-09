@@ -49,6 +49,7 @@ return [
     'institute_settings' => 'Institute Settings',
     'academic_year' => 'Academic Year',
     'report_settings' => 'Report Settings',
+    'sms_gateways' => 'SMS Gateways',
     'user_role' => 'User Role',
     'system_admin' => 'System Admin',
     'reset_user_password' => 'Reset User Password',

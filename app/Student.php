@@ -51,6 +51,11 @@ class Student extends Model
     {
         return $this->hasMany('App\Registration', 'student_id');
     }
+
+    public function academicYearOfAdmission()
+    {
+        return $this->belongsTo('App\AcademicYear', 'admission_academic_year_id');
+    }
     public function getGenderAttribute($value)
     {
         return Arr::get(AppHelper::GENDER, $value);
