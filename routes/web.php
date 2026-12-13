@@ -18,37 +18,75 @@ use App\Http\Helpers\AppHelper;
 Route::group(
     ['namespace' => 'Backend', 'middleware' => ['guest']], function () {
     Route::get('/login', 'UserController@login')->name('login');
-    Route::post('/login', 'UserController@authenticate')->middleware('throttle:5,1');
+    Route::post('/login', 'UserController@authenticate')->middleware('login.throttle');
     Route::get('/forgot', 'UserController@forgot')->name('forgot');
     Route::post('/forgot', 'UserController@forgot')
-        ->name('forgot')->middleware('throttle:5,1');
-    Route::get('/reset/{token}', 'UserController@reset')
-        ->name('reset');
-    Route::post('/reset/{token}', 'UserController@reset')
-        ->name('reset')->middleware('throttle:5,1');
+        ->middleware('throttle:5,1');
+    Route::get('/two-factor/challenge', 'TwoFactorController@challenge')
+        ->name('two_factor.challenge');
+    Route::post('/two-factor/challenge', 'TwoFactorController@verifyChallenge')
+        ->middleware('throttle:10,1')
+        ->name('two_factor.challenge.verify');
 
 }
 );
 
+Route::group(['namespace' => 'Backend', 'middleware' => ['auth']], function () {
+    Route::get('/email/verify', 'EmailVerificationController@notice')
+        ->name('verification.notice');
+    Route::get('/email/verify/{id}/{hash}', 'EmailVerificationController@verify')
+        ->middleware(['signed', 'throttle:6,1'])
+        ->name('verification.verify');
+    Route::post('/email/verification-notification', 'EmailVerificationController@resend')
+        ->middleware('throttle:6,1')
+        ->name('verification.send');
+    Route::get('/logout', 'UserController@logout')->name('logout');
+});
+
+Route::group(['namespace' => 'Backend', 'middleware' => ['auth', 'verified', 'superadmin', 'twofactor']], function () {
+    Route::get('/account/two-factor', 'TwoFactorController@settings')
+        ->name('two_factor.settings');
+    Route::post('/account/two-factor/confirm', 'TwoFactorController@confirm')
+        ->middleware('throttle:10,1')
+        ->name('two_factor.confirm');
+    Route::post('/account/two-factor/regenerate-setup', 'TwoFactorController@regenerateSetupSecret')
+        ->middleware('throttle:5,1')
+        ->name('two_factor.regenerate_setup');
+    Route::post('/account/two-factor/recovery-codes', 'TwoFactorController@rotateRecoveryCodes')
+        ->middleware('throttle:5,1')
+        ->name('two_factor.recovery.rotate');
+    Route::post('/account/two-factor/disable', 'TwoFactorController@disable')
+        ->middleware('throttle:5,1')
+        ->name('two_factor.disable');
+});
+
+Route::group(['namespace' => 'Backend', 'middleware' => ['auth', 'verified', 'twofactor']], function () {
+    Route::get('/student/export/csv', 'OperationalExportController@studentsCsv')
+        ->name('student.export.csv');
+    Route::get('/student/export/print', 'OperationalExportController@studentsPrint')
+        ->name('student.export.print');
+    Route::get('/user/export/csv', 'OperationalExportController@usersCsv')
+        ->name('user.export.csv');
+    Route::get('/user/export/print', 'OperationalExportController@usersPrint')
+        ->name('user.export.print');
+});
+
+Route::group(['namespace' => 'Backend'], function () {
+    Route::get('/reset/{token}', 'UserController@reset')->name('reset');
+    Route::post('/reset/{token}', 'UserController@reset')
+        ->middleware('throttle:5,1');
+});
+
 Route::get('/public/exam', 'Backend\ExamController@indexPublic')->name('public.exam_list');
 Route::any('/online-result', 'Backend\ReportController@marksheetPublic')->name('report.marksheet_pub');
-Route::get('/admissions', 'Backend\AdmissionsController@index')->name('admissions.index');
-Route::get('/admissions/grade-9', 'Backend\AdmissionsController@grade9Form')->name('admissions.grade9_form');
-Route::post('/admissions/grade-9', 'Backend\AdmissionsController@submitGrade9')
-    ->middleware('throttle:10,1')->name('admissions.grade9_submit');
-Route::get('/admissions/transfer', 'Backend\AdmissionsController@transferForm')->name('admissions.transfer_form');
-Route::post('/admissions/transfer', 'Backend\AdmissionsController@submitTransfer')
-    ->middleware('throttle:10,1')->name('admissions.transfer_submit');
+Route::get('/admissions', function () {
+    return redirect()->route('login');
+})->name('admissions.index');
 
 Route::group(
-    ['namespace' => 'Backend', 'middleware' => ['auth', 'permission']], function () {
-    Route::get('/logout', 'UserController@logout')->name('logout');
+    ['namespace' => 'Backend', 'middleware' => ['auth', 'verified', 'twofactor', 'permission']], function () {
     Route::get('/lock', 'UserController@lock')->name('lockscreen');
     Route::get('/dashboard', 'UserController@dashboard')->name('user.dashboard');
-    Route::get('/admissions/continuing', 'AdmissionsController@continuingForm')
-        ->name('admissions.continuing_form');
-    Route::post('/admissions/continuing', 'AdmissionsController@submitContinuing')
-        ->name('admissions.continuing_submit');
     Route::get('/admissions/review', 'AdmissionsController@reviewIndex')
         ->name('admissions.review_index');
     Route::post('/admissions/review/{id}', 'AdmissionsController@reviewDecision')
@@ -60,16 +98,14 @@ Route::group(
     Route::resource('user', 'UserController');
     Route::get('/profile', 'UserController@profile')
         ->name('profile');
-    Route::post('/profile', 'UserController@profile')
-        ->name('profile');
+    Route::post('/profile', 'UserController@profile');
     Route::get('/change-password', 'UserController@changePassword')
         ->name('change_password');
-    Route::post('/change-password', 'UserController@changePassword')
-        ->name('change_password');
+    Route::post('/change-password', 'UserController@changePassword');
     Route::post('user/status/{id}', 'UserController@changeStatus')
         ->name('user.status');
     Route::any('user/{id}/permission', 'UserController@updatePermission')
-        ->name('user.permission');
+        ->name('user.permission')->middleware('superadmin');
 
     //user notification
     Route::get('/notification/unread', 'NotificationController@getUnReadNotification')
@@ -79,59 +115,63 @@ Route::group(
     Route::get('/notification/all', 'NotificationController@getAllNotification')
         ->name('user.notification_all');
 
-    //system user management
-    Route::get('/administrator/user', 'AdministratorController@userIndex')
-        ->name('administrator.user_index');
-    Route::get('/administrator/user/create', 'AdministratorController@userCreate')
-        ->name('administrator.user_create');
-    Route::post('/administrator/user/store', 'AdministratorController@userStore')
-        ->name('administrator.user_store');
-    Route::get('/administrator/user/{id}/edit', 'AdministratorController@userEdit')
-        ->name('administrator.user_edit');
-    Route::post('/administrator/user/{id}/update', 'AdministratorController@userUpdate')
-        ->name('administrator.user_update');
-    Route::post('/administrator/user/{id}/delete', 'AdministratorController@userDestroy')
-        ->name('administrator.user_destroy');
-    Route::post('administrator/user/status/{id}', 'AdministratorController@userChangeStatus')
-        ->name('administrator.user_status');
+    Route::group(['middleware' => ['superadmin']], function () {
+        //system user management
+        Route::get('/administrator/user', 'AdministratorController@userIndex')
+            ->name('administrator.user_index');
+        Route::get('/administrator/user/create', 'AdministratorController@userCreate')
+            ->name('administrator.user_create');
+        Route::post('/administrator/user/store', 'AdministratorController@userStore')
+            ->name('administrator.user_store');
+        Route::get('/administrator/user/{id}/edit', 'AdministratorController@userEdit')
+            ->name('administrator.user_edit');
+        Route::post('/administrator/user/{id}/update', 'AdministratorController@userUpdate')
+            ->name('administrator.user_update');
+        Route::post('/administrator/user/{id}/delete', 'AdministratorController@userDestroy')
+            ->name('administrator.user_destroy');
+        Route::post('administrator/user/status/{id}', 'AdministratorController@userChangeStatus')
+            ->name('administrator.user_status');
+        Route::any('/administrator/user/reset-password', 'AdministratorController@userResetPassword')
+            ->name('administrator.user_password_reset');
 
-    Route::any('/administrator/user/reset-password', 'AdministratorController@userResetPassword')
-        ->name('administrator.user_password_reset');
+        //user role management
+        Route::get('/role', 'UserController@roles')
+            ->name('user.role_index');
+        Route::post('/role', 'UserController@roles')
+            ->name('user.role_destroy');
+        Route::get('/role/create', 'UserController@roleCreate')
+            ->name('user.role_create');
+        Route::post('/role/store', 'UserController@roleCreate')
+            ->name('user.role_store');
+        Route::any('/role/update/{id}', 'UserController@roleUpdate')
+            ->name('user.role_update');
 
+        //critical system settings
+        Route::get('settings/institute', 'SettingsController@institute')
+            ->name('settings.institute');
+        Route::post('settings/institute', 'SettingsController@institute');
+        Route::get('settings/report', 'SettingsController@report')
+            ->name('settings.report');
+        Route::post('settings/report', 'SettingsController@report');
+        Route::get('settings/sms-gateway', 'SettingsController@smsGateway')
+            ->name('settings.sms_gateway');
+        Route::post('settings/sms-gateway', 'SettingsController@smsGateway');
+        Route::post('settings/sms-gateway/test', 'SettingsController@testSmsGateway')
+            ->name('settings.sms_gateway_test');
 
-
-    //user role manage
-    Route::get('/role', 'UserController@roles')
-        ->name('user.role_index');
-    Route::post('/role', 'UserController@roles')
-        ->name('user.role_destroy');
-    Route::get('/role/create', 'UserController@roleCreate')
-        ->name('user.role_create');
-    Route::post('/role/store', 'UserController@roleCreate')
-        ->name('user.role_store');
-    Route::any('/role/update/{id}', 'UserController@roleUpdate')
-        ->name('user.role_update');
-
-
-    // application settings routes
-    Route::get('settings/institute', 'SettingsController@institute')
-        ->name('settings.institute');
-    Route::post('settings/institute', 'SettingsController@institute')
-        ->name('settings.institute');
-
-    //report settings
-    Route::get('settings/report', 'SettingsController@report')
-        ->name('settings.report');
-    Route::post('settings/report', 'SettingsController@report')
-        ->name('settings.report');
-
-    // SMS gateway settings
-    Route::get('settings/sms-gateway', 'SettingsController@smsGateway')
-        ->name('settings.sms_gateway');
-    Route::post('settings/sms-gateway', 'SettingsController@smsGateway')
-        ->name('settings.sms_gateway');
-    Route::post('settings/sms-gateway/test', 'SettingsController@testSmsGateway')
-        ->name('settings.sms_gateway_test');
+        Route::get('/system-log/audit', 'SystemLogController@index')
+            ->name('system_log.audit');
+        Route::get('/system-log/backups', 'DatabaseBackupController@index')
+            ->name('system_log.backups');
+        Route::post('/system-log/backups', 'DatabaseBackupController@create')
+            ->name('system_log.backups.create');
+        Route::get('/system-log/backups/{backup}/download', 'DatabaseBackupController@download')
+            ->name('system_log.backups.download');
+        Route::post('/system-log/backups/{backup}/delete', 'DatabaseBackupController@destroy')
+            ->name('system_log.backups.delete');
+        Route::post('/system-log/backups/settings', 'DatabaseBackupController@updateSettings')
+            ->name('system_log.backups.settings.update');
+    });
 
 
     // administrator routes
@@ -231,8 +271,7 @@ Route::group(
     // policy
     Route::get('hrm/policy', 'EmployeeController@hrmPolicy')
         ->name('hrm.policy');
-    Route::post('hrm/policy', 'EmployeeController@hrmPolicy')
-        ->name('hrm.policy');
+    Route::post('hrm/policy', 'EmployeeController@hrmPolicy');
 
     // employee attendance routes
     Route::get('employee-attendance', 'EmployeeAttendanceController@index')->name('employee_attendance.index');
@@ -363,7 +402,7 @@ Route::post('/make-link/{code}', function ($code) {
     //create symbolic link for public image storage
     App::make('files')->link(storage_path('app/public'), public_path('storage'));
     return 'Done link';
-})->middleware(['auth', 'role:Admin']);
+})->middleware(['auth', 'superadmin']);
 
 Route::post('/cache-clear/{code}', function ($code) {
     //check access
@@ -374,7 +413,7 @@ Route::post('/cache-clear/{code}', function ($code) {
     $exitCode = Artisan::call('view:clear');
     $exitCode = Artisan::call('route:clear');
     return 'clear cache';
-})->middleware(['auth', 'role:Admin']);
+})->middleware(['auth', 'superadmin']);
 
 //create triggers
 Route::post('/create-triggers/{code}', function ($code) {
@@ -383,4 +422,4 @@ Route::post('/create-triggers/{code}', function ($code) {
 
     AppHelper::createTriggers();
     return 'Triggers created :)';
-})->middleware(['auth', 'role:Admin']);
+})->middleware(['auth', 'superadmin']);

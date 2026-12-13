@@ -17,15 +17,15 @@ class RoleMiddleware
     {
         if(!$request->user()->hasRole($role)) {
             if($request->ajax()) {
-                return response('Access denied!', 401);
+                return response('Access denied!', 403);
             }
-            abort(404);
+            abort(403);
         }
         if($permission !== null && !$request->user()->can($permission)) {
             if($request->ajax()) {
-                return response('Access denied!', 401);
+                return response('Access denied!', 403);
             }
-            abort(401);
+            abort(403);
         }
         return $next($request);
     }

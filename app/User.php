@@ -4,15 +4,19 @@ namespace App;
 
  use Illuminate\Notifications\Notifiable;
 use Illuminate\Foundation\Auth\User as Authenticatable;
+use Illuminate\Contracts\Auth\MustVerifyEmail as MustVerifyEmailContract;
+use Illuminate\Auth\MustVerifyEmail as MustVerifyEmailTrait;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use App\Traits\UserstampsTrait;
 use App\Notifications\ResetPassword as ResetPasswordNotification;
+use App\Notifications\VerifyEmail as VerifyEmailNotification;
 use App\Permissions\HasPermissionsTrait;
 
 
-class User extends Authenticatable
+class User extends Authenticatable implements MustVerifyEmailContract
 {
      use Notifiable;
+    use MustVerifyEmailTrait;
     use SoftDeletes;
     use UserstampsTrait;
     use HasPermissionsTrait;
@@ -32,7 +36,22 @@ class User extends Authenticatable
      * @var array
      */
     protected $hidden = [
-        'password', 'remember_token',
+        'password',
+        'remember_token',
+        'two_factor_secret',
+        'two_factor_recovery_codes',
+        'two_factor_last_used_counter',
+        'failed_login_attempts',
+        'login_failure_window_started_at',
+        'locked_until',
+    ];
+
+    protected $casts = [
+        'two_factor_recovery_codes' => 'array',
+        'two_factor_last_used_counter' => 'integer',
+        'two_factor_confirmed_at' => 'datetime',
+        'login_failure_window_started_at' => 'datetime',
+        'locked_until' => 'datetime',
     ];
 
     /**
@@ -44,6 +63,11 @@ class User extends Authenticatable
     public function sendPasswordResetNotification($token)
     {
         $this->notify(new ResetPasswordNotification($token));
+    }
+
+    public function sendEmailVerificationNotification()
+    {
+        $this->notify(new VerifyEmailNotification());
     }
 
     public function employee()

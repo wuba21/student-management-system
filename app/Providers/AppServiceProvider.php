@@ -2,9 +2,11 @@
 
 namespace App\Providers;
 
+use App\Observers\AuditModelObserver;
 use App\Observers\UserObserver;
 use App\Support\FormBuilder;
 use App\User;
+use Illuminate\Support\Facades\Event;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Database\Query\Builder;
 use Illuminate\Database\Schema\Blueprint;
@@ -20,6 +22,16 @@ class AppServiceProvider extends ServiceProvider
     {
         //user caching observer
         User::observe(UserObserver::class);
+
+        $auditObserver = new AuditModelObserver();
+        foreach (['created', 'updated', 'deleted', 'restored'] as $event) {
+            Event::listen('eloquent.'.$event.': *', function ($eventName, $models) use ($auditObserver, $event) {
+                $model = $models[0] ?? null;
+                if ($model instanceof \Illuminate\Database\Eloquent\Model) {
+                    $auditObserver->{$event}($model);
+                }
+            });
+        }
 
         //custom if query builder macro
         Builder::macro('if', function ($condition, $column, $operator, $value) {

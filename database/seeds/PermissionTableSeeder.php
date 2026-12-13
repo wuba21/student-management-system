@@ -56,17 +56,6 @@ class PermissionTableSeeder extends Seeder
                 "name" => "Notification View",
                 "group" => "Common"
             ],
-            [
-                "slug" => "admissions.continuing_form",
-                "name" => "Continuing Student Enrollment",
-                "group" => "Common"
-            ],
-            [
-                "slug" => "admissions.continuing_submit",
-                "name" => "Continuing Student Enrollment",
-                "group" => "Common"
-            ]
-
         ];
 
         $exclusiveAdministratorPermissionList = [
@@ -949,7 +938,21 @@ class PermissionTableSeeder extends Seeder
             }
         }
 
-        DB::transaction(function () use ($permissions) {
+        $superAdminOnlyPermissionSlugs = array_merge(
+            array_column($exclusiveAdministratorPermissionList, 'slug'),
+            [
+                'app_log',
+                'user.permission',
+                'settings.institute',
+                'settings.report',
+                'settings.sms_gateway',
+                'settings.sms_gateway_test',
+                'site.settings',
+                'site.analytics',
+            ]
+        );
+
+        DB::transaction(function () use ($permissions, $superAdminOnlyPermissionSlugs) {
             foreach ($permissions as $permission) {
                 if (!DB::table('permissions')->where('slug', $permission['slug'])->exists()) {
                     DB::table('permissions')->insert(array_merge($permission, [
@@ -979,9 +982,31 @@ class PermissionTableSeeder extends Seeder
             }
 
             $adminPermissionIds = [];
-            foreach ($permissionRecords as $records) {
+            $restrictedPermissionIds = [];
+            foreach ($permissionRecords as $slug => $records) {
                 $permission = $records->first();
-                $adminPermissionIds[] = $permission->id;
+                if (in_array($slug, $superAdminOnlyPermissionSlugs, true)) {
+                    $restrictedPermissionIds[] = $permission->id;
+                } else {
+                    $adminPermissionIds[] = $permission->id;
+                }
+            }
+
+            if ($restrictedPermissionIds) {
+                DB::table('roles_permissions')
+                    ->where('role_id', $admin->id)
+                    ->whereIn('permission_id', $restrictedPermissionIds)
+                    ->whereNull('deleted_at')
+                    ->update([
+                        'deleted_at' => now(),
+                        'deleted_by' => 0,
+                        'updated_at' => now(),
+                        'updated_by' => 0,
+                    ]);
+
+                foreach ($restrictedPermissionIds as $permissionId) {
+                    Cache::forget('permission_role'.$permissionId);
+                }
             }
 
             $systemRoleIds = [
@@ -1008,7 +1033,15 @@ class PermissionTableSeeder extends Seeder
             }
 
             $registrarPermissionIds = $commonPermissionIds;
-            foreach (['admissions.review_index', 'admissions.review_decision', 'admissions.review_document'] as $slug) {
+            foreach ([
+                'admissions.review_index',
+                'admissions.review_decision',
+                'admissions.review_document',
+                'student.index',
+                'student.list_by_filter',
+                'student.create',
+                'student.store',
+            ] as $slug) {
                 if (isset($permissionRecords[$slug])) {
                     $registrarPermissionIds[] = $permissionRecords[$slug]->first()->id;
                 }

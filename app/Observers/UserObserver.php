@@ -7,6 +7,13 @@ use Illuminate\Support\Facades\Cache;
 
 class UserObserver
 {
+    public function updating(User $user)
+    {
+        if ($user->isDirty('email')) {
+            $user->email_verified_at = null;
+        }
+    }
+
     /**
      * @param User $user
      */

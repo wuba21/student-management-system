@@ -199,53 +199,12 @@ class AdmissionsServiceTest extends TestCase
         parent::tearDown();
     }
 
-    public function test_grade_9_form_redirects_to_admissions_when_no_active_academic_year_exists()
+    public function test_public_admissions_portal_and_submission_routes_are_removed()
     {
-        DB::table('academic_years')->update(['status' => '0']);
-
-        $this->get(route('admissions.grade9_form'))
-            ->assertRedirect(route('admissions.index'))
-            ->assertSessionHas(
-                'warning',
-                'There is no active academic year. Please contact the Registrar.'
-            );
-    }
-
-    public function test_transfer_form_redirects_to_admissions_when_no_active_academic_year_exists()
-    {
-        DB::table('academic_years')->update(['status' => '0']);
-
-        $this->get(route('admissions.transfer_form'))
-            ->assertRedirect(route('admissions.index'))
-            ->assertSessionHas(
-                'warning',
-                'There is no active academic year. Please contact the Registrar.'
-            );
-    }
-
-    public function test_continuing_form_redirects_to_admissions_when_no_active_academic_year_exists()
-    {
-        DB::table('academic_years')->update(['status' => '0']);
-        DB::table('students')->insert([
-            'id' => 1,
-            'user_id' => 1,
-            'name' => 'Continuing Student',
-            'dob' => '2010-01-01',
-            'gender' => 1,
-            'permanent_address' => 'School address',
-        ]);
-        $user = new User();
-        $user->id = 1;
-        $user->is_super_admin = true;
-        $user->force_logout = false;
-
-        $this->actingAs($user)
-            ->get(route('admissions.continuing_form'))
-            ->assertRedirect(route('admissions.index'))
-            ->assertSessionHas(
-                'warning',
-                'There is no active academic year. Please contact the Registrar.'
-            );
+        $this->get(route('admissions.index'))->assertRedirect(route('login'));
+        $this->get('/admissions/grade-9')->assertNotFound();
+        $this->get('/admissions/transfer')->assertNotFound();
+        $this->get('/admissions/continuing')->assertNotFound();
     }
 
     public function test_continuing_student_must_have_next_grade_published_result()

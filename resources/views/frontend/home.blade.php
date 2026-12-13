@@ -313,7 +313,7 @@
 				<div class="font-style-1 margin-none">@lang('site.get_in')</div>
 				<div class="divider-mini"></div>
 				<p class="parallax-text">@lang('site.drop_email')</p>
-				<form id="subscribeFrom" class="subscribe" action="{{URL::route('site.subscribe')}}" method="POST" enctype="multipart/form-data" >
+				<form id="subscribeFrom" class="subscribe" action="{{URL::route('site.subscribe_public')}}" method="POST" enctype="multipart/form-data" >
 					@csrf
 					<input type="email" name="email" size="40" required placeholder="@lang('site.write_email')" aria-required="true">
 					<input type="submit" value="@lang('site.subscribe')">

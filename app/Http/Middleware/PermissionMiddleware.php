@@ -36,9 +36,9 @@ class PermissionMiddleware
 
         if(!$request->user()->can($routeName)) {
             if($request->ajax()) {
-                return response('Access denied!', 401);
+                return response('Access denied!', 403);
             }
-            abort(401);
+            abort(403);
         }
 
         return $next($request);

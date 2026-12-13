@@ -136,8 +136,12 @@ class StudentController extends Controller
             }
         }
 
-        if(AppHelper::getInstituteCategory() == 'college') {
-            $academic_years = AcademicYear::where('status', '1')->orderBy('id', 'desc')->pluck('title', 'id');
+        $academic_years = AcademicYear::where('status', '1')->orderBy('id', 'desc')->pluck('title', 'id');
+        if (isset($settings['academic_year'])
+            && $academic_years->keys()->contains((int) $settings['academic_year'])) {
+            $acYear = (int) $settings['academic_year'];
+        } else {
+            $acYear = $academic_years->keys()->first();
         }
 
         $houseList = AppHelper::getHouseList();
@@ -221,10 +225,7 @@ class StudentController extends Controller
             'sms_receive_no' => 'required|integer',
 
         ];
-        //if it college then need another 2 feilds
-        if(AppHelper::getInstituteCategory() == 'college') {
-            $rules['academic_year'] = 'required|integer';
-        }
+        $rules['academic_year'] = 'required|integer|exists:academic_years,id,status,1';
 
 
         $createUser = false;
@@ -263,20 +264,7 @@ class StudentController extends Controller
         }
 
 
-        if(AppHelper::getInstituteCategory() != 'college') {
-            // now check is academic year set or not
-            $settings = AppHelper::getAppSettings();
-            if (!isset($settings['academic_year']) || (int)($settings['academic_year']) < 1) {
-                return redirect()->route('student.create')
-                    ->with("error", 'Academic year not set yet! Please go to settings and set it.')
-                    ->withInput();
-            }
-
-            $acYearId = $settings['academic_year'];
-        }
-        else {
-            $acYearId = $request->get('academic_year');
-        }
+        $acYearId = $request->get('academic_year');
 
         //Other validations
         $studentInDesireSection = Registration::where('academic_year_id', $acYearId)
@@ -419,10 +407,6 @@ class StudentController extends Controller
             ];
 
            $registration =  Registration::create($registrationData);
-           $registration->entry_type = (int) $classInfo->numeric_value === 9
-               ? 'GRADE_9_NEW'
-               : 'STAFF_ENTRY';
-           $registration->save();
            $registration->subjects()->sync($subjects);
 
             // now commit the database

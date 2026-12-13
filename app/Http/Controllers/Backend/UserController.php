@@ -5,7 +5,6 @@ namespace App\Http\Controllers\Backend;
 use App\AcademicYear;
 use App\Employee;
 use App\IClass;
-use App\PasswordReset;
 use App\Permission;
 use App\Registration;
 use App\Role;
@@ -19,11 +18,21 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Password;
+use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Contracts\Hashing\Hasher as HasherContract;
+use Illuminate\Auth\Events\PasswordReset as PasswordResetEvent;
 use Illuminate\Support\Facades\Validator;
 use App\Http\Helpers\AppHelper;
+use App\Services\AuditLogger;
+use App\Services\AuthenticatedLoginService;
+use App\Services\LoginLockoutService;
+use App\Http\Middleware\ThrottleLoginAttempts;
+use Illuminate\Support\Str;
+use Symfony\Component\Mailer\Exception\TransportExceptionInterface;
 
 class UserController extends Controller
 {
@@ -52,40 +61,58 @@ class UserController extends Controller
      *
      * @return Response
      */
-    public function authenticate(Request $request)
+    public function authenticate(
+        Request $request,
+        LoginLockoutService $lockoutService,
+        AuthenticatedLoginService $loginService
+    )
     {
 
         //validate form
         $this->validate(
             $request, [
-            'username' => 'required',
-            'password' => 'required',
+            'username' => 'required|string|max:255',
+            'password' => 'required|string|max:255',
             ]
         );
 
         $username = $request->get('username');
         $password = $request->get('password');
         $remember=$request->has('remember');
+        $loginKey = ThrottleLoginAttempts::keyFor($request);
 
         if (Auth::attempt(['username' => $username, 'password' => $password, 'status' => AppHelper::ACTIVE], $remember)) {
-            $request->session()->regenerate();
-            session(['user_session_sha1' => AppHelper::getUserSessionHash()]);
-            session(['user_role_id' => auth()->user()->role->role_id]);
+            $user = Auth::user();
+            RateLimiter::clear($loginKey);
+            $lockoutService->clear($user);
 
-            $appSettings = AppHelper::getAppSettings(null, true);
-            Cache::put('default_academic_year', AppHelper::getAcademicYear());
+            if ($user->is_super_admin && $user->two_factor_confirmed_at && $user->two_factor_secret) {
+                app(AuditLogger::class)->record('auth.two_factor_challenge_started', $user);
+                Auth::logout();
+                $request->session()->regenerate();
+                $request->session()->put([
+                    'two_factor.pending_user_id' => $user->getKey(),
+                    'two_factor.remember' => $remember,
+                ]);
+                $request->session()->forget('two_factor.verified_user_id');
 
-            $msgType = "success";
-            $msg = "Welcome to admin panel.";
-
-            if(!count($appSettings)){
-                $msgType = "warning";
-                $msg = "Please update institute information <a href='".route('settings.institute')."'> <b>Here</b></a>";
+                return redirect()->route('two_factor.challenge');
             }
 
-            return redirect()->intended('dashboard')->with($msgType, $msg);
-
+            return $loginService->complete($request, $user);
         }
+
+        RateLimiter::hit($loginKey, 60);
+        $account = User::where('username', $username)->first();
+        $lockedUntil = $lockoutService->recordFailure((string) $username);
+        app(AuditLogger::class)->record('auth.login_failed', $account, ['username' => (string) $username]);
+        if ($lockedUntil) {
+            app(AuditLogger::class)->record('auth.login_locked', $account, [
+                'username' => (string) $username,
+                'retry_after_seconds' => max(0, $lockedUntil->getTimestamp() - now()->getTimestamp()),
+            ]);
+        }
+
         return redirect()->route('login')->with('error', 'Your email/password combination was incorrect OR account disabled!');
     }
 
@@ -97,6 +124,7 @@ class UserController extends Controller
      */
     public function logout(Request $request)
     {
+        app(AuditLogger::class)->record('auth.logout');
         Auth::logout();
         $request->session()->invalidate();
         $request->session()->regenerateToken();
@@ -138,14 +166,28 @@ class UserController extends Controller
 
             $user = User::where('email', $request->get('email'))->first();
             if($user){
-                $response = $this->broker()->sendResetLink(
-                    $request->only('email')
-                );
+                try {
+                    $response = $this->broker()->sendResetLink(
+                        $request->only('email')
+                    );
+                } catch (TransportExceptionInterface $exception) {
+                    Log::error('Password reset email delivery failed.', [
+                        'exception' => $exception,
+                    ]);
+                    app(AuditLogger::class)->record('auth.password_reset_email_failed');
+
+                    return redirect()->route('forgot')->with(
+                        'error',
+                        'The reset email could not be sent. Please contact the school administrator to check email delivery settings.'
+                    );
+                }
+
                 if ($response !== Password::RESET_LINK_SENT) {
                     return redirect()->route('forgot')->with('error', 'Password reset link could not send! Try again later or contact support.');
                 }
             }
 
+            app(AuditLogger::class)->record('auth.password_reset_requested', $user);
             return redirect()->route('forgot')->with('success', 'If an account with that email exists, a password reset link has been sent.');
 
 
@@ -175,6 +217,11 @@ class UserController extends Controller
 
     public function reset(Request $request, $token)
     {
+        if (Auth::check()) {
+            Auth::logout();
+            $request->session()->invalidate();
+            $request->session()->regenerateToken();
+        }
 
         //for save on POST request
         if ($request->isMethod('post')) {
@@ -186,29 +233,39 @@ class UserController extends Controller
                 'password' => 'required|confirmed|min:8|max:50',
             ]);
 
-            $token = $request->get('token');
-            $email = $request->get('email');
-            $password = $request->get('password');
-            $reset = PasswordReset::where('email', $email)->first();
-            if($reset) {
-                //token expiration checking, allow 60 minutes only
-                $today =  Carbon::now(env('APP_TIMEZONE','Asia/Dhaka'));
-                $createdDate = Carbon::parse($reset->created_at);
-                $minutesGone = $today->diffInMinutes($createdDate);
-                if($this->hasher->check($token, $reset->token) && $minutesGone <= 60) {
-                    $user = User::where('email', '=', $email)->first();
-                    if ($user) {
-                        $user->password = bcrypt($password);
-                        $user->remember_token = null;
-                        $user->save();
-                        $reset->delete();
-
-                        return redirect()->route('login')->with('success', 'Password successfully reset. Login now :)');
+            $status = $this->broker()->reset(
+                $request->only('email', 'password', 'password_confirmation', 'token'),
+                function ($user, $password) {
+                    $attributes = [
+                        'password' => $this->hasher->make($password),
+                        'remember_token' => Str::random(60),
+                    ];
+                    foreach ([
+                        'failed_login_attempts' => 0,
+                        'login_failure_window_started_at' => null,
+                        'locked_until' => null,
+                    ] as $column => $value) {
+                        if (Schema::hasColumn($user->getTable(), $column)) {
+                            $attributes[$column] = $value;
+                        }
                     }
+
+                    $user->forceFill($attributes)->save();
+
+                    event(new PasswordResetEvent($user));
+                    app(AuditLogger::class)->record('auth.password_reset', $user);
                 }
+            );
+
+            if ($status === Password::PASSWORD_RESET) {
+                return redirect()->route('login')->with('success', 'Password successfully reset. Login now :)');
             }
 
-            return redirect()->route('forgot')->with('error', 'User not found with this mail or token invalid or expired!');
+            app(AuditLogger::class)->record('auth.password_reset_failed', null, ['status' => $status]);
+            return redirect()->route('forgot')->with(
+                'error',
+                'This password reset link is invalid or expired. Please request a new reset email and use the latest link.'
+            );
 
 
         }
@@ -366,6 +423,11 @@ class UserController extends Controller
             $user->remember_token = null;
             $user->save();
             Auth::logout();
+            $request->session()->forget([
+                'user_session_sha1',
+                'user_role_id',
+                'two_factor.verified_user_id',
+            ]);
             $request->session()->invalidate();
             $request->session()->regenerateToken();
             return redirect()->route('login')->with('success', 'Password successfully change. Login now :)');
@@ -421,7 +483,7 @@ class UserController extends Controller
         $this->validate(
             $request, [
                 'name' => 'required|min:5|max:255',
-                'email' => 'nullable|email|max:255|unique:users,email',
+                'email' => 'required|email|max:255|unique:users,email',
                 'username' => 'required|min:5|max:255|unique:users,username',
                 'password' => 'required|min:8|max:50',
                 'phone_no' => 'nullable|max:15',
@@ -459,6 +521,9 @@ class UserController extends Controller
             );
 
             DB::commit();
+            if ($user->email) {
+                $user->sendEmailVerificationNotification();
+            }
 
 
             //now notify the admins about this record
@@ -550,7 +615,7 @@ class UserController extends Controller
         //validate form
         $this->validate($request, [
         'name' => 'required|min:5|max:255',
-        'email' => 'email|max:255|unique:users,email,'.$user->id,
+        'email' => 'required|email|max:255|unique:users,email,'.$user->id,
         'role_id' => 'required|numeric',
          'phone_no' => 'nullable|max:15',
 
@@ -565,8 +630,12 @@ class UserController extends Controller
         $data['name'] = $request->get('name');
         $data['email'] = $request->get('email');
         $data['phone_no'] = $request->get('phone_no');
+        $emailChanged = $user->email !== $data['email'];
         $user->fill($data);
         $user->save();
+        if ($emailChanged) {
+            $user->sendEmailVerificationNotification();
+        }
 
         if($user->role_id != $request->get('role_id')){
             DB::table('user_roles')->where('user_id', $user->id)->update([
@@ -735,6 +804,9 @@ class UserController extends Controller
             DB::table('users_permissions')->insert($userPermissions);
 
             DB::commit();
+            app(AuditLogger::class)->record('user.permissions_updated', $user, [
+                'permission_count' => count($permissionList),
+            ]);
 
                 //now notify the admins about this record
                 $msg = $user->name." user permission updated by ".auth()->user()->name;
@@ -869,7 +941,6 @@ class UserController extends Controller
                 DB::table('roles_permissions')->insert($rolePermissions);
 
             }
-
             //now notify the admins about this record
             $msg = $request->get('name')." role created by ".auth()->user()->name;
             $nothing = AppHelper::sendNotificationToAdmins('info', $msg);
@@ -898,8 +969,7 @@ class UserController extends Controller
      */
     public function roleUpdate(Request $request, $id)
     {
-        //check if it is admin role then and not super admin, reject from modify
-        if($id == AppHelper::USER_ADMIN){
+        if($id == AppHelper::USER_ADMIN && !auth()->user()->is_super_admin){
             return redirect()->route('user.role_index')->with('error', 'Don not mess with the system');
         }
 
@@ -926,6 +996,9 @@ class UserController extends Controller
                 DB::table('roles_permissions')->insert($rolePermissions);
 
                 DB::commit();
+                app(AuditLogger::class)->record('role.permissions_updated', $role, [
+                    'permission_count' => count($permissionList),
+                ]);
 
                 //now notify the admins about this record
                 $msg = $role->name." role updated by ".auth()->user()->name;

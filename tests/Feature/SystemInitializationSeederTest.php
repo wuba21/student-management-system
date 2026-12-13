@@ -7,6 +7,7 @@ use App\Http\Controllers\Backend\MarkController;
 use App\IClass;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Schema;
 use RuntimeException;
@@ -125,7 +126,15 @@ class SystemInitializationSeederTest extends TestCase
         $this->assertSame(8, DB::table('roles')->count());
         $registrarRoleId = DB::table('roles')->where('name', 'Registrar')->value('id');
         $this->assertNotNull($registrarRoleId);
-        foreach (['admissions.review_index', 'admissions.review_decision', 'admissions.review_document'] as $slug) {
+        foreach ([
+            'admissions.review_index',
+            'admissions.review_decision',
+            'admissions.review_document',
+            'student.index',
+            'student.list_by_filter',
+            'student.create',
+            'student.store',
+        ] as $slug) {
             $permissionId = DB::table('permissions')->where('slug', $slug)->value('id');
             $this->assertTrue(DB::table('roles_permissions')
                 ->where('role_id', $registrarRoleId)
@@ -137,22 +146,29 @@ class SystemInitializationSeederTest extends TestCase
         $this->assertSame(0, DB::table('i_classes')->count());
         $this->assertSame(0, DB::table('students')->count());
 
-        $adminOnlyPermissions = [
+        $superAdminOnlyPermissions = [
             'user.role_index',
             'administrator.user_index',
             'administrator.user_password_reset',
             'app_log',
+            'user.permission',
+            'settings.institute',
+            'settings.report',
+            'settings.sms_gateway',
+            'site.settings',
+            'site.analytics',
         ];
-        foreach ($adminOnlyPermissions as $slug) {
+        foreach ($superAdminOnlyPermissions as $slug) {
             $permissionId = DB::table('permissions')->where('slug', $slug)->value('id');
 
             $this->assertNotNull($permissionId, "Missing permission {$slug}.");
-            $this->assertTrue(DB::table('roles_permissions')
+            $this->assertFalse(DB::table('roles_permissions')
                 ->where('role_id', AppHelper::USER_ADMIN)
                 ->where('permission_id', $permissionId)
-                ->exists(), "Admin role is missing permission {$slug}.");
+                ->exists(), "Admin role unexpectedly has restricted permission {$slug}.");
             $this->assertFalse(DB::table('roles_permissions')
                 ->whereIn('role_id', [
+                    $registrarRoleId,
                     AppHelper::USER_TEACHER,
                     AppHelper::USER_STUDENT,
                     AppHelper::USER_PARENTS,
@@ -163,6 +179,12 @@ class SystemInitializationSeederTest extends TestCase
                 ->where('permission_id', $permissionId)
                 ->exists(), "Non-admin role received permission {$slug}.");
         }
+
+        $operationalPermissionId = DB::table('permissions')->where('slug', 'student.index')->value('id');
+        $this->assertTrue(DB::table('roles_permissions')
+            ->where('role_id', AppHelper::USER_ADMIN)
+            ->where('permission_id', $operationalPermissionId)
+            ->exists(), 'Admin role is missing operational user-management access.');
     }
 
     public function test_system_initialization_preserves_existing_records_and_custom_access()
@@ -217,6 +239,29 @@ class SystemInitializationSeederTest extends TestCase
             ->exists());
         $this->assertSame('Custom permission', DB::table('permissions')->where('id', 500)->value('name'));
         $this->assertSame(AppHelper::USER_ADMIN, (int) DB::table('roles')->where('name', 'Admin')->value('id'));
+    }
+
+    public function test_reseeding_revokes_legacy_superadmin_permissions_from_admin_role()
+    {
+        $this->seed(DatabaseSeeder::class);
+
+        $permissionId = DB::table('permissions')->where('slug', 'settings.institute')->value('id');
+        DB::table('roles_permissions')->insert([
+            'role_id' => AppHelper::USER_ADMIN,
+            'permission_id' => $permissionId,
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
+        Cache::put('permission_role'.$permissionId, collect(['stale-admin-grant']));
+
+        (new \PermissionTableSeeder())->run();
+
+        $this->assertNotNull(DB::table('roles_permissions')
+            ->where('role_id', AppHelper::USER_ADMIN)
+            ->where('permission_id', $permissionId)
+            ->whereNotNull('deleted_at')
+            ->value('deleted_at'));
+        $this->assertFalse(Cache::has('permission_role'.$permissionId));
     }
 
     public function test_default_users_and_demo_seeders_are_blocked_in_production()

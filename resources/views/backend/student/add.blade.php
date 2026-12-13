@@ -252,7 +252,7 @@
                                         <span class="text-danger">{{ $errors->first('regi_no') }}</span>
                                     </div>
                                 </div>
-                                @if(AppHelper::getInstituteCategory() == 'college')
+                                @if(AppHelper::getInstituteCategory() == 'college' || !$regiInfo)
                                     <div class="col-md-2">
                                         <div class="form-group has-feedback">
                                             <label for="academic_year">Academic Year

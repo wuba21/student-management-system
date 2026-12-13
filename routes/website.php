@@ -16,7 +16,7 @@ Route::group(
     ['namespace' => 'Frontend', 'middleware' => ['frontend']], function () {
     Route::get('/', 'HomeController@home')->name('home');
     Route::post('site/subscribe','HomeController@subscribe')
-        ->name('site.subscribe');
+        ->name('site.subscribe_public');
     Route::get('/class', 'HomeController@classProfile')->name('site.class_profile');
     Route::get('/class-details/{name}', 'HomeController@classDetails')->name('site.class_details');
     Route::get('/teachers', 'HomeController@teacherProfile')->name('site.teacher_profile');
@@ -52,22 +52,18 @@ Route::group(['namespace' => 'Backend', 'middleware' => ['auth','permission']], 
     Route::resource('slider','SliderController');
     Route::get('/site/about-content', 'SiteController@aboutContent')
         ->name('site.about_content');
-    Route::post('/site/about-content', 'SiteController@aboutContent')
-        ->name('site.about_content');
+    Route::post('/site/about-content', 'SiteController@aboutContent');
     Route::get('site/about-content/images','SiteController@aboutContentImage')
         ->name('site.about_content_image');
-    Route::post('site/about-content/images','SiteController@aboutContentImage')
-        ->name('site.about_content_image');
+    Route::post('site/about-content/images','SiteController@aboutContentImage');
     Route::post('site/about-content/images/{id}','SiteController@aboutContentImageDelete')
         ->name('site.about_content_image_delete');
     Route::get('site/service','SiteController@serviceContent')
         ->name('site.service');
-    Route::post('site/service','SiteController@serviceContent')
-        ->name('site.service');
+    Route::post('site/service','SiteController@serviceContent');
     Route::get('site/statistic','SiteController@statisticContent')
         ->name('site.statistic');
-    Route::post('site/statistic','SiteController@statisticContent')
-        ->name('site.statistic');
+    Route::post('site/statistic','SiteController@statisticContent');
 
     Route::get('site/testimonial','SiteController@testimonialIndex')
         ->name('site.testimonial');
@@ -75,8 +71,7 @@ Route::group(['namespace' => 'Backend', 'middleware' => ['auth','permission']], 
         ->name('site.testimonial_delete');
     Route::get('site/testimonial/create','SiteController@testimonialCreate')
         ->name('site.testimonial_create');
-    Route::post('site/testimonial/create','SiteController@testimonialCreate')
-        ->name('site.testimonial_create');
+    Route::post('site/testimonial/create','SiteController@testimonialCreate');
 
     Route::get('site/subscribe','SiteController@subscribe')
         ->name('site.subscribe');
@@ -88,34 +83,30 @@ Route::group(['namespace' => 'Backend', 'middleware' => ['auth','permission']], 
         ->name('site.gallery');
     Route::get('site/gallery/add-image','SiteController@galleryAdd')
         ->name('site.gallery_image');
-    Route::post('site/gallery/add-image','SiteController@galleryAdd')
-        ->name('site.gallery_image');
+    Route::post('site/gallery/add-image','SiteController@galleryAdd');
     Route::post('site/gallery/delete-images/{id}','SiteController@galleryDelete')
         ->name('site.gallery_image_delete');
     Route::get('site/contact-us','SiteController@contactUs')
         ->name('site.contact_us');
-    Route::post('site/contact-us','SiteController@contactUs')
-        ->name('site.contact_us');
+    Route::post('site/contact-us','SiteController@contactUs');
     Route::get('site/fqa','SiteController@faq')
         ->name('site.faq');
-    Route::post('site/fqa','SiteController@faq')
-        ->name('site.faq');
+    Route::post('site/fqa','SiteController@faq');
     Route::post('site/faq/{id}','SiteController@faqDelete')
         ->name('site.faq_delete');
     Route::get('site/timeline','SiteController@timeline')
         ->name('site.timeline');
-    Route::post('site/timeline','SiteController@timeline')
-        ->name('site.timeline');
+    Route::post('site/timeline','SiteController@timeline');
     Route::post('site/timeline/{id}','SiteController@timelineDelete')
         ->name('site.timeline_delete');
     Route::get('site/settings','SiteController@settings')
-        ->name('site.settings');
+        ->name('site.settings')->middleware('superadmin');
     Route::post('site/settings','SiteController@settings')
-        ->name('site.settings');
+        ->middleware('superadmin');
     Route::get('site/analytics','SiteController@analytics')
-        ->name('site.analytics');
+        ->name('site.analytics')->middleware('superadmin');
     Route::post('site/analytics','SiteController@analytics')
-        ->name('site.analytics');
+        ->middleware('superadmin');
 });
 
 

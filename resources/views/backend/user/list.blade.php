@@ -30,6 +30,10 @@
                 <div class="box box-info">
                     <div class="box-header">
                         <div class="box-tools pull-right">
+                            @can('user.index')
+                                <a class="btn btn-default btn-sm" href="{{ route('user.export.csv') }}"><i class="fa fa-file-excel-o"></i> CSV</a>
+                                <a class="btn btn-default btn-sm" href="{{ route('user.export.print') }}"><i class="fa fa-file-pdf-o"></i> Print / PDF</a>
+                            @endcan
                             <a class="btn btn-info btn-sm" href="{{ URL::route('user.create') }}"><i class="fa fa-plus-circle"></i> Add New</a>
                         </div>
                     </div>
@@ -74,10 +78,12 @@
                                             </a>
                                         </div>
                                         <!-- todo: have problem in mobile device -->
+                                        @if(auth()->user()->is_super_admin)
                                         <div class="btn-group">
                                             <a title="Edit Permission" href="{{URL::route('user.permission',$user->id)}}" class="btn btn-info btn-sm"><i class="fa fa-user-times"></i></a>
                                             </a>
                                         </div>
+                                        @endif
                                         <div class="btn-group">
                                             <form  class="myAction" method="POST" action="{{URL::route('user.destroy', $user->id)}}">
                                                 @csrf

@@ -192,10 +192,11 @@ class AdministratorController extends Controller
         $this->validate(
             $request, [
                 'name' => 'required|min:5|max:255',
-                'email' => 'nullable|email|max:255|unique:users,email',
+                'email' => 'required|email|max:255|unique:users,email',
                 'username' => 'required|min:5|max:255|unique:users,username',
                 'password' => 'required|min:8|max:50',
                 'phone_no' => 'nullable|max:15',
+                'is_super_admin' => 'sometimes|boolean',
 
             ]
         );
@@ -216,6 +217,8 @@ class AdministratorController extends Controller
                     'remember_token' => null,
                 ]
             );
+            $user->is_super_admin = $request->boolean('is_super_admin');
+            $user->save();
             //now assign the user to role
             UserRole::create(
                 [
@@ -225,6 +228,9 @@ class AdministratorController extends Controller
             );
 
             DB::commit();
+            if ($user->email) {
+                $user->sendEmailVerificationNotification();
+            }
             return redirect()->route('administrator.user_create')->with('success', 'System User added!');
 
         }
@@ -280,16 +286,22 @@ class AdministratorController extends Controller
         $this->validate(
             $request, [
                 'name' => 'required|min:5|max:255',
-                'email' => 'email|max:255|unique:users,email,'.$user->id,
+                'email' => 'required|email|max:255|unique:users,email,'.$user->id,
                 'phone_no' => 'nullable|max:15',
+                'is_super_admin' => 'sometimes|boolean',
             ]
         );
 
         $data['name'] = $request->get('name');
         $data['email'] = $request->get('email');
         $data['phone_no'] = $request->get('phone_no');
+        $emailChanged = $user->email !== $data['email'];
         $user->fill($data);
+        $user->is_super_admin = $request->boolean('is_super_admin');
         $user->save();
+        if ($emailChanged) {
+            $user->sendEmailVerificationNotification();
+        }
 
         return redirect()->route('administrator.user_index')->with('success', 'System User updated!');
 

@@ -277,21 +277,40 @@ $(function () {
      *  Scroll to that position
      */
     setTimeout(function () {
-        let getUrl = window.location;
-        let baseUrl = getUrl.protocol + "//" + getUrl.host + "/" + getUrl.pathname.split('/')[1];
-        let baseSubUrl = getUrl.protocol + "//" + getUrl.host + "/" + getUrl.pathname.split('/')[1] + "/" + getUrl.pathname.split('/')[2];
-        let fullUrl = getUrl.href;
+        const currentPath = window.location.pathname.replace(/\/+$/, '') || '/';
         let activeMenuItem = $(".sidebar-menu li a").filter(function () {
-            return $(this).attr("href") == fullUrl
-                || $(this).attr("href") == baseUrl
-                || $(this).attr("href") == baseSubUrl
-                || $(this).attr("href") == '';
+            const href = $(this).attr('href');
+            if (!href || href === '#') {
+                return false;
+            }
 
-        });
-        if(activeMenuItem.length) {
-            activeMenuItem.parent().addClass("active");
-            activeMenuItem.parent().parent().parents('li').addClass("active");
-            $('.sidebar').scrollTop(activeMenuItem[0].offsetTop);
+            const link = document.createElement('a');
+            link.href = href;
+            const linkPath = link.pathname.replace(/\/+$/, '') || '/';
+            return linkPath === currentPath;
+        }).first();
+
+        if (activeMenuItem.length) {
+            const activeItem = activeMenuItem.parent('li');
+            activeItem.addClass('active');
+            activeItem.filter('.treeview').addClass('menu-open');
+            activeItem.parents('li.treeview').addClass('active menu-open');
+
+            const sidebar = $('.sidebar').get(0);
+            const activeElement = activeItem.get(0);
+            if (!sidebar || !activeElement) {
+                return;
+            }
+
+            const sidebarTop = sidebar.getBoundingClientRect().top;
+            const sidebarBottom = sidebarTop + sidebar.clientHeight;
+            const activeRect = activeElement.getBoundingClientRect();
+
+            if (activeRect.top < sidebarTop) {
+                sidebar.scrollTop -= sidebarTop - activeRect.top;
+            } else if (activeRect.bottom > sidebarBottom) {
+                sidebar.scrollTop += activeRect.bottom - sidebarBottom;
+            }
         }
 
     },500);

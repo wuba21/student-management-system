@@ -51,44 +51,32 @@ class Handler extends ExceptionHandler
      */
     public function render($request, Throwable $exception)
     {
+        $response = parent::render($request, $exception);
 
-            if (method_exists($exception, 'getStatusCode')) {
+        if (!config('app.debug')) {
+            $statusCode = $response->getStatusCode();
+            if (!$request->user() && AppHelper::isFrontendEnabled()) {
+                $locale = Session::get('user_locale');
+                App::setLocale($locale);
 
-                $statusCode = $exception->getStatusCode();
-
-                if(!env('APP_DEBUG', false)) {
-                    if (!$request->user() && AppHelper::isFrontendEnabled()) {
-                        $locale = Session::get('user_locale');
-                        App::setLocale($locale);
-
-                        if ($statusCode == 404) {
-                            return response()->view('errors.front_404', [], 404);
-                        }
-
-                        if ($statusCode == 500) {
-
-                            return response()->view('errors.front_500', [], 500);
-                        }
-
-                    }
+                if ($statusCode === 404) {
+                    return response()->view('errors.front_404', [], 404);
                 }
 
-                if ($request->user()) {
-                    if ($statusCode == 404) {
-                        return response()->view('errors.back_404', [], 404);
-                    }
-
-                    if ($statusCode == 401) {
-                        return response()->view('errors.back_401', [], 404);
-                    }
+                if ($statusCode === 500) {
+                    return response()->view('errors.front_500', [], 500);
                 }
-
-
-
             }
 
+            if (in_array($statusCode, [403, 404, 500], true)) {
+                return response()->view('errors.'.$statusCode, [], $statusCode);
+            }
 
+            if ($request->user() && $statusCode === 401) {
+                return response()->view('errors.back_401', [], 401);
+            }
+        }
 
-        return parent::render($request, $exception);
+        return $response;
     }
 }

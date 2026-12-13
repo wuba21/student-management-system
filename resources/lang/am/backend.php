@@ -49,6 +49,7 @@ return [
     'institute_settings' => 'የትምህርት ቤት ቅንብሮች',
     'academic_year' => 'የትምህርት ዘመን',
     'report_settings' => 'የሪፖርት ቅንብሮች',
+    'sms_gateways' => 'የኤስኤምኤስ መላኪያ መድረኮች',
     'user_role' => 'የተጠቃሚ ሚና',
     'system_admin' => 'የስርዓት አስተዳዳሪ',
     'reset_user_password' => 'የተጠቃሚ የይለፍ ቃል ዳግም አቀናብር',

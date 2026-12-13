@@ -8,6 +8,7 @@ use App\EnrollmentApplication;
 use App\Http\Helpers\AppHelper;
 use App\IClass;
 use App\Registration;
+use App\Services\AuditLogger;
 use App\Section;
 use App\Student;
 use App\Subject;
@@ -273,6 +274,9 @@ class AdmissionsService
                 $application->reviewed_at = Carbon::now();
                 $application->review_note = $data['review_note'];
                 $application->save();
+                app(AuditLogger::class)->record('admissions.application_rejected', $application, [
+                    'review_note_present' => !empty($data['review_note']),
+                ]);
 
                 return $application;
             }
@@ -349,6 +353,11 @@ class AdmissionsService
             $application->reviewed_at = Carbon::now();
             $application->review_note = $data['review_note'] ?? null;
             $application->save();
+            app(AuditLogger::class)->record('admissions.application_approved', $application, [
+                'class_id' => $class->id,
+                'section_id' => $section->id,
+                'registration_id' => $registration->id,
+            ]);
 
             return $application->load('student');
         });

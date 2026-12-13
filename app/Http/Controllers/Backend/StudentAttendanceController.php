@@ -133,6 +133,7 @@ class StudentAttendanceController extends Controller
         $class_name = '';
         $section_name = '';
         $academic_years = [];
+        $sections = [];
         $attendance_date = date('d/m/Y');
         $acYear = null;
         $class_id = null;

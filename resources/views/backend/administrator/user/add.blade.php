@@ -60,6 +60,17 @@
                                     </div>
                                 </div>
                             </div>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="checkbox">
+                                        <label>
+                                            <input type="checkbox" name="is_super_admin" value="1" @if(old('is_super_admin', $user ? $user->is_super_admin : false)) checked @endif>
+                                            Grant Superadmin access
+                                        </label>
+                                        <p class="help-block">Superadmins have unrestricted access to system administration and settings.</p>
+                                    </div>
+                                </div>
+                            </div>
                             @if(!$user)
                             <div class="row">
                                 <div class="col-md-6">

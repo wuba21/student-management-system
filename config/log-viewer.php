@@ -8,15 +8,16 @@ return [
     'route_path' => 'logs',
     'middleware' => [
         'web',
+        \App\Http\Middleware\SetLogViewerBackUrl::class,
         'auth',
-        'permission:app_log',
+        'superadmin',
         ReadOnlyLogViewerMiddleware::class,
         AuthorizeLogViewer::class,
     ],
     'api_middleware' => [
         EnsureFrontendRequestsAreStateful::class,
         'auth',
-        'permission:app_log',
+        'superadmin',
         ReadOnlyLogViewerMiddleware::class,
         AuthorizeLogViewer::class,
     ],

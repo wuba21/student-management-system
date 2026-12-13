@@ -148,6 +148,47 @@ POST requests. Prefer the corresponding Artisan commands for routine setup.
 For production HTTPS deployments, set `SESSION_SECURE_COOKIE=true`; leave it
 false only for local HTTP development.
 
+## System logs, exports, and queued mail
+
+The **System Log** sidebar is visible to superadmins only and contains activity
+audit history, the existing read-only Laravel log viewer, and database backup
+history/downloads. Backups are stored on the private local disk and include all
+database tables. ZIP is the default format; superadmins can switch to an
+uncompressed SQL/SQLite file, change the retention period, or disable automatic
+expiration from Backup Settings. Each backup can be downloaded or permanently
+deleted; deletion and expiration are recorded in the audit history. A web-based
+database restore is intentionally not provided.
+
+Backup expiration runs daily at 02:00 through Laravel's scheduler. On Windows,
+configure Task Scheduler to run `php artisan schedule:run` from the project
+directory every minute, or keep `php artisan schedule:work` running.
+
+Student and user tables offer CSV downloads and a print view that can be saved
+as PDF from the browser's print dialog. Export access follows the associated
+list permission, and export actions are recorded in the audit history.
+
+Email verification and password-reset notifications use the database queue.
+Run a worker in production with `php artisan queue:work --tries=3`. Without a
+worker, messages remain safely queued instead of blocking the request. For
+local development without a worker, set `QUEUE_CONNECTION=sync` in the private
+`.env` file to send queued notifications synchronously. Existing accounts with
+an email address are marked verified by migration; new account forms require an
+email address, and changing an account's address requires verification again.
+
+Superadmins are prompted to enroll an authenticator app at sign-in; the prompt
+appears once per session, and they can continue using the app and enroll later.
+Once enabled, authenticator verification is required at sign-in. Recovery codes
+are shown once and stored as hashes. Five failed password attempts within 15
+minutes lock an account for 15 minutes; login and password-reset endpoints
+also have request throttles. Custom 403, 404, and 500 pages are used when
+`APP_DEBUG=false`; debug mode intentionally displays Laravel's detailed
+exception page for local troubleshooting.
+
+SQLite backups use the active database file directly. MySQL backups resolve
+`mysqldump` from `DB_MYSQLDUMP_PATH`, the active server's `bin` directory, or
+the application process `PATH`, in that order. PostgreSQL backups require
+`pg_dump` to be available to the application process.
+
 ## Screenshots
 
 | Administration dashboard | Administration menu |
