@@ -24,6 +24,7 @@ class Kernel extends ConsoleKernel
      */
     protected function schedule(Schedule $schedule)
     {
+        $schedule->command('backups:create')->dailyAt('01:30')->withoutOverlapping();
         $schedule->command('backups:prune')->dailyAt('02:00')->withoutOverlapping();
     }
 

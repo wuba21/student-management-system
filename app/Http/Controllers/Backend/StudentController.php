@@ -110,7 +110,7 @@ class StudentController extends Controller
         $gender = 0;
         $religion = 0;
         $bloodGroup = 0;
-        $nationality = 'Bangladeshi';
+        $nationality = 'Ethiopian';
         $group = 'None';
         $shift = 'Day';
         $regiInfo = null;
@@ -548,7 +548,7 @@ class StudentController extends Controller
         $gender = $student->getOriginal('gender');
         $religion = $student->getOriginal('religion');
         $bloodGroup = $student->getOriginal('blood_group');
-        $nationality = ($student->nationality != "Bangladeshi") ? "Other" : "";
+        $nationality = ($student->nationality != "Ethiopian") ? "Other" : "Ethiopian";
         $shift = $regiInfo->shift;
         $section = $regiInfo->section_id;
         $iclass = $regiInfo->class_id;

@@ -41,7 +41,7 @@ Route::get('/set-locale/{lang}', function ($lang) {
     return redirect()->back();
 })->name('setLocale');
 
-Route::group(['namespace' => 'Backend', 'middleware' => ['auth','permission']], function () {
+Route::group(['namespace' => 'Backend', 'middleware' => ['auth', 'verified', 'twofactor', 'permission']], function () {
 
     /**
      * Website contents routes

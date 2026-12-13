@@ -174,6 +174,141 @@
             </li>
             @endcan
 
+            @can('parents.my_children')
+            <li>
+                <a href="{{ URL::route('parents.my_children') }}">
+                    <i class="fa fa-child"></i> <span>Parent Portal</span>
+                </a>
+            </li>
+            @endcan
+
+            @canany(['timetable.index', 'timetable.my'])
+            <li class="treeview">
+                <a href="#">
+                    <i class="fa fa-calendar"></i>
+                    <span>Timetable</span>
+                    <span class="pull-right-container"><i class="fa fa-angle-left pull-right"></i></span>
+                </a>
+                <ul class="treeview-menu">
+                    @can('timetable.index')
+                        <li><a href="{{ URL::route('timetable.index') }}"><i class="fa fa-table"></i> <span>Manage Timetable</span></a></li>
+                    @endcan
+                    @can('timetable.my')
+                        <li><a href="{{ URL::route('timetable.my') }}"><i class="fa fa-clock-o"></i> <span>My Timetable</span></a></li>
+                    @endcan
+                </ul>
+            </li>
+            @endcanany
+
+            @can('assignments.index')
+            <li>
+                <a href="{{ URL::route('assignments.index') }}">
+                    <i class="fa fa-book"></i> <span>Homework &amp; LMS</span>
+                </a>
+            </li>
+            @endcan
+
+            @canany(['fees.categories', 'fees.structures', 'fees.invoices', 'fees.reports'])
+            <li class="treeview">
+                <a href="#">
+                    <i class="fa fa-money"></i>
+                    <span>Fees &amp; Accounting (ETB)</span>
+                    <span class="pull-right-container"><i class="fa fa-angle-left pull-right"></i></span>
+                </a>
+                <ul class="treeview-menu">
+                    @can('fees.invoices')
+                        <li><a href="{{ URL::route('fees.invoices') }}"><i class="fa fa-file-text-o"></i> <span>Fee Invoices</span></a></li>
+                    @endcan
+                    @can('fees.structures')
+                        <li><a href="{{ URL::route('fees.structures') }}"><i class="fa fa-sliders"></i> <span>Fee Structures</span></a></li>
+                    @endcan
+                    @can('fees.categories')
+                        <li><a href="{{ URL::route('fees.categories') }}"><i class="fa fa-tags"></i> <span>Fee Categories</span></a></li>
+                    @endcan
+                    @can('fees.reports')
+                        <li><a href="{{ URL::route('fees.reports') }}"><i class="fa fa-bar-chart"></i> <span>Collection Reports</span></a></li>
+                    @endcan
+                </ul>
+            </li>
+            @endcanany
+
+            @canany(['payroll.structures', 'payroll.runs'])
+            <li class="treeview">
+                <a href="#">
+                    <i class="fa fa-credit-card"></i>
+                    <span>Staff Payroll (ETB)</span>
+                    <span class="pull-right-container"><i class="fa fa-angle-left pull-right"></i></span>
+                </a>
+                <ul class="treeview-menu">
+                    @can('payroll.runs')
+                        <li><a href="{{ URL::route('payroll.runs') }}"><i class="fa fa-calculator"></i> <span>Monthly Payroll</span></a></li>
+                    @endcan
+                    @can('payroll.structures')
+                        <li><a href="{{ URL::route('payroll.structures') }}"><i class="fa fa-money"></i> <span>Salary Structures</span></a></li>
+                    @endcan
+                </ul>
+            </li>
+            @endcanany
+
+            @canany(['library.books', 'library.issues'])
+            <li class="treeview">
+                <a href="#">
+                    <i class="fa fa-university"></i>
+                    <span>Library</span>
+                    <span class="pull-right-container"><i class="fa fa-angle-left pull-right"></i></span>
+                </a>
+                <ul class="treeview-menu">
+                    @can('library.books')
+                        <li><a href="{{ URL::route('library.books') }}"><i class="fa fa-book"></i> <span>Books Catalog</span></a></li>
+                    @endcan
+                    @can('library.issues')
+                        <li><a href="{{ URL::route('library.issues') }}"><i class="fa fa-exchange"></i> <span>Issue &amp; Return</span></a></li>
+                    @endcan
+                </ul>
+            </li>
+            @endcanany
+
+            @canany(['documents.id_cards', 'documents.transcript', 'documents.clearances'])
+            <li class="treeview">
+                <a href="#">
+                    <i class="fa fa-id-card-o"></i>
+                    <span>Official Documents</span>
+                    <span class="pull-right-container"><i class="fa fa-angle-left pull-right"></i></span>
+                </a>
+                <ul class="treeview-menu">
+                    @can('documents.id_cards')
+                        <li><a href="{{ URL::route('documents.id_cards') }}"><i class="fa fa-address-card"></i> <span>Student ID Cards</span></a></li>
+                    @endcan
+                    @can('documents.transcript')
+                        <li><a href="{{ URL::route('documents.transcript') }}"><i class="fa fa-graduation-cap"></i> <span>Official Transcripts</span></a></li>
+                    @endcan
+                    @can('documents.clearances')
+                        <li><a href="{{ URL::route('documents.clearances') }}"><i class="fa fa-certificate"></i> <span>Clearance Certificates</span></a></li>
+                    @endcan
+                </ul>
+            </li>
+            @endcanany
+
+            @canany(['announcements.feed', 'announcements.index', 'parents.links'])
+            <li class="treeview">
+                <a href="#">
+                    <i class="fa fa-bullhorn"></i>
+                    <span>Notices &amp; Parents</span>
+                    <span class="pull-right-container"><i class="fa fa-angle-left pull-right"></i></span>
+                </a>
+                <ul class="treeview-menu">
+                    @can('announcements.feed')
+                        <li><a href="{{ URL::route('announcements.feed') }}"><i class="fa fa-bell-o"></i> <span>Notice Board</span></a></li>
+                    @endcan
+                    @can('announcements.index')
+                        <li><a href="{{ URL::route('announcements.index') }}"><i class="fa fa-edit"></i> <span>Manage Notices</span></a></li>
+                    @endcan
+                    @can('parents.links')
+                        <li><a href="{{ URL::route('parents.links') }}"><i class="fa fa-link"></i> <span>Parent-Student Links</span></a></li>
+                    @endcan
+                </ul>
+            </li>
+            @endcanany
 
         @canany(['hrm.employee.index', 'hrm.leave.index', 'hrm.work_outside.index', 'hrm.policy'])
             <li class="treeview">

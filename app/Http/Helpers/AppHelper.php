@@ -87,13 +87,21 @@ class AppHelper
         1 => 'Male',
         2 => 'Female'
     ];
+    const CURRENCY_CODE = 'ETB';
+    const CURRENCY_SYMBOL = 'ETB ';
+
     const RELIGION = [
         1 => 'Islam',
         2 => 'Hindu',
-        3 => 'Cristian',
+        3 => 'Christian',
         4 => 'Buddhist',
         5 => 'Other',
     ];
+
+    public static function sanitizeHtml(?string $html): string
+    {
+        return \App\Services\HtmlSanitizer::clean($html);
+    }
 
     const BLOOD_GROUP = [
         1 => 'A+',
@@ -461,64 +469,8 @@ class AppHelper
     INSERT INTO subject_history SELECT 'insert', NULL, d.* 
     FROM subjects AS d WHERE d.id = NEW.id;");
         DB::unprepared("CREATE TRIGGER subject_au AFTER UPDATE ON subjects FOR EACH ROW
-    INSERT INTO subject_history SELECT 'update', NULL, d.*
+    INSERT INTO subject_history SELECT 'update', NULL, d.* 
     FROM subjects AS d WHERE d.id = NEW.id;");
-
-        //now create triggers for manage book stock
-        DB::unprepared("DROP TRIGGER IF EXISTS book__ai;");
-        DB::unprepared("DROP TRIGGER IF EXISTS book__au;");
-        //book add trigger
-        DB::unprepared('
-			CREATE TRIGGER book__ai AFTER INSERT ON books FOR EACH ROW
-			BEGIN
-			insert into book_stocks
-			set
-			book_id = new.id,
-			quantity = new.quantity;
-			END
-			');
-
-        //book update trigger
-        DB::unprepared('
-			CREATE TRIGGER book__au AFTER UPDATE ON books FOR EACH ROW
-			BEGIN
-			UPDATE book_stocks
-			set
-			quantity = new.quantity-(old.quantity-quantity)
-			WHERE book_id=old.id;
-			END
-			');
-
-        DB::unprepared("DROP TRIGGER IF EXISTS book_issue__ai;");
-        DB::unprepared("DROP TRIGGER IF EXISTS book_issue__au;");
-        //after issue book add
-        DB::unprepared('
-			CREATE TRIGGER book_issue__ai AFTER INSERT ON book_issues FOR EACH ROW
-			BEGIN
-			UPDATE book_stocks
-			set quantity = quantity-new.quantity
-			where book_id=new.book_id;
-			END
-			');
-
-        //after issue book update
-        DB::unprepared("
-			CREATE TRIGGER book_issue__au AFTER UPDATE ON book_issues FOR EACH ROW
-			BEGIN
-                IF (new.status = '1' AND new.status <> old.status AND new.deleted_at IS NULL AND new.deleted_by IS NULL)
-                THEN
-                        UPDATE book_stocks
-                        set quantity = quantity+new.quantity
-                        WHERE book_id=new.book_id;                      
-                END IF;
-                IF (new.status = '0' AND new.deleted_at IS NOT NULL AND new.deleted_by IS NOT NULL)
-                THEN
-                        UPDATE book_stocks
-                        set quantity = quantity+new.quantity
-                        WHERE book_id=new.book_id;
-                END IF;
-			END
-			");
     }
 
 

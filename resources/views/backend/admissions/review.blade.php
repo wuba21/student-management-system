@@ -45,33 +45,39 @@
                         </div>
                     @endif
 
-                    <form method="post" action="{{ route('admissions.review_decision', $application->id) }}">
+                    <form novalidate class="validate-form" method="post" action="{{ route('admissions.review_decision', $application->id) }}">
                         @csrf
                         <input type="hidden" name="decision" value="approve">
                         <div class="row">
                             <div class="col-md-4">
-                                <label>Class (must match Grade {{ $application->target_grade }})</label>
-                                <select id="class-{{ $application->id }}" class="form-control" name="class_id" required>
-                                    <option value="">Select class</option>
-                                    @foreach($classes as $class)
-                                        @if((int) $class->numeric_value === (int) $application->target_grade)
-                                            <option value="{{ $class->id }}">{{ $class->name }}</option>
-                                        @endif
-                                    @endforeach
-                                </select>
+                                <div class="form-group">
+                                    <label>Class (must match Grade {{ $application->target_grade }})</label>
+                                    <select id="class-{{ $application->id }}" class="form-control" name="class_id" required>
+                                        <option value="">Select class</option>
+                                        @foreach($classes as $class)
+                                            @if((int) $class->numeric_value === (int) $application->target_grade)
+                                                <option value="{{ $class->id }}">{{ $class->name }}</option>
+                                            @endif
+                                        @endforeach
+                                    </select>
+                                </div>
                             </div>
                             <div class="col-md-4">
-                                <label>Section</label>
-                                <select id="section-{{ $application->id }}" class="form-control" name="section_id" required>
-                                    <option value="">Select section</option>
-                                    @foreach($sections as $section)
-                                        <option value="{{ $section->id }}" data-class-id="{{ $section->class_id }}">{{ $section->name }} ({{ $section->class ? $section->class->name : $section->class_id }})</option>
-                                    @endforeach
-                                </select>
+                                <div class="form-group">
+                                    <label>Section</label>
+                                    <select id="section-{{ $application->id }}" class="form-control" name="section_id" required>
+                                        <option value="">Select section</option>
+                                        @foreach($sections as $section)
+                                            <option value="{{ $section->id }}" data-class-id="{{ $section->class_id }}">{{ $section->name }} ({{ $section->class ? $section->class->name : $section->class_id }})</option>
+                                        @endforeach
+                                    </select>
+                                </div>
                             </div>
                             <div class="col-md-4">
-                                <label>Roll number (optional)</label>
-                                <input class="form-control" type="number" min="1" name="roll_no">
+                                <div class="form-group">
+                                    <label>Roll number (optional)</label>
+                                    <input class="form-control" type="number" min="1" name="roll_no">
+                                </div>
                             </div>
                         </div>
                         <div class="form-group" style="margin-top: 10px;">
@@ -81,7 +87,7 @@
                         <button class="btn btn-success" type="submit">Approve and enroll</button>
                     </form>
                     <hr>
-                    <form method="post" action="{{ route('admissions.review_decision', $application->id) }}">
+                    <form novalidate class="validate-form" method="post" action="{{ route('admissions.review_decision', $application->id) }}">
                         @csrf
                         <input type="hidden" name="decision" value="reject">
                         <div class="form-group">
@@ -102,6 +108,7 @@
 @section('extraScript')
     <script>
         $(document).ready(function () {
+            Generic.initCommonPageJS();
             $('[id^="class-"]').on('change', function () {
                 var applicationId = this.id.substring(6);
                 var classId = this.value;

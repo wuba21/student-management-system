@@ -321,4 +321,49 @@ class PublicController extends Controller
         ]);
         return response()->json($settings);
     }
+
+    public function getSections(Request $request)
+    {
+        $user = auth()->user();
+        if (!$user || in_array((int) session('user_role_id', 0), [AppHelper::USER_STUDENT, AppHelper::USER_PARENTS], true)) {
+            abort(403);
+        }
+
+        $classId = (int) $request->query->get('class', 0);
+        $sections = Section::select('id', 'name as text')
+            ->where('class_id', $classId)
+            ->where('status', AppHelper::ACTIVE)
+            ->orderBy('name', 'asc')
+            ->get();
+
+        return response()->json($sections);
+    }
+
+    public function getSubjects(Request $request)
+    {
+        $user = auth()->user();
+        $roleId = (int) session('user_role_id', 0);
+        if (!$user || in_array($roleId, [AppHelper::USER_STUDENT, AppHelper::USER_PARENTS], true)) {
+            abort(403);
+        }
+
+        $classId = (int) $request->query->get('class', 0);
+        if ($roleId === AppHelper::USER_TEACHER && $user->teacher) {
+            $subjects = Subject::select('subjects.id', 'subjects.name as text')
+                ->where('subjects.class_id', $classId)
+                ->join('teacher_subjects', 'teacher_subjects.subject_id', '=', 'subjects.id')
+                ->where('teacher_subjects.teacher_id', $user->teacher->id)
+                ->where('subjects.status', AppHelper::ACTIVE)
+                ->orderBy('subjects.order', 'asc')
+                ->get();
+        } else {
+            $subjects = Subject::select('id', 'name as text')
+                ->where('class_id', $classId)
+                ->where('status', AppHelper::ACTIVE)
+                ->orderBy('order', 'asc')
+                ->get();
+        }
+
+        return response()->json($subjects);
+    }
 }

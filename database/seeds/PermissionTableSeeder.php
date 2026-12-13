@@ -926,10 +926,78 @@ class PermissionTableSeeder extends Seeder
             // Report
         ];
 
+        $operationsPermissionList = [
+            // Fees & Accounting
+            ["slug" => "fees.categories", "name" => "Fee Categories View", "group" => "Fees & Accounting"],
+            ["slug" => "fees.categories_store", "name" => "Fee Categories Create", "group" => "Fees & Accounting"],
+            ["slug" => "fees.categories_destroy", "name" => "Fee Categories Delete", "group" => "Fees & Accounting"],
+            ["slug" => "fees.structures", "name" => "Fee Structures View", "group" => "Fees & Accounting"],
+            ["slug" => "fees.structures_store", "name" => "Fee Structures Create", "group" => "Fees & Accounting"],
+            ["slug" => "fees.structures_destroy", "name" => "Fee Structures Delete", "group" => "Fees & Accounting"],
+            ["slug" => "fees.invoices", "name" => "Student Fee Invoices View", "group" => "Fees & Accounting"],
+            ["slug" => "fees.invoices_bulk", "name" => "Bulk Fee Invoice Generate", "group" => "Fees & Accounting"],
+            ["slug" => "fees.invoices_store", "name" => "Student Fee Invoice Create", "group" => "Fees & Accounting"],
+            ["slug" => "fees.invoice_show", "name" => "Student Fee Invoice Detail", "group" => "Fees & Accounting"],
+            ["slug" => "fees.payment_collect", "name" => "Fee Payment Collect", "group" => "Fees & Accounting"],
+            ["slug" => "fees.receipt", "name" => "Fee Receipt Print", "group" => "Fees & Accounting"],
+            ["slug" => "fees.reports", "name" => "Fee Reports View", "group" => "Fees & Accounting"],
+
+            // Timetable
+            ["slug" => "timetable.index", "name" => "Class Timetable Manage", "group" => "Timetable"],
+            ["slug" => "timetable.store", "name" => "Class Timetable Create", "group" => "Timetable"],
+            ["slug" => "timetable.destroy", "name" => "Class Timetable Delete", "group" => "Timetable"],
+            ["slug" => "timetable.print", "name" => "Class Timetable Print", "group" => "Timetable"],
+            ["slug" => "timetable.my", "name" => "My Timetable View", "group" => "Timetable"],
+
+            // Library
+            ["slug" => "library.books", "name" => "Library Books View", "group" => "Library"],
+            ["slug" => "library.books_store", "name" => "Library Books Create", "group" => "Library"],
+            ["slug" => "library.books_destroy", "name" => "Library Books Delete", "group" => "Library"],
+            ["slug" => "library.issues", "name" => "Library Issues View", "group" => "Library"],
+            ["slug" => "library.issue_store", "name" => "Library Book Issue", "group" => "Library"],
+            ["slug" => "library.return_book", "name" => "Library Book Return", "group" => "Library"],
+
+            // Payroll
+            ["slug" => "payroll.structures", "name" => "Salary Structures View", "group" => "Payroll"],
+            ["slug" => "payroll.structures_store", "name" => "Salary Structures Save", "group" => "Payroll"],
+            ["slug" => "payroll.runs", "name" => "Payroll Runs View", "group" => "Payroll"],
+            ["slug" => "payroll.runs_store", "name" => "Payroll Run Generate", "group" => "Payroll"],
+            ["slug" => "payroll.run_show", "name" => "Payroll Run Detail", "group" => "Payroll"],
+            ["slug" => "payroll.run_approve", "name" => "Payroll Run Approve", "group" => "Payroll"],
+            ["slug" => "payroll.payslip", "name" => "Employee Payslip Print", "group" => "Payroll"],
+
+            // Assignments & LMS
+            ["slug" => "assignments.index", "name" => "Assignments View", "group" => "Assignments & LMS"],
+            ["slug" => "assignments.store", "name" => "Assignments Create", "group" => "Assignments & LMS"],
+            ["slug" => "assignments.show", "name" => "Assignment Detail", "group" => "Assignments & LMS"],
+            ["slug" => "assignments.submit", "name" => "Assignment Submit", "group" => "Assignments & LMS"],
+            ["slug" => "assignments.grade", "name" => "Assignment Grade", "group" => "Assignments & LMS"],
+            ["slug" => "assignments.download", "name" => "Assignment File Download", "group" => "Assignments & LMS"],
+            ["slug" => "assignments.destroy", "name" => "Assignment Delete", "group" => "Assignments & LMS"],
+
+            // Announcements & Parent Portal
+            ["slug" => "announcements.feed", "name" => "Announcements Feed View", "group" => "Common"],
+            ["slug" => "announcements.index", "name" => "Announcements Manage", "group" => "Parent Portal & Notices"],
+            ["slug" => "announcements.store", "name" => "Announcement Publish", "group" => "Parent Portal & Notices"],
+            ["slug" => "announcements.destroy", "name" => "Announcement Delete", "group" => "Parent Portal & Notices"],
+            ["slug" => "parents.links", "name" => "Parent-Student Links View", "group" => "Parent Portal & Notices"],
+            ["slug" => "parents.links_store", "name" => "Parent-Student Link Create", "group" => "Parent Portal & Notices"],
+            ["slug" => "parents.links_destroy", "name" => "Parent-Student Link Delete", "group" => "Parent Portal & Notices"],
+            ["slug" => "parents.my_children", "name" => "Parent Portal View", "group" => "Parent Portal & Notices"],
+
+            // Official Documents
+            ["slug" => "documents.id_cards", "name" => "Student ID Cards View", "group" => "Official Documents"],
+            ["slug" => "documents.id_cards_print", "name" => "Student ID Cards Print", "group" => "Official Documents"],
+            ["slug" => "documents.transcript", "name" => "Official Transcript View", "group" => "Official Documents"],
+            ["slug" => "documents.clearances", "name" => "Transfer Clearances View", "group" => "Official Documents"],
+            ["slug" => "documents.clearance_issue", "name" => "Transfer Clearance Issue", "group" => "Official Documents"],
+            ["slug" => "documents.clearance_print", "name" => "Transfer Clearance Print", "group" => "Official Documents"],
+        ];
+
         // Merge duplicate slugs in the source list before inserting system permissions.
         $permissionList = array_merge($commonPermissionList, $exclusiveAdministratorPermissionList,
             $administratorPermissionList, $academicPermissionList, $websitePermissionList, $hrmPermissionList,
-            $examPermissionList, $reportsPermissionList);
+            $examPermissionList, $reportsPermissionList, $operationsPermissionList);
 
         $permissions = [];
         foreach ($permissionList as $permission) {
@@ -1027,6 +1095,72 @@ class PermissionTableSeeder extends Seeder
                 $this->attachMissingPermissions($roleId, $commonPermissionIds);
             }
 
+            $roleSpecificSlugs = [
+                AppHelper::USER_TEACHER => [
+                    'timetable.my',
+                    'assignments.index',
+                    'assignments.store',
+                    'assignments.show',
+                    'assignments.grade',
+                    'assignments.download',
+                    'assignments.destroy',
+                    'announcements.index',
+                    'announcements.store',
+                ],
+                AppHelper::USER_STUDENT => [
+                    'timetable.my',
+                    'assignments.index',
+                    'assignments.show',
+                    'assignments.submit',
+                    'assignments.download',
+                ],
+                AppHelper::USER_PARENTS => [
+                    'parents.my_children',
+                ],
+                AppHelper::USER_ACCOUNTANT => [
+                    'fees.categories',
+                    'fees.categories_store',
+                    'fees.categories_destroy',
+                    'fees.structures',
+                    'fees.structures_store',
+                    'fees.structures_destroy',
+                    'fees.invoices',
+                    'fees.invoices_bulk',
+                    'fees.invoices_store',
+                    'fees.invoice_show',
+                    'fees.payment_collect',
+                    'fees.receipt',
+                    'fees.reports',
+                    'payroll.structures',
+                    'payroll.structures_store',
+                    'payroll.runs',
+                    'payroll.runs_store',
+                    'payroll.run_show',
+                    'payroll.run_approve',
+                    'payroll.payslip',
+                ],
+                AppHelper::USER_LIBRARIAN => [
+                    'library.books',
+                    'library.books_store',
+                    'library.books_destroy',
+                    'library.issues',
+                    'library.issue_store',
+                    'library.return_book',
+                ],
+            ];
+
+            foreach ($roleSpecificSlugs as $roleId => $slugs) {
+                $ids = [];
+                foreach ($slugs as $slug) {
+                    if (isset($permissionRecords[$slug])) {
+                        $ids[] = $permissionRecords[$slug]->first()->id;
+                    }
+                }
+                if ($ids) {
+                    $this->attachMissingPermissions($roleId, $ids);
+                }
+            }
+
             $registrar = Role::whereRaw('LOWER(name) = ?', ['registrar'])->first();
             if (!$registrar) {
                 throw new RuntimeException('Cannot initialize permissions: the Registrar role is missing.');
@@ -1041,6 +1175,15 @@ class PermissionTableSeeder extends Seeder
                 'student.list_by_filter',
                 'student.create',
                 'student.store',
+                'parents.links',
+                'parents.links_store',
+                'parents.links_destroy',
+                'documents.id_cards',
+                'documents.id_cards_print',
+                'documents.transcript',
+                'documents.clearances',
+                'documents.clearance_issue',
+                'documents.clearance_print',
             ] as $slug) {
                 if (isset($permissionRecords[$slug])) {
                     $registrarPermissionIds[] = $permissionRecords[$slug]->first()->id;

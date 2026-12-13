@@ -14,7 +14,7 @@
     <section class="content">
         <div class="row">
             <div class="col-md-12">
-                <form action="{{ URL::route('settings.sms_gateway') }}" method="post">
+                <form novalidate class="validate-form" action="{{ URL::route('settings.sms_gateway') }}" method="post">
                     @csrf
                     <div class="box box-info">
                         <div class="box-header with-border">
@@ -67,7 +67,7 @@
                 </form>
 
                 @if($smsGateway['has_auth_token'])
-                    <form action="{{ URL::route('settings.sms_gateway_test') }}" method="post">
+                    <form novalidate class="validate-form" action="{{ URL::route('settings.sms_gateway_test') }}" method="post">
                         @csrf
                         <div class="box">
                             <div class="box-header with-border">
@@ -77,7 +77,7 @@
                                 <div class="form-group">
                                     <label for="test_phone">Recipient Number</label>
                                     <input id="test_phone" type="text" name="test_phone" class="form-control"
-                                           value="{{ old('test_phone') }}" placeholder="+15551234567" maxlength="16" required>
+                                           value="{{ old('test_phone') }}" placeholder="+251911223344" maxlength="16" required>
                                     <span class="text-danger">{{ $errors->first('test_phone') }}</span>
                                 </div>
                             </div>
@@ -93,4 +93,12 @@
             </div>
         </div>
     </section>
+@endsection
+
+@section('extraScript')
+<script type="text/javascript">
+    $(document).ready(function () {
+        Generic.initCommonPageJS();
+    });
+</script>
 @endsection

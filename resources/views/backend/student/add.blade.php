@@ -103,15 +103,15 @@
                                         <label for="nationality">Nationality<span class="text-danger">*</span>
                                             <i class="fa fa-question-circle" data-toggle="tooltip" data-placement="bottom" title="" data-original-title="select nationality"></i>
                                         </label>
-                                        {!! Form::select('nationality', ['Bangladeshi' => 'Bangladeshi', 'Other' => 'Other'], $nationality , ['class' => 'form-control', 'required' => 'true']) !!}
+                                        {!! Form::select('nationality', ['Ethiopian' => 'Ethiopian', 'Other' => 'Other'], $nationality , ['class' => 'form-control', 'required' => 'true']) !!}
                                         <span class="form-control-feedback"></span>
                                         <span class="text-danger">{{ $errors->first('nationality') }}</span>
                                     </div>
                                 </div>
                                 <div class="col-md-3">
                                     <div class="form-group has-feedback">
-                                        <label for="nationality">Nationality</label>
-                                        <input  type="text" class="form-control" name="nationality_other" @if(!$student || $student->nationality == "Bangladeshi") readonly @endif placeholder="Nationality" value="@if($student && $student->nationality != "Bangladeshi"){{$student->nationality}}@else{{old('nationality')}}@endif" maxlength="50" >
+                                        <label for="nationality">Other Nationality</label>
+                                        <input  type="text" class="form-control" name="nationality_other" @if(!$student || $student->nationality == "Ethiopian") readonly @endif placeholder="Nationality" value="@if($student && $student->nationality != "Ethiopian"){{$student->nationality}}@else{{old('nationality_other')}}@endif" maxlength="50" >
                                         <span class="fa fa-map-marker form-control-feedback"></span>
                                         <span class="text-danger">{{ $errors->first('nationality_other') }}</span>
                                     </div>
@@ -426,7 +426,7 @@
                                     </div>
                                     <div class="col-md-4">
                                         <div class="form-group has-feedback">
-                                            <label for="password">Passwrod</label>
+                                            <label for="password">Password</label>
                                             <input type="password" class="form-control" name="password" placeholder="leave blank if not need to create user"  minlength="6" maxlength="50">
                                             <span class="glyphicon glyphicon-lock form-control-feedback"></span>
                                             <span class="text-danger">{{ $errors->first('password') }}</span>

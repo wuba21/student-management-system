@@ -76,10 +76,24 @@ class SiteController extends Controller
 
             ]);
 
+            $payload = $request->all();
+            foreach ([
+                'key_point_1_content',
+                'key_point_2_content',
+                'key_point_3_content',
+                'key_point_4_content',
+                'key_point_5_content',
+                'intro_video_embed_code',
+            ] as $htmlField) {
+                if (array_key_exists($htmlField, $payload)) {
+                    $payload[$htmlField] = \App\Services\HtmlSanitizer::clean($payload[$htmlField]);
+                }
+            }
+
             //now crate or update model
            $content = AboutContent::updateOrCreate(
                 ['id' => 1],
-                $request->all()
+                $payload
             );
             return redirect()->route('site.about_content')->with('success', 'Contents saved!');
         }
@@ -421,7 +435,7 @@ class SiteController extends Controller
 
             $data = [
                 'q' => $request->get('question'),
-                'a' => $request->get('answer')
+                'a' => \App\Services\HtmlSanitizer::clean($request->get('answer'))
             ];
             //now crate
             SiteMeta::create(

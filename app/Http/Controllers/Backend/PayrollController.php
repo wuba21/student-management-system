@@ -1,0 +1,196 @@
+<?php
+
+namespace App\Http\Controllers\Backend;
+
+use App\AcademicYear;
+use App\Employee;
+use App\EmployeeSalaryStructure;
+use App\Http\Controllers\Controller;
+use App\Http\Helpers\AppHelper;
+use App\PayrollItem;
+use App\PayrollRun;
+use App\Services\AuditLogger;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+
+class PayrollController extends Controller
+{
+    public function structures()
+    {
+        $employees = Employee::where('status', AppHelper::ACTIVE)->orderBy('name')->get();
+        $structures = EmployeeSalaryStructure::with('employee')->get()->keyBy('employee_id');
+
+        return view('backend.payroll.structures', compact('employees', 'structures'));
+    }
+
+    public function storeStructure(Request $request, AuditLogger $auditLogger)
+    {
+        $data = $request->validate([
+            'employee_id' => 'required|integer|exists:employees,id',
+            'basic_salary' => 'required|numeric|min:0|max:9999999',
+            'housing_allowance' => 'nullable|numeric|min:0|max:9999999',
+            'transport_allowance' => 'nullable|numeric|min:0|max:9999999',
+            'position_allowance' => 'nullable|numeric|min:0|max:9999999',
+            'employee_pension_rate' => 'nullable|numeric|min:0|max:25',
+            'employer_pension_rate' => 'nullable|numeric|min:0|max:25',
+            'bank_name' => 'nullable|string|max:120',
+            'bank_account' => 'nullable|string|max:80',
+        ]);
+
+        $structure = EmployeeSalaryStructure::updateOrCreate(
+            ['employee_id' => $data['employee_id']],
+            [
+                'basic_salary' => $data['basic_salary'],
+                'housing_allowance' => $data['housing_allowance'] ?? 0,
+                'transport_allowance' => $data['transport_allowance'] ?? 0,
+                'position_allowance' => $data['position_allowance'] ?? 0,
+                'employee_pension_rate' => $data['employee_pension_rate'] ?? 7.00,
+                'employer_pension_rate' => $data['employer_pension_rate'] ?? 11.00,
+                'bank_name' => $data['bank_name'] ?? null,
+                'bank_account' => $data['bank_account'] ?? null,
+                'status' => AppHelper::ACTIVE,
+            ]
+        );
+
+        $auditLogger->record('payroll.structure_saved', $structure);
+
+        return redirect()->route('payroll.structures')->with('success', 'Employee salary structure saved (ETB).');
+    }
+
+    public function runs()
+    {
+        $runs = PayrollRun::withCount('items')->orderBy('payroll_year', 'desc')->orderBy('payroll_month', 'desc')->get();
+        $academicYears = AcademicYear::where('status', AppHelper::ACTIVE)->orderBy('id', 'desc')->pluck('title', 'id');
+
+        return view('backend.payroll.runs', compact('runs', 'academicYears'));
+    }
+
+    public function generateRun(Request $request, AuditLogger $auditLogger)
+    {
+        $data = $request->validate([
+            'academic_year_id' => 'nullable|integer|exists:academic_years,id',
+            'payroll_month' => 'required|integer|min:1|max:12',
+            'payroll_year' => 'required|integer|min:2000|max:2100',
+            'title' => 'required|string|max:160',
+        ]);
+
+        if (PayrollRun::where('payroll_year', $data['payroll_year'])->where('payroll_month', $data['payroll_month'])->exists()) {
+            return redirect()->route('payroll.runs')
+                ->with('error', 'A payroll run already exists for that month and year.');
+        }
+
+        $structures = EmployeeSalaryStructure::with('employee')
+            ->where('status', AppHelper::ACTIVE)
+            ->whereHas('employee', function ($q) {
+                $q->where('status', AppHelper::ACTIVE);
+            })
+            ->get();
+
+        if ($structures->isEmpty()) {
+            return redirect()->route('payroll.runs')
+                ->with('warning', 'Configure at least one active employee salary structure before generating payroll.');
+        }
+
+        $run = DB::transaction(function () use ($data, $structures) {
+            $run = PayrollRun::create([
+                'academic_year_id' => $data['academic_year_id'] ?? null,
+                'payroll_month' => $data['payroll_month'],
+                'payroll_year' => $data['payroll_year'],
+                'title' => $data['title'],
+                'status' => 'DRAFT',
+            ]);
+
+            foreach ($structures as $structure) {
+                $basic = round((float) $structure->basic_salary, 2);
+                $allowances = round(
+                    (float) $structure->housing_allowance
+                    + (float) $structure->transport_allowance
+                    + (float) $structure->position_allowance,
+                    2
+                );
+                $gross = round($basic + $allowances, 2);
+                $pension = round($basic * ((float) $structure->employee_pension_rate / 100), 2);
+                $taxable = max(0, $gross - (float) $structure->transport_allowance);
+                $incomeTax = self::calculateEthiopianIncomeTax($taxable);
+                $net = max(0, round($gross - $incomeTax - $pension, 2));
+
+                PayrollItem::create([
+                    'payroll_run_id' => $run->id,
+                    'employee_id' => $structure->employee_id,
+                    'basic_salary' => $basic,
+                    'total_allowances' => $allowances,
+                    'gross_pay' => $gross,
+                    'income_tax' => $incomeTax,
+                    'pension_deduction' => $pension,
+                    'other_deductions' => 0,
+                    'net_pay' => $net,
+                    'payment_status' => 'PENDING',
+                ]);
+            }
+
+            return $run;
+        });
+
+        $auditLogger->record('payroll.run_generated', $run, ['items_count' => $structures->count()]);
+
+        return redirect()->route('payroll.run_show', $run->id)->with('success', 'Monthly payroll run generated.');
+    }
+
+    public function showRun($id)
+    {
+        $run = PayrollRun::with(['items.employee', 'approver'])->findOrFail($id);
+
+        return view('backend.payroll.show', compact('run'));
+    }
+
+    public function approveRun($id, AuditLogger $auditLogger)
+    {
+        $run = PayrollRun::findOrFail($id);
+        DB::transaction(function () use ($run) {
+            $run->status = 'PAID';
+            $run->approved_by = auth()->id();
+            $run->approved_at = now();
+            $run->save();
+
+            PayrollItem::where('payroll_run_id', $run->id)->update([
+                'payment_status' => 'PAID',
+                'paid_at' => now()->toDateString(),
+            ]);
+        });
+
+        $auditLogger->record('payroll.run_approved_and_paid', $run);
+
+        return redirect()->route('payroll.run_show', $run->id)->with('success', 'Payroll run approved and marked paid.');
+    }
+
+    public function payslip($itemId)
+    {
+        $item = PayrollItem::with(['payrollRun', 'employee'])->findOrFail($itemId);
+
+        return view('backend.payroll.payslip', compact('item'));
+    }
+
+    public static function calculateEthiopianIncomeTax(float $taxableIncome): float
+    {
+        if ($taxableIncome <= 600) {
+            return 0.0;
+        }
+        if ($taxableIncome <= 1650) {
+            return round($taxableIncome * 0.10 - 60, 2);
+        }
+        if ($taxableIncome <= 3200) {
+            return round($taxableIncome * 0.15 - 142.50, 2);
+        }
+        if ($taxableIncome <= 5250) {
+            return round($taxableIncome * 0.20 - 302.50, 2);
+        }
+        if ($taxableIncome <= 7800) {
+            return round($taxableIncome * 0.25 - 565.00, 2);
+        }
+        if ($taxableIncome <= 10900) {
+            return round($taxableIncome * 0.30 - 955.00, 2);
+        }
+
+        return round($taxableIncome * 0.35 - 1500.00, 2);
+    }
+}

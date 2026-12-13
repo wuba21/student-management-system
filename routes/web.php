@@ -359,10 +359,76 @@ Route::group(
     Route::any('report/employee-monthly-attendance', 'ReportController@employeeMonthlyAttendance')
         ->name('report.employee_monthly_attendance');
 
+    // Fees & Accounting (ETB)
+    Route::get('fees/categories', 'FeeController@categories')->name('fees.categories');
+    Route::post('fees/categories', 'FeeController@storeCategory')->name('fees.categories_store');
+    Route::post('fees/categories/{id}/delete', 'FeeController@destroyCategory')->name('fees.categories_destroy');
+    Route::get('fees/structures', 'FeeController@structures')->name('fees.structures');
+    Route::post('fees/structures', 'FeeController@storeStructure')->name('fees.structures_store');
+    Route::post('fees/structures/{id}/delete', 'FeeController@destroyStructure')->name('fees.structures_destroy');
+    Route::get('fees/invoices', 'FeeController@invoices')->name('fees.invoices');
+    Route::post('fees/invoices/bulk', 'FeeController@generateBulk')->name('fees.invoices_bulk');
+    Route::post('fees/invoices', 'FeeController@createInvoice')->name('fees.invoices_store');
+    Route::get('fees/invoices/{id}', 'FeeController@showInvoice')->name('fees.invoice_show');
+    Route::post('fees/invoices/{id}/pay', 'FeeController@collectPayment')->name('fees.payment_collect');
+    Route::get('fees/payments/{id}/receipt', 'FeeController@receipt')->name('fees.receipt');
+    Route::get('fees/reports', 'FeeController@reports')->name('fees.reports');
+
+    // Class Timetable
+    Route::get('timetable', 'TimetableController@index')->name('timetable.index');
+    Route::post('timetable', 'TimetableController@store')->name('timetable.store');
+    Route::post('timetable/{id}/delete', 'TimetableController@destroy')->name('timetable.destroy');
+    Route::get('timetable/print', 'TimetableController@printView')->name('timetable.print');
+    Route::get('my-timetable', 'TimetableController@myTimetable')->name('timetable.my');
+
+    // Library Management
+    Route::get('library/books', 'LibraryController@index')->name('library.books');
+    Route::post('library/books', 'LibraryController@store')->name('library.books_store');
+    Route::post('library/books/{id}/delete', 'LibraryController@destroy')->name('library.books_destroy');
+    Route::get('library/issues', 'LibraryController@issues')->name('library.issues');
+    Route::post('library/issues', 'LibraryController@issueBook')->name('library.issue_store');
+    Route::post('library/issues/{id}/return', 'LibraryController@returnBook')->name('library.return_book');
+
+    // Payroll Management (ETB)
+    Route::get('payroll/structures', 'PayrollController@structures')->name('payroll.structures');
+    Route::post('payroll/structures', 'PayrollController@storeStructure')->name('payroll.structures_store');
+    Route::get('payroll/runs', 'PayrollController@runs')->name('payroll.runs');
+    Route::post('payroll/runs', 'PayrollController@generateRun')->name('payroll.runs_store');
+    Route::get('payroll/runs/{id}', 'PayrollController@showRun')->name('payroll.run_show');
+    Route::post('payroll/runs/{id}/approve', 'PayrollController@approveRun')->name('payroll.run_approve');
+    Route::get('payroll/payslip/{id}', 'PayrollController@payslip')->name('payroll.payslip');
+
+    // Assignments & Homework
+    Route::get('assignments', 'AssignmentController@index')->name('assignments.index');
+    Route::post('assignments', 'AssignmentController@store')->name('assignments.store');
+    Route::get('assignments/{id}', 'AssignmentController@show')->name('assignments.show');
+    Route::post('assignments/{id}/submit', 'AssignmentController@submit')->name('assignments.submit');
+    Route::post('assignments/submissions/{id}/grade', 'AssignmentController@gradeSubmission')->name('assignments.grade');
+    Route::get('assignments/download/{type}/{id}', 'AssignmentController@download')->name('assignments.download');
+    Route::post('assignments/{id}/delete', 'AssignmentController@destroy')->name('assignments.destroy');
+
+    // Announcements & Parent Portal
+    Route::get('announcements/feed', 'AnnouncementController@feed')->name('announcements.feed');
+    Route::get('announcements', 'AnnouncementController@index')->name('announcements.index');
+    Route::post('announcements', 'AnnouncementController@store')->name('announcements.store');
+    Route::post('announcements/{id}/delete', 'AnnouncementController@destroy')->name('announcements.destroy');
+    Route::get('parents/links', 'ParentPortalController@links')->name('parents.links');
+    Route::post('parents/links', 'ParentPortalController@storeLink')->name('parents.links_store');
+    Route::post('parents/links/{id}/delete', 'ParentPortalController@destroyLink')->name('parents.links_destroy');
+    Route::get('parent-portal', 'ParentPortalController@myChildren')->name('parents.my_children');
+
+    // Official Documents (ID Cards, Transcripts, Clearances)
+    Route::get('documents/id-cards', 'DocumentController@idCards')->name('documents.id_cards');
+    Route::get('documents/id-cards/print', 'DocumentController@idCardsPrint')->name('documents.id_cards_print');
+    Route::get('documents/transcript', 'DocumentController@transcript')->name('documents.transcript');
+    Route::get('documents/clearances', 'DocumentController@clearances')->name('documents.clearances');
+    Route::post('documents/clearances', 'DocumentController@issueClearance')->name('documents.clearance_issue');
+    Route::get('documents/clearances/{id}/print', 'DocumentController@printClearance')->name('documents.clearance_print');
+
 });
 
 //non privilege routes
-Route::group(['namespace' => 'Backend', 'middleware' => ['auth']], function () {
+Route::group(['namespace' => 'Backend', 'middleware' => ['auth', 'verified', 'twofactor']], function () {
     Route::get('/st-profile', 'PublicController@studentProfile')
         ->name('public.student_profile');
     Route::get('public/get-student-attendance', 'PublicController@getStudentAttendance')
@@ -380,10 +446,10 @@ Route::group(['namespace' => 'Backend', 'middleware' => ['auth']], function () {
         ->name('public.get_student_subject');
     Route::get('/public/get-subject-settings/{classId}', 'PublicController@getClassSubjectSettings')
         ->name('public.get_class_subject_settings');
-    Route::get('/public/get-section', 'AcademicController@sectionIndex')
+    Route::get('/public/get-section', 'PublicController@getSections')
         ->name('public.section');
-
-
+    Route::get('/public/get-subjects', 'PublicController@getSubjects')
+        ->name('public.subjects');
 });
 
 

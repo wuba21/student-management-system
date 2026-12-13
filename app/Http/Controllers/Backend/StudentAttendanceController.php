@@ -259,7 +259,7 @@ class StudentAttendanceController extends Controller
         $students = $request->get('registrationIds');
         $present = $request->get('present', []);
         $attendance_date = Carbon::createFromFormat('d/m/Y', $request->get('attendance_date'))->format('Y-m-d');
-        $dateTimeNow = Carbon::now(env('APP_TIMEZONE', 'Asia/Dhaka'));
+        $dateTimeNow = Carbon::now(config('app.timezone', 'Africa/Addis_Ababa'));
 
 
         //fetch institute shift running times
@@ -345,7 +345,39 @@ class StudentAttendanceController extends Controller
         //now invalid cache
         Cache::forget('student_attendance_count');
 
-        $m = "Attendance saved successfully.";
+        $smsSent = 0;
+        if (!empty($absentIds)) {
+            $smsService = app(\App\Services\SmsNotificationService::class);
+            if ($smsService->isConfigured()) {
+                $absentRegistrations = Registration::with('student')
+                    ->whereIn('id', $absentIds)
+                    ->get();
+                foreach ($absentRegistrations as $absentReg) {
+                    $st = $absentReg->student;
+                    if (!$st) {
+                        continue;
+                    }
+                    $phone = null;
+                    if ((int) $st->sms_receive_no === 1) {
+                        $phone = $st->father_phone_no;
+                    } elseif ((int) $st->sms_receive_no === 2) {
+                        $phone = $st->mother_phone_no;
+                    } else {
+                        $phone = $st->guardian_phone_no;
+                    }
+                    $phone = $phone ?: $st->guardian_phone_no ?: $st->father_phone_no ?: $st->mother_phone_no;
+                    $res = $smsService->send(
+                        $phone,
+                        "Attendance Alert: {$st->name} ({$absentReg->regi_no}) was marked absent on {$attendance_date}."
+                    );
+                    if (!empty($res['sent'])) {
+                        $smsSent++;
+                    }
+                }
+            }
+        }
+
+        $m = "Attendance saved successfully.".($smsSent ? " ({$smsSent} parent SMS alert(s) sent)" : "");
         return redirect()->route('student_attendance.create')->with("success", $m);
     }
 

@@ -56,6 +56,23 @@ class Student extends Model
     {
         return $this->belongsTo('App\AcademicYear', 'admission_academic_year_id');
     }
+
+    public function parents()
+    {
+        return $this->belongsToMany('App\User', 'parent_student', 'student_id', 'parent_user_id')
+            ->withPivot(['relationship', 'is_primary'])
+            ->withTimestamps();
+    }
+
+    public function feeInvoices()
+    {
+        return $this->hasMany('App\StudentFeeInvoice', 'student_id');
+    }
+
+    public function bookIssues()
+    {
+        return $this->hasMany('App\BookIssue', 'student_id');
+    }
     public function getGenderAttribute($value)
     {
         return Arr::get(AppHelper::GENDER, $value);

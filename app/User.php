@@ -89,4 +89,11 @@ class User extends Authenticatable implements MustVerifyEmailContract
     {
         return $this->hasOne('App\Employee');
     }
+
+    public function parentStudents()
+    {
+        return $this->belongsToMany('App\Student', 'parent_student', 'parent_user_id', 'student_id')
+            ->withPivot(['relationship', 'is_primary'])
+            ->withTimestamps();
+    }
 }

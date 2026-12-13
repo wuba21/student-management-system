@@ -49,6 +49,10 @@ class EventController extends Controller
 
 
         $data = $request->all();
+        $data['description'] = \App\Services\HtmlSanitizer::clean($data['description'] ?? '');
+        if (array_key_exists('cover_video', $data)) {
+            $data['cover_video'] = \App\Services\HtmlSanitizer::clean($data['cover_video']);
+        }
         $datetime = Carbon::createFromFormat('d/m/Y h:i a',$data['event_time']);
         $data['event_time'] = $datetime;
         $data['slug'] = strtolower(str_replace(' ','-', $data['title']));
@@ -119,6 +123,10 @@ class EventController extends Controller
 
 
         $data = $request->all();
+        $data['description'] = \App\Services\HtmlSanitizer::clean($data['description'] ?? '');
+        if (array_key_exists('cover_video', $data)) {
+            $data['cover_video'] = \App\Services\HtmlSanitizer::clean($data['cover_video']);
+        }
         $datetime = Carbon::createFromFormat('d/m/Y h:i a',$data['event_time']);
         $data['event_time'] = $datetime;
         $data['slug'] = strtolower(str_replace(' ','-', $data['title']));

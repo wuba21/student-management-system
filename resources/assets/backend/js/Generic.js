@@ -5,20 +5,32 @@ export default class Generic {
      * academic related codes
      */
     static initCommonPageJS() {
-        $("#entryForm").validate({
-            errorElement: "em",
-            errorPlacement: function (error, element) {
-                // Add the `help-block` class to the error element
-                error.addClass("help-block");
-                error.insertAfter(element);
-
-            },
-            highlight: function (element, errorClass, validClass) {
-                $(element).parents(".form-group").addClass("has-error").removeClass("has-success");
-            },
-            unhighlight: function (element, errorClass, validClass) {
-                $(element).parents(".form-group").addClass("has-success").removeClass("has-error");
-            }
+        $("form#entryForm, form.validate-form").each(function () {
+            $(this).validate({
+                errorElement: "em",
+                ignore: function (index, element) {
+                    var $el = $(element);
+                    if ($el.hasClass("select2-hidden-accessible")) {
+                        return !$el.next(".select2-container").is(":visible");
+                    }
+                    return $el.is(":hidden");
+                },
+                errorPlacement: function (error, element) {
+                    // Add the `help-block` class to the error element
+                    error.addClass("help-block");
+                    if (element.hasClass("select2-hidden-accessible") && element.next(".select2-container").length) {
+                        error.insertAfter(element.next(".select2-container"));
+                    } else {
+                        error.insertAfter(element);
+                    }
+                },
+                highlight: function (element, errorClass, validClass) {
+                    $(element).parents(".form-group").addClass("has-error").removeClass("has-success");
+                },
+                unhighlight: function (element, errorClass, validClass) {
+                    $(element).parents(".form-group").addClass("has-success").removeClass("has-error");
+                }
+            });
         });
 
         $(".date_picker").datetimepicker({
@@ -159,7 +171,15 @@ export default class Generic {
             radioClass: 'iradio_square-blue',
             increaseArea: '20%' /* optional */
         });
-        $('.select2').select2();
+        $('.select2').each(function () {
+            var $el = $(this);
+            var inInlineForm = $el.closest('.form-inline').length > 0;
+            $el.select2(inInlineForm ? {} : { width: '100%' });
+        }).on('change', function () {
+            if ($(this).closest('form').data('validator')) {
+                $(this).valid();
+            }
+        });
         // $('.select2-allow-clear').select2({allowClear:true});
 
 
