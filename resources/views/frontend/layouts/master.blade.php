@@ -9,7 +9,13 @@
     <meta name="author" content="{{ config('app.name') }}">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
 	<!-- style -->
-	<link rel="shortcut icon" href="@if($siteInfo['favicon']){{asset('storage/site/'.$siteInfo['favicon'])}} @else{{ asset('images/favicon.png') }}@endif">
+	@php
+		$siteFavicon = (!empty($siteInfo['favicon']) && file_exists(public_path('storage/site/' . $siteInfo['favicon'])))
+			? asset('storage/site/' . $siteInfo['favicon'])
+			: asset('images/favicon.png');
+	@endphp
+	<link rel="icon" type="image/png" href="{{ $siteFavicon }}">
+	<link rel="shortcut icon" type="image/png" href="{{ $siteFavicon }}">
    <link rel="stylesheet" href="{{ asset(mix('/css/libs.css', 'frontend')) }}">
     <!--styles -->
 

@@ -14,7 +14,7 @@
     <div class="lockscreen-wrapper">
         <div class="lockscreen-logo">
             <a href="/">
-                <img src="@if(isset($appSettings['institute_settings']['logo'])) {{asset('storage/logo/'.$appSettings['institute_settings']['logo'])}} @else {{ asset('images/logo-md.png') }} @endif" alt="">
+                <img src="{{ AppHelper::instituteAsset('logo', 'images/logo-md.png', $appSettings) }}" alt="">
             </a>
         </div>
         <!-- User name -->

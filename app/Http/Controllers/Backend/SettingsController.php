@@ -181,52 +181,24 @@ class SettingsController extends Controller
             }
 
 
-            if($request->hasFile('logo')) {
-                $storagepath = $request->file('logo')->store('public/logo');
-                $fileName = basename($storagepath);
-                $data['logo'] = $fileName;
+            $imageFields = [
+                'logo' => 'oldLogo',
+                'logo_small' => 'oldLogoSmall',
+                'favicon' => 'oldFavicon',
+            ];
+            foreach ($imageFields as $field => $oldField) {
+                $oldFile = trim((string) $request->get($oldField, ''));
+                if ($request->hasFile($field)) {
+                    $storagepath = $request->file($field)->store('public/logo');
+                    $data[$field] = basename($storagepath);
 
-                //if file chnage then delete old one
-                $oldFile = $request->get('oldLogo','');
-                if( $oldFile != ''){
-                    $file_path = "public/logo/".$oldFile;
-                    Storage::delete($file_path);
+                    // If file changes then delete old one.
+                    if ($oldFile !== '') {
+                        Storage::delete('public/logo/' . $oldFile);
+                    }
+                } elseif ($oldFile !== '') {
+                    $data[$field] = $oldFile;
                 }
-            }
-            else{
-                $data['logo'] = $request->get('oldLogo','');
-            }
-
-            if($request->hasFile('logo_small')) {
-                $storagepath = $request->file('logo_small')->store('public/logo');
-                $fileName = basename($storagepath);
-                $data['logo_small'] = $fileName;
-
-                //if file chnage then delete old one
-                $oldFile = $request->get('oldLogoSmall','');
-                if( $oldFile != ''){
-                    $file_path = "public/logo/".$oldFile;
-                    Storage::delete($file_path);
-                }
-            }
-            else{
-                $data['logo_small'] = $request->get('oldLogoSmall','');
-            }
-
-            if($request->hasFile('favicon')) {
-                $storagepath = $request->file('favicon')->store('public/logo');
-                $fileName = basename($storagepath);
-                $data['favicon'] = $fileName;
-
-                //if file chnage then delete old one
-                $oldFile = $request->get('oldFavicon','');
-                if( $oldFile != ''){
-                    $file_path = "public/logo/".$oldFile;
-                    Storage::delete($file_path);
-                }
-            }
-            else{
-                $data['favicon'] = $request->get('oldFavicon','');
             }
 
 

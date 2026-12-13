@@ -32,7 +32,7 @@
     <div class="login-box">
         <div class="login-logo">
             <a href="/">
-                <img src="@if(isset($appSettings['institute_settings']['logo'])) {{asset('storage/logo/'.$appSettings['institute_settings']['logo'])}} @else {{ asset('images/logo-lg.png') }} @endif" alt="">
+                <img src="{{ AppHelper::instituteAsset('logo', 'images/logo-lg.png', $appSettings) }}" alt="">
             </a>
         </div>
         <div class="login-box-body">

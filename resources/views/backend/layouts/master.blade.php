@@ -12,7 +12,8 @@
     <meta content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" name="viewport">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <!-- Favicon png -->
-    <link rel="shortcut icon" href="@if(isset($appSettings['institute_settings']['favicon'])){{asset('storage/logo/'.$appSettings['institute_settings']['favicon'])}} @else{{ asset('images/favicon.png') }}@endif">
+    <link rel="icon" type="image/png" href="{{ AppHelper::instituteAsset('favicon', 'images/favicon.png', $appSettings) }}">
+    <link rel="shortcut icon" type="image/png" href="{{ AppHelper::instituteAsset('favicon', 'images/favicon.png', $appSettings) }}">
     <!-- Pace loading -->
     <script src="{{ asset(mix('/js/pace.js')) }}"></script>
     <link href="{{ asset(mix('/css/pace.css')) }}" rel="stylesheet" type="text/css">

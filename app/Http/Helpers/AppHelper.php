@@ -806,4 +806,25 @@ class AppHelper
         }
     }
 
+    /**
+     * Resolve an institute branding asset URL (logo, logo_small, favicon),
+     * falling back to public images when missing, empty, or absent on disk.
+     */
+    public static function instituteAsset($key, $fallbackPath, $appSettings = null)
+    {
+        if ($appSettings === null) {
+            $appSettings = self::getAppSettings();
+        }
+
+        $fileName = $appSettings['institute_settings'][$key] ?? null;
+        if (is_string($fileName)) {
+            $fileName = trim($fileName);
+            if ($fileName !== '' && file_exists(public_path('storage/logo/' . $fileName))) {
+                return asset('storage/logo/' . $fileName);
+            }
+        }
+
+        return asset(ltrim($fallbackPath, '/'));
+    }
+
 }
