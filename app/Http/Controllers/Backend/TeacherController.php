@@ -85,6 +85,7 @@ class TeacherController extends Controller
 
             ]
         );
+        AppHelper::assertUniquePersonName((string) $request->get('name'));
 
         if($request->hasFile('photo')) {
             $storagepath = $request->file('photo')->store('public/employee');
@@ -280,6 +281,12 @@ class TeacherController extends Controller
                 'order' => 'required|integer',
 
             ]
+        );
+        AppHelper::assertUniquePersonName(
+            (string) $request->get('name'),
+            null,
+            (int) $teacher->id,
+            $teacher->user_id ? (int) $teacher->user_id : null
         );
 
         if($request->hasFile('photo')) {

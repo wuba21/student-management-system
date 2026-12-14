@@ -500,6 +500,7 @@ class UserController extends Controller
 
             ]
         );
+        AppHelper::assertUniquePersonName((string) $request->get('name'));
 
         $data = $request->all();
 
@@ -634,6 +635,15 @@ class UserController extends Controller
             return redirect()->route('user.index')->with("error",'Do not mess with the system!!!');
 
         }
+
+        $linkedStudentId = \App\Student::where('user_id', $user->id)->value('id');
+        $linkedEmployeeId = Employee::where('user_id', $user->id)->value('id');
+        AppHelper::assertUniquePersonName(
+            (string) $request->get('name'),
+            $linkedStudentId ? (int) $linkedStudentId : null,
+            $linkedEmployeeId ? (int) $linkedEmployeeId : null,
+            (int) $user->id
+        );
 
 
         $data['name'] = $request->get('name');

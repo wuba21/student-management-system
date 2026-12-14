@@ -98,6 +98,7 @@ class EmployeeController extends Controller
         }
 
         $this->validate($request, $rules);
+        AppHelper::assertUniquePersonName((string) $request->get('name'));
 
 
         if($request->hasFile('photo')) {
@@ -308,6 +309,12 @@ class EmployeeController extends Controller
                 'order' => 'required|integer',
 
             ]
+        );
+        AppHelper::assertUniquePersonName(
+            (string) $request->get('name'),
+            null,
+            (int) $employee->id,
+            $employee->user_id ? (int) $employee->user_id : null
         );
 
         if($request->hasFile('photo')) {

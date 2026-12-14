@@ -458,6 +458,11 @@ class AdmissionsService
         if ($query->exists()) {
             $this->fail('name', 'An application for this student already exists for the current academic year.');
         }
+
+        $existingPersonError = AppHelper::findDuplicatePersonNameError((string) $data['name']);
+        if ($existingPersonError !== null) {
+            $this->fail('name', $existingPersonError);
+        }
     }
 
     private function validateContinuationAtApproval(EnrollmentApplication $application, AcademicYear $academicYear)

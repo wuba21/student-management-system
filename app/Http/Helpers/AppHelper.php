@@ -18,6 +18,7 @@ use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\Schema;
+use Illuminate\Validation\ValidationException;
 
 
 class AppHelper
@@ -825,6 +826,83 @@ class AppHelper
         }
 
         return asset(ltrim($fallbackPath, '/'));
+    }
+
+    /**
+     * Normalize a full person name (First + Father + Grandfather) for duplicate checks.
+     */
+    public static function normalizePersonName(?string $name): string
+    {
+        $collapsed = preg_replace('/\s+/u', ' ', trim((string) $name));
+        return mb_strtolower((string) $collapsed, 'UTF-8');
+    }
+
+    /**
+     * Check whether another non-deleted student, employee, or user already has the same full name.
+     */
+    public static function findDuplicatePersonNameError(
+        string $name,
+        ?int $ignoreStudentId = null,
+        ?int $ignoreEmployeeId = null,
+        ?int $ignoreUserId = null
+    ): ?string {
+        $normalized = self::normalizePersonName($name);
+        if ($normalized === '') {
+            return null;
+        }
+
+        $matches = function ($modelQuery) use ($normalized) {
+            return $modelQuery->get(['id', 'name'])->contains(function ($record) use ($normalized) {
+                return self::normalizePersonName($record->name) === $normalized;
+            });
+        };
+
+        if (Schema::hasTable('students')) {
+            $studentQuery = \App\Student::query();
+            if ($ignoreStudentId) {
+                $studentQuery->where('id', '<>', $ignoreStudentId);
+            }
+            if ($matches($studentQuery)) {
+                return 'A student with this full name already exists.';
+            }
+        }
+
+        if (Schema::hasTable('employees')) {
+            $employeeQuery = \App\Employee::query();
+            if ($ignoreEmployeeId) {
+                $employeeQuery->where('id', '<>', $ignoreEmployeeId);
+            }
+            if ($matches($employeeQuery)) {
+                return 'A teacher or employee with this full name already exists.';
+            }
+        }
+
+        if (Schema::hasTable('users')) {
+            $userQuery = User::query();
+            if ($ignoreUserId) {
+                $userQuery->where('id', '<>', $ignoreUserId);
+            }
+            if ($matches($userQuery)) {
+                return 'A user or parent with this full name already exists.';
+            }
+        }
+
+        return null;
+    }
+
+    /**
+     * Throw a ValidationException on the `name` field if a person with the same full name already exists.
+     */
+    public static function assertUniquePersonName(
+        string $name,
+        ?int $ignoreStudentId = null,
+        ?int $ignoreEmployeeId = null,
+        ?int $ignoreUserId = null
+    ): void {
+        $error = self::findDuplicatePersonNameError($name, $ignoreStudentId, $ignoreEmployeeId, $ignoreUserId);
+        if ($error !== null) {
+            throw ValidationException::withMessages(['name' => $error]);
+        }
     }
 
 }

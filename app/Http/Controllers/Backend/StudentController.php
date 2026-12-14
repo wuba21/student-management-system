@@ -237,6 +237,7 @@ class StudentController extends Controller
         }
 
         $this->validate($request, $rules);
+        AppHelper::assertUniquePersonName((string) $request->get('name'));
 
         /**
          *  Wrong class and section bug fix code
@@ -677,6 +678,12 @@ class StudentController extends Controller
 
 
         $this->validate($request, $rules);
+        AppHelper::assertUniquePersonName(
+            (string) $request->get('name'),
+            (int) $student->id,
+            null,
+            $student->user_id ? (int) $student->user_id : null
+        );
 
         //subject update validation check
         $allowSubjectUpdate = true;

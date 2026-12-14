@@ -35,7 +35,7 @@
                                 <div class="col-md-4">
                                     <div class="form-group has-feedback">
                                         <label for="name">Name<span class="text-danger">*</span></label>
-                                        <input autofocus type="text" class="form-control" name="name" placeholder="name" value="@if($employee){{ $employee->name }}@else{{old('name')}}@endif" required minlength="2" maxlength="255">
+                                        <input autofocus type="text" class="form-control" name="name" placeholder="Full name (First Father Grandfather)" value="@if($employee){{ $employee->name }}@else{{old('name')}}@endif" required minlength="2" maxlength="255">
                                         <span class="fa fa-info form-control-feedback"></span>
                                         <span class="text-danger">{{ $errors->first('name') }}</span>
                                     </div>
