@@ -9,7 +9,9 @@ use App\Employee;
 use App\Http\Controllers\Controller;
 use App\Http\Helpers\AppHelper;
 use App\Services\AuditLogger;
+use App\Services\RealtimeNotificationService;
 use App\Student;
+use App\User;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -157,6 +159,7 @@ class LibraryController extends Controller
         });
 
         $auditLogger->record('library.book_issued', $issue);
+        $this->notifyBookActivity($issue, 'info', 'Book Issued');
 
         return redirect()->route('library.issues')->with('success', 'Book issued successfully.');
     }
@@ -196,7 +199,26 @@ class LibraryController extends Controller
         });
 
         $auditLogger->record('library.book_returned', $issue, ['fine_etb' => $issue->fine_amount]);
+        $this->notifyBookActivity($issue, 'success', 'Book Returned');
 
         return redirect()->route('library.issues')->with('success', 'Book marked as returned.');
+    }
+
+    private function notifyBookActivity(BookIssue $issue, string $type, string $action): void
+    {
+        $bookTitle = optional($issue->book)->title ?: ('Book #'.$issue->book_id);
+        $due = $issue->due_date ? $issue->due_date->format('Y-m-d') : '';
+        $message = "{$action}: {$bookTitle}"
+            .($issue->status === '0' && $due ? " (Due {$due})." : (($issue->fine_amount > 0) ? " (Fine ETB {$issue->fine_amount})." : '.'));
+
+        $realtime = app(RealtimeNotificationService::class);
+        if ($issue->borrower_type === 'STUDENT' && $issue->student_id) {
+            $realtime->notifyStudentAndParents((int) $issue->student_id, $type, $message);
+        } elseif ($issue->borrower_type === 'EMPLOYEE' && $issue->employee_id) {
+            $employee = Employee::find($issue->employee_id);
+            if ($employee && $employee->user_id) {
+                $realtime->notifyUsers(User::find($employee->user_id), $type, $message);
+            }
+        }
     }
 }

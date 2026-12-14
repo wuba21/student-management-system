@@ -7,6 +7,7 @@ use App\Http\Helpers\AppHelper;
 use App\IClass;
 use App\Registration;
 use App\Section;
+use App\Services\RealtimeNotificationService;
 use App\StudentAttendance;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
@@ -348,16 +349,21 @@ class StudentAttendanceController extends Controller
         $smsSent = 0;
         if (!empty($absentIds)) {
             $smsService = app(\App\Services\SmsNotificationService::class);
-            if ($smsService->isConfigured()) {
-                $absentRegistrations = Registration::with('student')
-                    ->whereIn('id', $absentIds)
-                    ->get();
-                foreach ($absentRegistrations as $absentReg) {
-                    $st = $absentReg->student;
-                    if (!$st) {
-                        continue;
-                    }
-                    $phone = null;
+            $realtime = app(RealtimeNotificationService::class);
+            $absentRegistrations = Registration::with('student')
+                ->whereIn('id', $absentIds)
+                ->get();
+
+            foreach ($absentRegistrations as $absentReg) {
+                $st = $absentReg->student;
+                if (!$st) {
+                    continue;
+                }
+
+                $alertMessage = "Attendance Alert: {$st->name} ({$absentReg->regi_no}) was marked absent on {$attendance_date}.";
+                $realtime->notifyStudentAndParents($st->id, 'warning', $alertMessage);
+
+                if ($smsService->isConfigured()) {
                     if ((int) $st->sms_receive_no === 1) {
                         $phone = $st->father_phone_no;
                     } elseif ((int) $st->sms_receive_no === 2) {
@@ -366,10 +372,7 @@ class StudentAttendanceController extends Controller
                         $phone = $st->guardian_phone_no;
                     }
                     $phone = $phone ?: $st->guardian_phone_no ?: $st->father_phone_no ?: $st->mother_phone_no;
-                    $res = $smsService->send(
-                        $phone,
-                        "Attendance Alert: {$st->name} ({$absentReg->regi_no}) was marked absent on {$attendance_date}."
-                    );
+                    $res = $smsService->send($phone, $alertMessage);
                     if (!empty($res['sent'])) {
                         $smsSent++;
                     }

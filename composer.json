@@ -42,6 +42,7 @@
         "bacon/bacon-qr-code": "^3.0",
         "guzzlehttp/guzzle": "^7.8.2",
         "laravel/framework": "^13.0",
+        "laravel/reverb": "^1.15",
         "laravel/tinker": "^3.0",
         "maatwebsite/excel": "^4.0",
         "mews/captcha": "^3.5",

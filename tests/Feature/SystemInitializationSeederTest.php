@@ -264,6 +264,27 @@ class SystemInitializationSeederTest extends TestCase
         $this->assertFalse(Cache::has('permission_role'.$permissionId));
     }
 
+    public function test_initialization_clears_cached_permission_roles_when_adding_a_grant()
+    {
+        $this->seed(DatabaseSeeder::class);
+
+        $permissionId = DB::table('permissions')->where('slug', 'user.dashboard')->value('id');
+        DB::table('roles_permissions')
+            ->where('role_id', AppHelper::USER_TEACHER)
+            ->where('permission_id', $permissionId)
+            ->delete();
+        Cache::put('permission_role'.$permissionId, collect());
+
+        (new \PermissionTableSeeder())->run();
+
+        $this->assertTrue(DB::table('roles_permissions')
+            ->where('role_id', AppHelper::USER_TEACHER)
+            ->where('permission_id', $permissionId)
+            ->whereNull('deleted_at')
+            ->exists());
+        $this->assertFalse(Cache::has('permission_role'.$permissionId));
+    }
+
     public function test_default_users_and_demo_seeders_are_blocked_in_production()
     {
         config([

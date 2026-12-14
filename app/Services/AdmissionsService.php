@@ -71,7 +71,7 @@ class AdmissionsService
         }
 
         try {
-            return EnrollmentApplication::create([
+            $application = EnrollmentApplication::create([
                 'academic_year_id' => $academicYear->id,
                 'target_grade' => 9,
                 'entry_type' => 'GRADE_9_NEW',
@@ -86,6 +86,9 @@ class AdmissionsService
                 'ministry_exam_registration_no' => $data['ministry_exam_registration_no'] ?? null,
                 'grade8_certificate_path' => $certificatePath,
             ]);
+            $this->notifyNewApplication($application);
+
+            return $application;
         } catch (\Throwable $exception) {
             if ($certificatePath) {
                 Storage::disk('local')->delete($certificatePath);
@@ -108,7 +111,7 @@ class AdmissionsService
         }
 
         try {
-            return EnrollmentApplication::create([
+            $application = EnrollmentApplication::create([
                 'academic_year_id' => $academicYear->id,
                 'previous_academic_year_id' => $data['previous_academic_year_id'],
                 'target_grade' => $data['target_grade'],
@@ -125,6 +128,9 @@ class AdmissionsService
                 'certificate_issue_date' => $data['certificate_issue_date'],
                 'transfer_document_path' => $documentPath,
             ]);
+            $this->notifyNewApplication($application);
+
+            return $application;
         } catch (\Throwable $exception) {
             Storage::disk('local')->delete($documentPath);
             throw $exception;
@@ -133,7 +139,7 @@ class AdmissionsService
 
     public function submitContinuation(User $user, array $data)
     {
-        return DB::transaction(function () use ($user, $data) {
+        $application = DB::transaction(function () use ($user, $data) {
             $student = Student::where('user_id', $user->id)->lockForUpdate()->first();
             if (!$student) {
                 $this->fail('student', 'This account is not linked to a student record. Contact the Registrar.');
@@ -252,11 +258,15 @@ class AdmissionsService
                 'permanent_address' => $student->permanent_address,
             ]);
         });
+
+        $this->notifyNewApplication($application);
+
+        return $application;
     }
 
     public function review($applicationId, User $reviewer, array $data)
     {
-        return DB::transaction(function () use ($applicationId, $reviewer, $data) {
+        $result = DB::transaction(function () use ($applicationId, $reviewer, $data) {
             $application = EnrollmentApplication::where('id', $applicationId)
                 ->lockForUpdate()
                 ->firstOrFail();
@@ -361,6 +371,34 @@ class AdmissionsService
 
             return $application->load('student');
         });
+
+        $this->notifyReviewDecision($result);
+
+        return $result;
+    }
+
+    private function notifyNewApplication(EnrollmentApplication $application): void
+    {
+        app(RealtimeNotificationService::class)->notifyAdmins(
+            'info',
+            "New {$application->entry_type} admission application for Grade {$application->target_grade}: {$application->name}."
+        );
+    }
+
+    private function notifyReviewDecision(EnrollmentApplication $application): void
+    {
+        if (!$application->student_id) {
+            return;
+        }
+
+        $isApproved = $application->status === 'APPROVED';
+        app(RealtimeNotificationService::class)->notifyStudentAndParents(
+            (int) $application->student_id,
+            $isApproved ? 'success' : 'warning',
+            $isApproved
+                ? "Admission Approved: {$application->name} placed in Grade {$application->target_grade}."
+                : "Admission Update: application for {$application->name} was rejected."
+        );
     }
 
     public function applicationDocument(EnrollmentApplication $application)

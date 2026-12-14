@@ -20,17 +20,23 @@
                     </tr>
                 </thead>
                 <tbody>
-                    @forelse($assignments as $assignment)
-                        <tr>
-                            <td>{{ optional($assignment->subject)->name }}</td>
-                            <td><strong>{{ $assignment->title }}</strong></td>
-                            <td>{{ $assignment->due_date ? $assignment->due_date->format('Y-m-d') : '-' }}</td>
-                            <td>{{ $assignment->max_marks }}</td>
-                            <td><a href="{{ route('assignments.show', $assignment->id) }}" class="btn btn-primary btn-xs">Open / Submit</a></td>
-                        </tr>
-                    @empty
-                        <tr><td colspan="5" class="text-center text-muted">No assignments posted for your class yet.</td></tr>
-                    @endforelse
+                    @if(!$student)
+                        <tr><td colspan="5" class="text-center text-muted">Your student account is not linked to a student profile. Please contact the school administrator.</td></tr>
+                    @elseif(!$reg)
+                        <tr><td colspan="5" class="text-center text-muted">No active enrollment was found for your student profile. Please contact the school administrator.</td></tr>
+                    @else
+                        @forelse($assignments as $assignment)
+                            <tr>
+                                <td>{{ optional($assignment->subject)->name }}</td>
+                                <td><strong>{{ $assignment->title }}</strong></td>
+                                <td>{{ $assignment->due_date ? $assignment->due_date->format('Y-m-d') : '-' }}</td>
+                                <td>{{ $assignment->max_marks }}</td>
+                                <td><a href="{{ route('assignments.show', $assignment->id) }}" class="btn btn-primary btn-xs">Open / Submit</a></td>
+                            </tr>
+                        @empty
+                            <tr><td colspan="5" class="text-center text-muted">No assignments posted for your class yet.</td></tr>
+                        @endforelse
+                    @endif
                 </tbody>
             </table>
         </div>

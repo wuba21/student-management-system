@@ -2,6 +2,8 @@
  * AdminLTE Theme settings
  * ------------------
  */
+import './realtime';
+
 $(function () {
     'use strict'
 
@@ -136,74 +138,44 @@ $(function () {
      * Fetch User unread notifications
      */
     function fetchNotifications() {
-
-        //check is feature enabled by user
         var isHidden = get('messages-menu');
-        if((isHidden === "false" || isHidden == null) && $('ul.notification_top').length){
-            //call notification in every 5 minutes
-            //so check it and call the api
-            var oldTime = localStorage.getItem('notiCallTime');
-            var fetchNotificaton = true;
-
-            if(typeof (oldTime) !== 'undefined') {
-                var timeDiff = parseInt((new Date() - new Date(oldTime))/1000/60);
-                // console.log(timeDiff);
-                if(timeDiff <= 5){
-                    fetchNotificaton = false;
+        if ((isHidden === "false" || isHidden == null) && $('ul.notification_top').length) {
+            $.ajax({
+                url: window.notificationFeedUrl,
+                success: renderNotification,
+                error: function (xhr) {
+                    console.error('Unable to refresh notifications. HTTP status:', xhr.status);
                 }
-            }
-
-            if(fetchNotificaton){
-                $.ajax({
-                    url: '/notification/unread?limit=5',
-                    success: function (response) {
-                        localStorage.setItem('notiCallTime', new Date());
-                        localStorage.setItem('notifications', JSON.stringify(response));
-                        renderNotification();
-                    }
-                });
-            }
-            else{
-                renderNotification();
-            }
-
+            });
         }
-
     }
     
-    function renderNotification() {
-        var notifications = (localStorage.getItem('notifications')) ? JSON.parse(localStorage.getItem('notifications')) : [];
-        // console.log(notifications);
+    function renderNotification(notifications) {
+        notifications = Array.isArray(notifications) ? notifications : [];
         $('.notificaton_header').text('You have '+notifications.length+' recent notifications');
         $('.notification_badge').text(notifications.length);
         $('ul.notification_top').empty();
-        var notiIcon = "fa-times-circle text-danger";
-        notifications.forEach(function(notification, index){
-            switch (notification.type){
-                case "info":
-                    notiIcon = "fa-info-circle text-info";
-                    break;
-                case "warning":
-                    notiIcon = "fa-warning text-warning";
-                    break;
-                case "success":
-                    notiIcon = "fa-check-circle text-success";
-                    break;
-                default:
-                    break;
-            }
+        notifications.forEach(function (notification) {
+            var iconClass = {
+                info: 'fa-info-circle text-info',
+                warning: 'fa-warning text-warning',
+                success: 'fa-check-circle text-success',
+                error: 'fa-times-circle text-danger'
+            }[notification.type] || 'fa-times-circle text-danger';
+            var $item = $('<li>');
+            var $link = $('<a>').attr('href', '#');
+            var $icon = $('<i>').addClass('fa ' + iconClass);
+            var $timestampIcon = $('<i>').addClass('fa fa-clock-o');
+            var $timestamp = $('<small>').addClass('pull-right')
+                .append($timestampIcon)
+                .append(document.createTextNode(' ' + notification.created_at));
 
-            var li = '<li>\n' +
-                '<a href="#">\n' +
-                '    <div class="pull-left">\n'+
-                '    <i class="fa '+ notiIcon +'"></i>\n' +
-                '</div>\n' +
-                '    <h4 class="notification_title">'+ notification.message +'</h4>\n' +
-                '   <p><small class="pull-right"><i class="fa fa-clock-o"></i> '+ notification.created_at +'</small></p>\n' +
-                '</a>\n' +
-                '</li>';
-            $('ul.notification_top').append(li);
-        })
+            $link.append($('<div>').addClass('pull-left').append($icon));
+            $link.append($('<h4>').addClass('notification_title').text(notification.message));
+            $link.append($('<p>').append($timestamp));
+            $item.append($link);
+            $('ul.notification_top').append($item);
+        });
     }
 
 
@@ -471,4 +443,6 @@ $(function () {
     $(':input[type=number]').on('mousewheel',function(e){ $(this).blur(); });
 
     fetchNotifications();
+    window.addEventListener('app:notifications-changed', fetchNotifications);
+    window.setInterval(fetchNotifications, 5 * 60 * 1000);
 });

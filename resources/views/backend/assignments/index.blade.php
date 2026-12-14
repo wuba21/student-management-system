@@ -20,6 +20,7 @@
     </div>
 
     <div class="row">
+        @can('assignments.store')
         <div class="col-md-4">
             <div class="box box-info">
                 <div class="box-header with-border"><h3 class="box-title">Publish Homework / Material</h3></div>
@@ -82,7 +83,8 @@
                 </form>
             </div>
         </div>
-        <div class="col-md-8">
+        @endcan
+        <div class="{{ auth()->user()->can('assignments.store') ? 'col-md-8' : 'col-md-12' }}">
             <div class="box box-primary">
                 <div class="box-header with-border"><h3 class="box-title">Published Assignments</h3></div>
                 <div class="box-body table-responsive">

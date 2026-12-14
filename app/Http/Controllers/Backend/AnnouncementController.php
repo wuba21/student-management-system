@@ -10,6 +10,7 @@ use App\Http\Helpers\AppHelper;
 use App\IClass;
 use App\Registration;
 use App\Services\AuditLogger;
+use App\Services\RealtimeNotificationService;
 use App\Services\SmsNotificationService;
 use App\Student;
 use Illuminate\Http\Request;
@@ -79,6 +80,7 @@ class AnnouncementController extends Controller
         }
 
         $auditLogger->record('announcement.published', $announcement, ['sms_sent' => $smsCount]);
+        app(RealtimeNotificationService::class)->notifyAnnouncementAudience($announcement, auth()->id());
 
         return redirect()->route('announcements.index')
             ->with('success', 'Announcement published'.($smsCount ? " and {$smsCount} SMS sent." : '.'));

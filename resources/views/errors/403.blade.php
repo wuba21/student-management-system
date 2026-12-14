@@ -1,7 +1,5 @@
 @include('errors.layout', [
     'code' => '403',
     'title' => 'Access denied',
-    'message' => auth()->check() && !auth()->user()->is_super_admin
-        ? 'You do not have permission to view this page. System Log and other restricted tools are available to superadmin accounts only.'
-        : 'You do not have permission to view this page.'
+    'message' => 'You do not have permission to view this page. Contact your system administrator if you need access.'
 ])

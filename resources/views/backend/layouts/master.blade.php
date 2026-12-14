@@ -103,6 +103,22 @@
 <script src="{{ asset(mix('/js/manifest.js')) }}"></script>
 <!-- vendor libaries js -->
 <script src="{{ asset(mix('/js/vendor.js')) }}"></script>
+@php
+    $realtimeNotificationConfig = [
+        'enabled' => config('broadcasting.default') === 'reverb',
+        'key' => config('broadcasting.connections.reverb.key'),
+        'host' => config('broadcasting.connections.reverb.options.host'),
+        'port' => config('broadcasting.connections.reverb.options.port'),
+        'scheme' => config('broadcasting.connections.reverb.options.scheme'),
+        'userId' => auth()->id(),
+        'authEndpoint' => url('/broadcasting/auth'),
+        'csrfToken' => csrf_token(),
+    ];
+@endphp
+<script>
+    window.realtimeNotificationConfig = {!! json_encode($realtimeNotificationConfig, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP | JSON_HEX_QUOT) !!};
+    window.notificationFeedUrl = @json(route('user.notification_unread', ['limit' => 5]));
+</script>
 <!-- theme js -->
 <script src="{{ asset(mix('/js/theme.js')) }}"></script>
 <!-- app js -->

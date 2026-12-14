@@ -148,6 +148,28 @@ POST requests. Prefer the corresponding Artisan commands for routine setup.
 For production HTTPS deployments, set `SESSION_SECURE_COOKIE=true`; leave it
 false only for local HTTP development.
 
+## Real-time notifications
+
+The notification bell uses Laravel Reverb and private per-user channels.
+After copying `.env.example`, generate unique application credentials with
+`php artisan reverb:install`, then build the backend assets with
+`npm run backend-prod`.
+
+Run both long-lived processes during development:
+
+```sh
+php artisan reverb:start
+php artisan queue:work --tries=3
+```
+
+In production, supervise both processes so they restart after failures and
+deployments. Configure `REVERB_HOST`, `REVERB_PORT`, `REVERB_SCHEME`, and
+`REVERB_ALLOWED_ORIGINS` for the public WebSocket endpoint and site origin.
+Terminate TLS at the web server or reverse proxy, and keep
+`REVERB_APP_SECRET` private. The queue worker is required to deliver broadcast
+notifications; the database notification history remains available without a
+WebSocket connection.
+
 ## System logs, exports, and queued mail
 
 The **System Log** sidebar is visible to superadmins only and contains activity

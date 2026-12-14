@@ -10,6 +10,7 @@ use App\Http\Helpers\AppHelper;
 use App\IClass;
 use App\Registration;
 use App\Services\AuditLogger;
+use App\Services\RealtimeNotificationService;
 use App\Services\SmsNotificationService;
 use App\StudentFeeInvoice;
 use App\StudentFeePayment;
@@ -234,8 +235,8 @@ class FeeController extends Controller
                 ->with('warning', 'No active student registrations matched that academic year and grade.');
         }
 
-        $created = 0;
-        DB::transaction(function () use ($registrations, $structure, $data, $discount, $net, &$created) {
+        $createdInvoices = [];
+        DB::transaction(function () use ($registrations, $structure, $data, $discount, $net, &$createdInvoices) {
             foreach ($registrations as $registration) {
                 $exists = StudentFeeInvoice::where('registration_id', $registration->id)
                     ->where('title', $data['title'])
@@ -244,7 +245,7 @@ class FeeController extends Controller
                     continue;
                 }
 
-                StudentFeeInvoice::create([
+                $createdInvoices[] = StudentFeeInvoice::create([
                     'invoice_no' => $this->nextInvoiceNo(),
                     'registration_id' => $registration->id,
                     'student_id' => $registration->student_id,
@@ -259,9 +260,18 @@ class FeeController extends Controller
                     'status' => $net <= 0 ? 'WAIVED' : 'UNPAID',
                     'due_date' => $data['due_date'] ?? $structure->due_date,
                 ]);
-                $created++;
             }
         });
+        $created = count($createdInvoices);
+
+        $realtime = app(RealtimeNotificationService::class);
+        foreach ($createdInvoices as $invoice) {
+            $realtime->notifyStudentAndParents(
+                (int) $invoice->student_id,
+                'info',
+                "New Fee Invoice {$invoice->invoice_no}: ETB {$invoice->net_amount} ({$invoice->title})."
+            );
+        }
 
         $auditLogger->record('fees.bulk_invoices_generated', $structure, ['created_count' => $created]);
 
@@ -304,6 +314,11 @@ class FeeController extends Controller
         ]);
 
         $auditLogger->record('fees.invoice_created', $invoice);
+        app(RealtimeNotificationService::class)->notifyStudentAndParents(
+            (int) $invoice->student_id,
+            'info',
+            "New Fee Invoice {$invoice->invoice_no}: ETB {$invoice->net_amount} ({$invoice->title})."
+        );
 
         return redirect()->route('fees.invoice_show', $invoice->id)
             ->with('success', 'Fee invoice created.');
@@ -363,8 +378,16 @@ class FeeController extends Controller
             'method' => $payment->payment_method,
         ]);
 
-        if ($request->boolean('send_sms') && $smsService->isConfigured()) {
-            $invoice = $payment->invoice()->with('student')->first();
+        $invoice = $payment->invoice()->with('student')->first();
+        if ($invoice) {
+            app(RealtimeNotificationService::class)->notifyStudentAndParents(
+                (int) $invoice->student_id,
+                'success',
+                "Payment received: ETB {$payment->amount} for {$invoice->title} (Receipt {$payment->receipt_no})."
+            );
+        }
+
+        if ($request->boolean('send_sms') && $smsService->isConfigured() && $invoice) {
             $phone = optional($invoice->student)->guardian_phone_no
                 ?: optional($invoice->student)->father_phone_no
                 ?: optional($invoice->student)->mother_phone_no

@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Http\Helpers\AppHelper;
+use App\Role;
 use App\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
@@ -15,6 +16,11 @@ class AuthenticatedLoginService
         $role = $user->role;
         if (!$role) {
             throw new RuntimeException('The authenticated account does not have an assigned role.');
+        }
+
+        $assignedRole = Role::find($role->role_id);
+        if (!$assignedRole) {
+            throw new RuntimeException('The authenticated account is assigned to a role that no longer exists.');
         }
 
         $request->session()->regenerate();
@@ -47,6 +53,11 @@ class AuthenticatedLoginService
             );
         }
 
-        return redirect()->intended('dashboard')->with('success', 'Welcome to admin panel.');
+        $roleName = $user->is_super_admin ? 'Super Admin' : $assignedRole->name;
+
+        return redirect()->intended('dashboard')->with(
+            'success',
+            "Welcome to your {$roleName} dashboard."
+        );
     }
 }

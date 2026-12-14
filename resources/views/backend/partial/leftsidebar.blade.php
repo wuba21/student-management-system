@@ -34,7 +34,7 @@
                         @can('admissions.review_index')
                             <li>
                                 <a href="{{ URL::route('admissions.review_index') }}">
-                                    <i class="fa fa-check-square-o"></i> <span>Admission Applications</span>
+                                    <i class="fa fa-check-square-o"></i> <span>@lang('backend.admission_applications')</span>
                                 </a>
                             </li>
                         @endcan
@@ -177,7 +177,7 @@
             @can('parents.my_children')
             <li>
                 <a href="{{ URL::route('parents.my_children') }}">
-                    <i class="fa fa-child"></i> <span>Parent Portal</span>
+                    <i class="fa fa-child"></i> <span>@lang('backend.parent_portal')</span>
                 </a>
             </li>
             @endcan
@@ -186,15 +186,15 @@
             <li class="treeview">
                 <a href="#">
                     <i class="fa fa-calendar"></i>
-                    <span>Timetable</span>
+                    <span>@lang('backend.timetable')</span>
                     <span class="pull-right-container"><i class="fa fa-angle-left pull-right"></i></span>
                 </a>
                 <ul class="treeview-menu">
                     @can('timetable.index')
-                        <li><a href="{{ URL::route('timetable.index') }}"><i class="fa fa-table"></i> <span>Manage Timetable</span></a></li>
+                        <li><a href="{{ URL::route('timetable.index') }}"><i class="fa fa-table"></i> <span>@lang('backend.manage_timetable')</span></a></li>
                     @endcan
                     @can('timetable.my')
-                        <li><a href="{{ URL::route('timetable.my') }}"><i class="fa fa-clock-o"></i> <span>My Timetable</span></a></li>
+                        <li><a href="{{ URL::route('timetable.my') }}"><i class="fa fa-clock-o"></i> <span>@lang('backend.my_timetable')</span></a></li>
                     @endcan
                 </ul>
             </li>
@@ -203,7 +203,7 @@
             @can('assignments.index')
             <li>
                 <a href="{{ URL::route('assignments.index') }}">
-                    <i class="fa fa-book"></i> <span>Homework &amp; LMS</span>
+                    <i class="fa fa-book"></i> <span>@lang('backend.homework_lms')</span>
                 </a>
             </li>
             @endcan
@@ -212,21 +212,21 @@
             <li class="treeview">
                 <a href="#">
                     <i class="fa fa-money"></i>
-                    <span>Fees &amp; Accounting (ETB)</span>
+                    <span>@lang('backend.fees_accounting')</span>
                     <span class="pull-right-container"><i class="fa fa-angle-left pull-right"></i></span>
                 </a>
                 <ul class="treeview-menu">
                     @can('fees.invoices')
-                        <li><a href="{{ URL::route('fees.invoices') }}"><i class="fa fa-file-text-o"></i> <span>Fee Invoices</span></a></li>
+                        <li><a href="{{ URL::route('fees.invoices') }}"><i class="fa fa-file-text-o"></i> <span>@lang('backend.fee_invoices')</span></a></li>
                     @endcan
                     @can('fees.structures')
-                        <li><a href="{{ URL::route('fees.structures') }}"><i class="fa fa-sliders"></i> <span>Fee Structures</span></a></li>
+                        <li><a href="{{ URL::route('fees.structures') }}"><i class="fa fa-sliders"></i> <span>@lang('backend.fee_structures')</span></a></li>
                     @endcan
                     @can('fees.categories')
-                        <li><a href="{{ URL::route('fees.categories') }}"><i class="fa fa-tags"></i> <span>Fee Categories</span></a></li>
+                        <li><a href="{{ URL::route('fees.categories') }}"><i class="fa fa-tags"></i> <span>@lang('backend.fee_categories')</span></a></li>
                     @endcan
                     @can('fees.reports')
-                        <li><a href="{{ URL::route('fees.reports') }}"><i class="fa fa-bar-chart"></i> <span>Collection Reports</span></a></li>
+                        <li><a href="{{ URL::route('fees.reports') }}"><i class="fa fa-bar-chart"></i> <span>@lang('backend.collection_reports')</span></a></li>
                     @endcan
                 </ul>
             </li>
@@ -236,15 +236,15 @@
             <li class="treeview">
                 <a href="#">
                     <i class="fa fa-credit-card"></i>
-                    <span>Staff Payroll (ETB)</span>
+                    <span>@lang('backend.staff_payroll')</span>
                     <span class="pull-right-container"><i class="fa fa-angle-left pull-right"></i></span>
                 </a>
                 <ul class="treeview-menu">
                     @can('payroll.runs')
-                        <li><a href="{{ URL::route('payroll.runs') }}"><i class="fa fa-calculator"></i> <span>Monthly Payroll</span></a></li>
+                        <li><a href="{{ URL::route('payroll.runs') }}"><i class="fa fa-calculator"></i> <span>@lang('backend.monthly_payroll')</span></a></li>
                     @endcan
                     @can('payroll.structures')
-                        <li><a href="{{ URL::route('payroll.structures') }}"><i class="fa fa-money"></i> <span>Salary Structures</span></a></li>
+                        <li><a href="{{ URL::route('payroll.structures') }}"><i class="fa fa-money"></i> <span>@lang('backend.salary_structures')</span></a></li>
                     @endcan
                 </ul>
             </li>
@@ -254,15 +254,15 @@
             <li class="treeview">
                 <a href="#">
                     <i class="fa fa-university"></i>
-                    <span>Library</span>
+                    <span>@lang('backend.library')</span>
                     <span class="pull-right-container"><i class="fa fa-angle-left pull-right"></i></span>
                 </a>
                 <ul class="treeview-menu">
                     @can('library.books')
-                        <li><a href="{{ URL::route('library.books') }}"><i class="fa fa-book"></i> <span>Books Catalog</span></a></li>
+                        <li><a href="{{ URL::route('library.books') }}"><i class="fa fa-book"></i> <span>@lang('backend.books_catalog')</span></a></li>
                     @endcan
                     @can('library.issues')
-                        <li><a href="{{ URL::route('library.issues') }}"><i class="fa fa-exchange"></i> <span>Issue &amp; Return</span></a></li>
+                        <li><a href="{{ URL::route('library.issues') }}"><i class="fa fa-exchange"></i> <span>@lang('backend.issue_return')</span></a></li>
                     @endcan
                 </ul>
             </li>
@@ -272,18 +272,18 @@
             <li class="treeview">
                 <a href="#">
                     <i class="fa fa-id-card-o"></i>
-                    <span>Official Documents</span>
+                    <span>@lang('backend.official_documents')</span>
                     <span class="pull-right-container"><i class="fa fa-angle-left pull-right"></i></span>
                 </a>
                 <ul class="treeview-menu">
                     @can('documents.id_cards')
-                        <li><a href="{{ URL::route('documents.id_cards') }}"><i class="fa fa-address-card"></i> <span>Student ID Cards</span></a></li>
+                        <li><a href="{{ URL::route('documents.id_cards') }}"><i class="fa fa-address-card"></i> <span>@lang('backend.student_id_cards')</span></a></li>
                     @endcan
                     @can('documents.transcript')
-                        <li><a href="{{ URL::route('documents.transcript') }}"><i class="fa fa-graduation-cap"></i> <span>Official Transcripts</span></a></li>
+                        <li><a href="{{ URL::route('documents.transcript') }}"><i class="fa fa-graduation-cap"></i> <span>@lang('backend.official_transcripts')</span></a></li>
                     @endcan
                     @can('documents.clearances')
-                        <li><a href="{{ URL::route('documents.clearances') }}"><i class="fa fa-certificate"></i> <span>Clearance Certificates</span></a></li>
+                        <li><a href="{{ URL::route('documents.clearances') }}"><i class="fa fa-certificate"></i> <span>@lang('backend.clearance_certificates')</span></a></li>
                     @endcan
                 </ul>
             </li>
@@ -293,18 +293,18 @@
             <li class="treeview">
                 <a href="#">
                     <i class="fa fa-bullhorn"></i>
-                    <span>Notices &amp; Parents</span>
+                    <span>@lang('backend.notices_parents')</span>
                     <span class="pull-right-container"><i class="fa fa-angle-left pull-right"></i></span>
                 </a>
                 <ul class="treeview-menu">
                     @can('announcements.feed')
-                        <li><a href="{{ URL::route('announcements.feed') }}"><i class="fa fa-bell-o"></i> <span>Notice Board</span></a></li>
+                        <li><a href="{{ URL::route('announcements.feed') }}"><i class="fa fa-bell-o"></i> <span>@lang('backend.notice_board')</span></a></li>
                     @endcan
                     @can('announcements.index')
-                        <li><a href="{{ URL::route('announcements.index') }}"><i class="fa fa-edit"></i> <span>Manage Notices</span></a></li>
+                        <li><a href="{{ URL::route('announcements.index') }}"><i class="fa fa-edit"></i> <span>@lang('backend.manage_notices')</span></a></li>
                     @endcan
                     @can('parents.links')
-                        <li><a href="{{ URL::route('parents.links') }}"><i class="fa fa-link"></i> <span>Parent-Student Links</span></a></li>
+                        <li><a href="{{ URL::route('parents.links') }}"><i class="fa fa-link"></i> <span>@lang('backend.parent_student_links')</span></a></li>
                     @endcan
                 </ul>
             </li>
@@ -431,14 +431,14 @@
                 <li class="treeview">
                     <a href="#">
                         <i class="fa fa-list-alt"></i>
-                        <span>System Log</span>
+                        <span>@lang('backend.system_log')</span>
                         <span class="pull-right-container"><i class="fa fa-angle-left pull-right"></i></span>
                     </a>
                     <ul class="treeview-menu">
-                        <li><a href="{{ route('system_log.audit') }}"><i class="fa fa-history"></i> Activity / Audit Logs</a></li>
+                        <li><a href="{{ route('system_log.audit') }}"><i class="fa fa-history"></i> @lang('backend.activity_audit_logs')</a></li>
                         <li><a href="{{ route('log-viewer.index') }}"><i class="fa fa-file-text-o"></i> @lang('backend.application_log')</a></li>
-                        <li><a href="{{ route('system_log.backups') }}"><i class="fa fa-database"></i> Database Backups</a></li>
-                        <li><a href="{{ route('two_factor.settings') }}"><i class="fa fa-shield"></i> Two-factor authentication</a></li>
+                        <li><a href="{{ route('system_log.backups') }}"><i class="fa fa-database"></i> @lang('backend.database_backups')</a></li>
+                        <li><a href="{{ route('two_factor.settings') }}"><i class="fa fa-shield"></i> @lang('backend.two_factor_authentication')</a></li>
                     </ul>
                 </li>
             @endif

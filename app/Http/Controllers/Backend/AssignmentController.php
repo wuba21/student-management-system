@@ -11,6 +11,7 @@ use App\IClass;
 use App\Registration;
 use App\Section;
 use App\Services\AuditLogger;
+use App\Services\RealtimeNotificationService;
 use App\Subject;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -22,12 +23,14 @@ class AssignmentController extends Controller
         $user = auth()->user();
         $roleId = (int) session('user_role_id', 0);
 
-        if ($roleId === AppHelper::USER_STUDENT && $user->student) {
-            $reg = Registration::where('student_id', $user->student->id)
-                ->where('status', AppHelper::ACTIVE)
-                ->orderBy('id', 'desc')
-                ->first();
-
+        if ($roleId === AppHelper::USER_STUDENT) {
+            $student = $user->student;
+            $reg = $student
+                ? Registration::where('student_id', $student->id)
+                    ->where('status', AppHelper::ACTIVE)
+                    ->orderBy('id', 'desc')
+                    ->first()
+                : null;
             $assignments = collect();
             if ($reg) {
                 $assignments = Assignment::with(['subject', 'teacher', 'classInfo', 'section'])
@@ -41,7 +44,7 @@ class AssignmentController extends Controller
                     ->paginate(20);
             }
 
-            return view('backend.assignments.student_index', compact('assignments', 'reg'));
+            return view('backend.assignments.student_index', compact('assignments', 'reg', 'student'));
         }
 
         $academicYears = AcademicYear::where('status', AppHelper::ACTIVE)->orderBy('id', 'desc')->pluck('title', 'id');
@@ -113,6 +116,14 @@ class AssignmentController extends Controller
         ]);
 
         $auditLogger->record('assignment.created', $assignment);
+        app(RealtimeNotificationService::class)->notifyClassAudience(
+            (int) $assignment->academic_year_id,
+            (int) $assignment->class_id,
+            $assignment->section_id ? (int) $assignment->section_id : null,
+            'info',
+            "New Assignment: {$assignment->title} (Due {$data['due_date']}).",
+            true
+        );
 
         return redirect()->route('assignments.index', [
             'academic_year_id' => $data['academic_year_id'],
@@ -122,12 +133,19 @@ class AssignmentController extends Controller
 
     public function show($id)
     {
-        $assignment = Assignment::with(['academicYear', 'classInfo', 'section', 'subject', 'teacher'])->findOrFail($id);
         $user = auth()->user();
         $roleId = (int) session('user_role_id', 0);
+        $student = null;
 
-        if ($roleId === AppHelper::USER_STUDENT && $user->student) {
-            $reg = Registration::where('student_id', $user->student->id)
+        if ($roleId === AppHelper::USER_STUDENT) {
+            $student = $user->student;
+            abort_unless($student, 403);
+        }
+
+        $assignment = Assignment::with(['academicYear', 'classInfo', 'section', 'subject', 'teacher'])->findOrFail($id);
+
+        if ($roleId === AppHelper::USER_STUDENT) {
+            $reg = Registration::where('student_id', $student->id)
                 ->where('academic_year_id', $assignment->academic_year_id)
                 ->where('class_id', $assignment->class_id)
                 ->where('status', AppHelper::ACTIVE)
@@ -155,11 +173,15 @@ class AssignmentController extends Controller
 
     public function submit(Request $request, $id, AuditLogger $auditLogger)
     {
-        $assignment = Assignment::findOrFail($id);
         $user = auth()->user();
-        abort_unless((int) session('user_role_id', 0) === AppHelper::USER_STUDENT && $user->student, 403);
+        $student = $user->student;
+        abort_unless(
+            (int) session('user_role_id', 0) === AppHelper::USER_STUDENT && $student,
+            403
+        );
+        $assignment = Assignment::findOrFail($id);
 
-        $reg = Registration::where('student_id', $user->student->id)
+        $reg = Registration::where('student_id', $student->id)
             ->where('academic_year_id', $assignment->academic_year_id)
             ->where('class_id', $assignment->class_id)
             ->where('status', AppHelper::ACTIVE)
@@ -190,7 +212,7 @@ class AssignmentController extends Controller
                 'registration_id' => $reg->id,
             ],
             [
-                'student_id' => $user->student->id,
+                'student_id' => $student->id,
                 'notes' => $data['notes'],
                 'attachment' => $attachmentPath,
                 'submitted_at' => now(),
@@ -219,6 +241,11 @@ class AssignmentController extends Controller
         $submission->save();
 
         $auditLogger->record('assignment.submission_graded', $submission);
+        app(RealtimeNotificationService::class)->notifyStudentAndParents(
+            (int) $submission->student_id,
+            'success',
+            "Assignment Graded: {$submission->assignment->title} ({$submission->marks_obtained}/{$submission->assignment->max_marks})."
+        );
 
         return redirect()->route('assignments.show', $submission->assignment_id)->with('success', 'Submission graded.');
     }
@@ -227,13 +254,23 @@ class AssignmentController extends Controller
     {
         $user = auth()->user();
         $roleId = (int) session('user_role_id', 0);
+        $student = null;
+
+        if ($roleId === AppHelper::USER_STUDENT) {
+            $student = $user->student;
+            abort_unless($student, 403);
+        }
 
         if ($type === 'assignment') {
             $item = Assignment::findOrFail($id);
             if ($roleId === AppHelper::USER_STUDENT) {
-                $reg = Registration::where('student_id', optional($user->student)->id)
+                $reg = Registration::where('student_id', $student->id)
                     ->where('academic_year_id', $item->academic_year_id)
                     ->where('class_id', $item->class_id)
+                    ->where('status', AppHelper::ACTIVE)
+                    ->when($item->section_id !== null, function ($query) use ($item) {
+                        $query->where('section_id', $item->section_id);
+                    })
                     ->first();
                 abort_unless($reg, 403);
             }
@@ -244,7 +281,7 @@ class AssignmentController extends Controller
 
         $submission = AssignmentSubmission::findOrFail($id);
         if ($roleId === AppHelper::USER_STUDENT) {
-            abort_unless(optional($user->student)->id === $submission->student_id, 403);
+            abort_unless($student->id === $submission->student_id, 403);
         }
         abort_unless($submission->attachment && Storage::disk('local')->exists($submission->attachment), 404);
 

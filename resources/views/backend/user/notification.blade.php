@@ -82,16 +82,3 @@
     <!-- /.content -->
 @endsection
 <!-- END PAGE CONTENT-->
-
-<!-- BEGIN PAGE JS-->
-@section('extraScript')
-    <script type="text/javascript">
-        $(document).ready(function () {
-            $('.btn_mark_as_read').click(function(e){
-                localStorage.removeItem('notiCallTime');
-                localStorage.removeItem('notifications');
-            });
-        });
-    </script>
-@endsection
-<!-- END PAGE JS-->

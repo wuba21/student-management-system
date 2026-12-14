@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\DatabaseBackup;
+use App\Http\Helpers\AppHelper;
 use App\Services\AuditLogger;
 use App\Services\DatabaseBackupDeletionService;
 use App\Notifications\ResetPassword;
@@ -171,7 +172,7 @@ class SystemOperationsTest extends TestCase
         $this->actingAs($admin)
             ->get(route('system_log.audit'))
             ->assertForbidden()
-            ->assertSeeText('superadmin accounts only');
+            ->assertSeeText('Contact your system administrator if you need access.');
         $this->actingAs($admin)
             ->get(route('system_log.backups'))
             ->assertForbidden();
@@ -271,6 +272,47 @@ class SystemOperationsTest extends TestCase
             '127.0.0.1',
             SystemAuditLog::where('action', 'auth.login_failed')->firstOrFail()->ip_address
         );
+    }
+
+    public function test_login_success_message_uses_the_assigned_role()
+    {
+        Cache::put('app_settings', ['academic_year' => 2026]);
+
+        foreach ([
+            [AppHelper::USER_ADMIN, 'Admin'],
+            [AppHelper::USER_TEACHER, 'Teacher'],
+            [AppHelper::USER_STUDENT, 'Student'],
+        ] as [$roleId, $roleName]) {
+            DB::table('roles')->insert([
+                'id' => $roleId,
+                'name' => $roleName,
+                'deletable' => false,
+                'created_at' => now(),
+                'updated_at' => now(),
+            ]);
+
+            $user = User::create([
+                'name' => $roleName.' User',
+                'username' => strtolower($roleName).'-login',
+                'password' => Hash::make('correct-password'),
+                'status' => true,
+            ]);
+            DB::table('user_roles')->insert([
+                'user_id' => $user->id,
+                'role_id' => $roleId,
+                'created_at' => now(),
+                'updated_at' => now(),
+            ]);
+
+            $this->post(route('login'), [
+                'username' => $user->username,
+                'password' => 'correct-password',
+            ])
+                ->assertRedirect(route('user.dashboard'))
+                ->assertSessionHas('success', "Welcome to your {$roleName} dashboard.");
+
+            $this->get(route('logout'));
+        }
     }
 
     public function test_operational_exports_are_permission_checked_and_audited()
@@ -572,8 +614,10 @@ class SystemOperationsTest extends TestCase
             ->assertOk()
             ->assertSeeText('authenticator app');
 
+        Cache::put('app_settings', ['academic_year' => 2026]);
         $this->post(route('two_factor.challenge.verify'), ['code' => $code])
-            ->assertRedirect();
+            ->assertRedirect(route('user.dashboard'))
+            ->assertSessionHas('success', 'Welcome to your Super Admin dashboard.');
 
         $this->assertAuthenticatedAs($user);
         $this->assertDatabaseHas('system_audit_logs', [

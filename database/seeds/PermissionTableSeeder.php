@@ -1212,6 +1212,7 @@ class PermissionTableSeeder extends Seeder
                     'created_by' => 0,
                     'updated_by' => 0,
                 ]);
+                Cache::forget('permission_role'.$permissionId);
             }
         }
     }
