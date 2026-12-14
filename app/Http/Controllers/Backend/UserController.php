@@ -443,31 +443,40 @@ class UserController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function index()
+    public function index(Request $request)
     {
+        $selectedRole = trim((string) $request->query('role', ''));
+        $roles = Role::where('id', '<>', AppHelper::USER_ADMIN)->pluck('name', 'id');
 
-         $users = User::rightJoin('user_roles', 'users.id', '=', 'user_roles.user_id')
-            ->leftJoin('roles', 'user_roles.role_id', '=', 'roles.id')
-            ->where('user_roles.role_id', '<>', AppHelper::USER_ADMIN)
-            ->select('users.*','roles.name as role')
+        if ($selectedRole === 'staff') {
+            $roleLabel = __('backend.other_staff');
+        } elseif ($selectedRole !== '' && ctype_digit($selectedRole) && isset($roles[(int) $selectedRole])) {
+            $roleLabel = $roles[(int) $selectedRole];
+        } else {
+            $selectedRole = '';
+            $roleLabel = '';
+        }
+
+        $users = User::nonAdminWithRole($selectedRole)
+            ->select('users.*', 'roles.name as role')
             ->get();
 
-        return view('backend.user.list', compact('users'));
-
+        return view('backend.user.list', compact('users', 'selectedRole', 'roleLabel'));
     }
-
 
     /**
      * Show the form for creating a new resource.
      *
      * @return \Illuminate\Http\Response
      */
-    public function create()
+    public function create(Request $request)
     {
         $roles = Role::where('id', '<>', AppHelper::USER_ADMIN)->pluck('name', 'id');
         $user = null;
-        $role = null;
-        return view('backend.user.add', compact('roles','user', 'role'));
+        $requestedRole = (int) $request->query('role', 0);
+        $role = ($requestedRole > AppHelper::USER_ADMIN && isset($roles[$requestedRole])) ? $requestedRole : null;
+
+        return view('backend.user.add', compact('roles', 'user', 'role'));
     }
 
 

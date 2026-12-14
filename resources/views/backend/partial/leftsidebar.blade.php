@@ -342,10 +342,39 @@
             @endcanany
 
             @can('user.index')
-                <li>
-                    <a href="{{ URL::route('user.index') }}">
+                @php($activeUserRoleFilter = request()->routeIs('user.index') ? (string) request()->query('role', '') : null)
+                <li class="treeview {{ request()->routeIs('user.index', 'user.create', 'user.edit', 'user.permission') ? 'active menu-open' : '' }}">
+                    <a href="#">
                         <i class="fa fa-users"></i> <span>@lang('backend.users')</span>
+                        <span class="pull-right-container"><i class="fa fa-angle-left pull-right"></i></span>
                     </a>
+                    <ul class="treeview-menu">
+                        <li class="{{ $activeUserRoleFilter === '' ? 'active' : '' }}">
+                            <a href="{{ URL::route('user.index') }}">
+                                <i class="fa fa-list"></i> <span>@lang('backend.all_users')</span>
+                            </a>
+                        </li>
+                        <li class="{{ $activeUserRoleFilter === (string) AppHelper::USER_TEACHER ? 'active' : '' }}">
+                            <a href="{{ URL::route('user.index', ['role' => AppHelper::USER_TEACHER]) }}">
+                                <i class="fa icon-teacher"></i> <span>@lang('backend.teachers')</span>
+                            </a>
+                        </li>
+                        <li class="{{ $activeUserRoleFilter === (string) AppHelper::USER_STUDENT ? 'active' : '' }}">
+                            <a href="{{ URL::route('user.index', ['role' => AppHelper::USER_STUDENT]) }}">
+                                <i class="fa icon-student"></i> <span>@lang('backend.students')</span>
+                            </a>
+                        </li>
+                        <li class="{{ $activeUserRoleFilter === (string) AppHelper::USER_PARENTS ? 'active' : '' }}">
+                            <a href="{{ URL::route('user.index', ['role' => AppHelper::USER_PARENTS]) }}">
+                                <i class="fa fa-child"></i> <span>@lang('backend.parents_users')</span>
+                            </a>
+                        </li>
+                        <li class="{{ $activeUserRoleFilter === 'staff' ? 'active' : '' }}">
+                            <a href="{{ URL::route('user.index', ['role' => 'staff']) }}">
+                                <i class="fa fa-id-badge"></i> <span>@lang('backend.other_staff')</span>
+                            </a>
+                        </li>
+                    </ul>
                 </li>
             @endcan
 

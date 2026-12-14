@@ -35,11 +35,12 @@ class OperationalExportController extends Controller
         ]);
     }
 
-    public function usersCsv(AuditLogger $auditLogger)
+    public function usersCsv(Request $request, AuditLogger $auditLogger)
     {
         abort_unless(auth()->user()->can('user.index'), 403);
-        $rows = $this->userRows();
-        $auditLogger->record('export.users.csv');
+        $roleFilter = trim((string) $request->query('role', ''));
+        $rows = $this->userRows($roleFilter);
+        $auditLogger->record('export.users.csv', null, ['role' => $roleFilter]);
 
         return $this->csvDownload(
             'users-'.now()->format('Ymd-His').'.csv',
@@ -48,11 +49,12 @@ class OperationalExportController extends Controller
         );
     }
 
-    public function usersPrint(AuditLogger $auditLogger)
+    public function usersPrint(Request $request, AuditLogger $auditLogger)
     {
         abort_unless(auth()->user()->can('user.index'), 403);
-        $rows = $this->userRows();
-        $auditLogger->record('export.users.print');
+        $roleFilter = trim((string) $request->query('role', ''));
+        $rows = $this->userRows($roleFilter);
+        $auditLogger->record('export.users.print', null, ['role' => $roleFilter]);
 
         return view('backend.exports.print', [
             'title' => 'User List',
@@ -112,11 +114,9 @@ class OperationalExportController extends Controller
         ];
     }
 
-    private function userRows(): array
+    private function userRows(string $roleFilter = ''): array
     {
-        return User::rightJoin('user_roles', 'users.id', '=', 'user_roles.user_id')
-            ->leftJoin('roles', 'user_roles.role_id', '=', 'roles.id')
-            ->where('user_roles.role_id', '<>', AppHelper::USER_ADMIN)
+        return User::nonAdminWithRole($roleFilter)
             ->select('users.name', 'users.username', 'users.email', 'users.phone_no', 'roles.name as role', 'users.status')
             ->get()
             ->map(function ($user) {

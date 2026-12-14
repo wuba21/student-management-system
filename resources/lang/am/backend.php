@@ -95,4 +95,7 @@ return [
     'activity_audit_logs' => 'የእንቅስቃሴ / ኦዲት መዝገቦች',
     'database_backups' => 'የዳታቤዝ ምትኬዎች',
     'two_factor_authentication' => 'ሁለት-ደረጃ ማረጋገጫ',
+    'all_users' => 'ሁሉም ተጠቃሚዎች',
+    'parents_users' => 'ወላጆች',
+    'other_staff' => 'ሌሎች ሰራተኞች',
 ];

@@ -15,7 +15,7 @@
     <section class="content-header">
         <h1>
             User
-            <small>List</small>
+            <small>{{ !empty($roleLabel) ? $roleLabel : 'List' }}</small>
         </h1>
         <ol class="breadcrumb">
             <li><a href="{{URL::route('user.dashboard')}}"><i class="fa fa-dashboard"></i> Dashboard</a></li>
@@ -29,12 +29,22 @@
             <div class="col-md-12">
                 <div class="box box-info">
                     <div class="box-header">
+                        @php($activeRole = $selectedRole ?? '')
+                        @php($filterParams = $activeRole !== '' ? ['role' => $activeRole] : [])
+                        @php($createParams = (ctype_digit((string) $activeRole) && (int) $activeRole > AppHelper::USER_ADMIN) ? ['role' => $activeRole] : [])
+                        <div class="btn-group btn-group-sm" role="group" aria-label="Filter users by role">
+                            <a class="btn {{ $activeRole === '' ? 'btn-primary' : 'btn-default' }}" href="{{ route('user.index') }}">@lang('backend.all_users')</a>
+                            <a class="btn {{ $activeRole === (string) AppHelper::USER_TEACHER ? 'btn-primary' : 'btn-default' }}" href="{{ route('user.index', ['role' => AppHelper::USER_TEACHER]) }}">@lang('backend.teachers')</a>
+                            <a class="btn {{ $activeRole === (string) AppHelper::USER_STUDENT ? 'btn-primary' : 'btn-default' }}" href="{{ route('user.index', ['role' => AppHelper::USER_STUDENT]) }}">@lang('backend.students')</a>
+                            <a class="btn {{ $activeRole === (string) AppHelper::USER_PARENTS ? 'btn-primary' : 'btn-default' }}" href="{{ route('user.index', ['role' => AppHelper::USER_PARENTS]) }}">@lang('backend.parents_users')</a>
+                            <a class="btn {{ $activeRole === 'staff' ? 'btn-primary' : 'btn-default' }}" href="{{ route('user.index', ['role' => 'staff']) }}">@lang('backend.other_staff')</a>
+                        </div>
                         <div class="box-tools pull-right">
                             @can('user.index')
-                                <a class="btn btn-default btn-sm" href="{{ route('user.export.csv') }}"><i class="fa fa-file-excel-o"></i> CSV</a>
-                                <a class="btn btn-default btn-sm" href="{{ route('user.export.print') }}"><i class="fa fa-file-pdf-o"></i> Print / PDF</a>
+                                <a class="btn btn-default btn-sm" href="{{ route('user.export.csv', $filterParams) }}"><i class="fa fa-file-excel-o"></i> CSV</a>
+                                <a class="btn btn-default btn-sm" href="{{ route('user.export.print', $filterParams) }}"><i class="fa fa-file-pdf-o"></i> Print / PDF</a>
                             @endcan
-                            <a class="btn btn-info btn-sm" href="{{ URL::route('user.create') }}"><i class="fa fa-plus-circle"></i> Add New</a>
+                            <a class="btn btn-info btn-sm" href="{{ URL::route('user.create', $createParams) }}"><i class="fa fa-plus-circle"></i> Add New</a>
                         </div>
                     </div>
                     <!-- /.box-header -->

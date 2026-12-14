@@ -95,4 +95,7 @@ return [
     'activity_audit_logs' => 'Activity / Audit Logs',
     'database_backups' => 'Database Backups',
     'two_factor_authentication' => 'Two-factor authentication',
+    'all_users' => 'All Users',
+    'parents_users' => 'Parents',
+    'other_staff' => 'Other Staff',
 ];
