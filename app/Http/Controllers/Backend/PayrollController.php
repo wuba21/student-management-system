@@ -7,11 +7,16 @@ use App\Employee;
 use App\EmployeeSalaryStructure;
 use App\Http\Controllers\Controller;
 use App\Http\Helpers\AppHelper;
+use App\Notifications\PayrollPaidNotification;
 use App\PayrollItem;
 use App\PayrollRun;
 use App\Services\AuditLogger;
+use App\Services\RealtimeNotificationService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Notification;
+use Illuminate\Support\Facades\Schema;
 
 class PayrollController extends Controller
 {
@@ -143,10 +148,18 @@ class PayrollController extends Controller
         return view('backend.payroll.show', compact('run'));
     }
 
-    public function approveRun($id, AuditLogger $auditLogger)
+    public function approveRun($id, AuditLogger $auditLogger, ?RealtimeNotificationService $realtimeNotifications = null)
     {
         $run = PayrollRun::findOrFail($id);
-        DB::transaction(function () use ($run) {
+        $paidDate = now()->toDateString();
+        $pendingItemIds = [];
+
+        DB::transaction(function () use ($run, $paidDate, &$pendingItemIds) {
+            $pendingItemIds = PayrollItem::where('payroll_run_id', $run->id)
+                ->where('payment_status', '!=', 'PAID')
+                ->pluck('id')
+                ->all();
+
             $run->status = 'PAID';
             $run->approved_by = auth()->id();
             $run->approved_at = now();
@@ -154,13 +167,106 @@ class PayrollController extends Controller
 
             PayrollItem::where('payroll_run_id', $run->id)->update([
                 'payment_status' => 'PAID',
-                'paid_at' => now()->toDateString(),
+                'paid_at' => $paidDate,
             ]);
         });
 
-        $auditLogger->record('payroll.run_approved_and_paid', $run);
+        $notificationStats = $this->dispatchPayrollPaidNotifications(
+            $run,
+            $pendingItemIds,
+            $paidDate,
+            $realtimeNotifications ?: app(RealtimeNotificationService::class)
+        );
 
-        return redirect()->route('payroll.run_show', $run->id)->with('success', 'Payroll run approved and marked paid.');
+        $auditLogger->record('payroll.run_approved_and_paid', $run, $notificationStats);
+
+        $message = "Payroll run approved and marked paid. {$notificationStats['emailed']} email notification(s) queued.";
+        if ($notificationStats['missing_email'] > 0) {
+            $message .= " ({$notificationStats['missing_email']} employee(s) have no email address on file.)";
+        }
+
+        return redirect()->route('payroll.run_show', $run->id)->with('success', $message);
+    }
+
+    private function dispatchPayrollPaidNotifications(
+        PayrollRun $run,
+        array $itemIds,
+        string $paidDate,
+        RealtimeNotificationService $realtimeNotifications
+    ): array {
+        if (empty($itemIds)) {
+            return ['emailed' => 0, 'missing_email' => 0, 'failed' => 0];
+        }
+
+        $instituteSettings = Schema::hasTable('app_metas')
+            ? AppHelper::getAppSettings('institute_settings')
+            : [];
+        $schoolName = (string) ($instituteSettings['name'] ?? config('app.name', 'TINISHU METTI HIGH SCHOOL'));
+        $currency = (string) env('CURRENCY_SYMBOL', 'ETB');
+        $period = sprintf('%02d/%04d', (int) $run->payroll_month, (int) $run->payroll_year);
+
+        $items = PayrollItem::with(['employee.user'])
+            ->whereIn('id', $itemIds)
+            ->get();
+
+        $emailed = 0;
+        $missingEmail = 0;
+        $failed = 0;
+
+        foreach ($items as $item) {
+            $employee = $item->employee;
+            $employeeEmail = trim((string) optional($employee)->email);
+            $userEmail = trim((string) optional(optional($employee)->user)->email);
+            $recipientEmail = filter_var($employeeEmail, FILTER_VALIDATE_EMAIL)
+                ? $employeeEmail
+                : (filter_var($userEmail, FILTER_VALIDATE_EMAIL) ? $userEmail : null);
+
+            if ($recipientEmail !== null) {
+                try {
+                    Notification::route('mail', $recipientEmail)->notify(new PayrollPaidNotification([
+                        'school_name' => $schoolName,
+                        'employee_name' => optional($employee)->name ?: 'Staff Member',
+                        'run_title' => $run->title,
+                        'period' => $period,
+                        'paid_at' => (string) ($item->paid_at ?: $paidDate),
+                        'currency' => $currency,
+                        'basic_salary' => $item->basic_salary,
+                        'total_allowances' => $item->total_allowances,
+                        'gross_pay' => $item->gross_pay,
+                        'income_tax' => $item->income_tax,
+                        'pension_deduction' => $item->pension_deduction,
+                        'other_deductions' => $item->other_deductions,
+                        'net_pay' => $item->net_pay,
+                        'payslip_url' => route('payroll.payslip', $item->id),
+                    ]));
+                    $emailed++;
+                } catch (\Throwable $exception) {
+                    $failed++;
+                    Log::warning('Payroll payment email dispatch failed.', [
+                        'payroll_run_id' => $run->id,
+                        'payroll_item_id' => $item->id,
+                        'email' => $recipientEmail,
+                        'exception' => $exception->getMessage(),
+                    ]);
+                }
+            } else {
+                $missingEmail++;
+            }
+
+            if (optional($employee)->user) {
+                $realtimeNotifications->notifyUsers(
+                    $employee->user,
+                    'success',
+                    "Salary paid for {$run->title}: {$currency} " . number_format((float) $item->net_pay, 2) . '.'
+                );
+            }
+        }
+
+        return [
+            'emailed' => $emailed,
+            'missing_email' => $missingEmail,
+            'failed' => $failed,
+        ];
     }
 
     public function payslip($itemId)

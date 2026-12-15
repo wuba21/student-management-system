@@ -12,6 +12,8 @@ use App\Http\Controllers\Backend\PayrollController;
 use App\Http\Controllers\Backend\PublicController;
 use App\Http\Controllers\Backend\TimetableController;
 use App\Http\Helpers\AppHelper;
+use App\Notifications\PayrollPaidNotification;
+use App\Notifications\UserActivity;
 use App\Services\AuditLogger;
 use App\Services\HtmlSanitizer;
 use App\Services\SmsNotificationService;
@@ -22,6 +24,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Schema;
 use Symfony\Component\HttpKernel\Exception\HttpException;
@@ -112,6 +115,7 @@ class EthiopianHighSchoolModulesTest extends TestCase
             $table->unsignedInteger('role_id')->default(AppHelper::USER_TEACHER);
             $table->string('id_card')->nullable();
             $table->string('name');
+            $table->string('email')->nullable();
             $table->unsignedTinyInteger('designation')->default(9);
             $table->string('status', 1)->default('1');
             $table->timestamps();
@@ -446,6 +450,59 @@ class EthiopianHighSchoolModulesTest extends TestCase
         $this->assertSame(490.0, (float) $item->pension_deduction);
         $this->assertSame(1185.0, (float) $item->income_tax);
         $this->assertSame(5325.0, (float) $item->net_pay);
+    }
+
+    public function test_approving_payroll_run_notifies_employee_by_email_and_realtime_alert()
+    {
+        Notification::fake();
+
+        $staffUser = User::create([
+            'name' => 'Abebe Kebede',
+            'username' => 'abebet',
+            'email' => 'abebe.user@school.test',
+            'password' => bcrypt('secret'),
+            'status' => AppHelper::ACTIVE,
+        ]);
+
+        DB::table('employees')->where('id', 1)->update([
+            'user_id' => $staffUser->id,
+            'email' => 'abebe.staff@school.test',
+        ]);
+
+        $controller = app(PayrollController::class);
+        $audit = app(AuditLogger::class);
+
+        $controller->storeStructure(Request::create('/payroll/structures', 'POST', [
+            'employee_id' => 1,
+            'basic_salary' => 7000,
+        ]), $audit);
+
+        $controller->generateRun(Request::create('/payroll/runs', 'POST', [
+            'academic_year_id' => 1,
+            'payroll_month' => 5,
+            'payroll_year' => 2026,
+            'title' => 'Tir 2018 Payroll',
+        ]), $audit);
+
+        $runId = (int) DB::table('payroll_runs')->orderBy('id', 'desc')->value('id');
+        $response = $controller->approveRun($runId, $audit);
+
+        $this->assertSame('PAID', DB::table('payroll_runs')->where('id', $runId)->value('status'));
+        $this->assertStringContainsString('1 email notification(s) queued.', (string) $response->getSession()->get('success'));
+
+        Notification::assertSentOnDemand(
+            PayrollPaidNotification::class,
+            function ($notification, $channels, $notifiable) {
+                $mail = $notification->toMail($notifiable);
+
+                return ($notifiable->routes['mail'] ?? null) === 'abebe.staff@school.test'
+                    && in_array('mail', $channels, true)
+                    && str_contains($mail->subject, '5,325.00')
+                    && str_contains($mail->subject, 'Tir 2018 Payroll');
+            }
+        );
+
+        Notification::assertSentTo($staffUser, UserActivity::class);
     }
 
     public function test_transfer_clearance_checks_unpaid_fees_and_unreturned_books()
