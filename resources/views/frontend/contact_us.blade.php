@@ -62,18 +62,18 @@
 						<address>
 							<p>
 								<strong class="fs-18">@lang('site.address'):</strong>
-								<br/>{{$address->meta_value}}</p>
+								<br/>{{ optional($address)->meta_value ?? '' }}</p>
 							<p>
 								<strong class="fs-18">@lang('site.phone_no'):</strong>
 								<br/>
-								<a href="tel:{{$phone->meta_value}}">{{$phone->meta_value}}</a>
+								<a href="tel:{{ optional($phone)->meta_value ?? '' }}">{{ optional($phone)->meta_value ?? '' }}</a>
 
 							</p>
 							<p>
 								<strong class="fs-18">@lang('site.email'):</strong>
 								<br/>
-								<a href="mailto:{{$email->meta_value}}" class="email">
-									<span class="">{{$email->meta_value}}</span>
+								<a href="mailto:{{ optional($email)->meta_value ?? '' }}" class="email">
+									<span class="">{{ optional($email)->meta_value ?? '' }}</span>
 								</a>
 							</p>
 						</address>
@@ -91,15 +91,17 @@
 			crossorigin=""></script>
 	<script>
         @php
-		 $latLong = explode(',',$latlong->meta_value);
+		 $latLong = explode(',', (string) optional($latlong)->meta_value);
+		 $mapLat = is_numeric(trim($latLong[0] ?? '')) ? trim($latLong[0]) : '7.1930';
+		 $mapLng = is_numeric(trim($latLong[1] ?? '')) ? trim($latLong[1]) : '35.5880';
         @endphp
-        var map = L.map('map').setView([@if(isset($latLong[0])) {{$latLong[0]}} @else 23.7340076 @endif, @if(isset($latLong[1])) {{$latLong[1]}} @else 90.3841824 @endif], 19);
+        var map = L.map('map').setView([{{ $mapLat }}, {{ $mapLng }}], 19);
         L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
             attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
         }).addTo(map);
 
-        var contentString = '<b>{{$siteInfo["name"]}}</b><br><span>{{$address->meta_value}}</span>';
-        L.marker([@if(isset($latLong[0])) {{$latLong[0]}} @else 23.7340076 @endif, @if(isset($latLong[1])) {{$latLong[1]}} @else 90.3841824 @endif]).addTo(map)
+        var contentString = '<b>' + @json($siteInfo['name'] ?? config('app.name')) + '</b><br><span>' + @json(optional($address)->meta_value ?? '') + '</span>';
+        L.marker([{{ $mapLat }}, {{ $mapLng }}]).addTo(map)
             .bindPopup(contentString)
             .openPopup();
 	</script>
