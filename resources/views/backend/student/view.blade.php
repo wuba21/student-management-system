@@ -108,18 +108,21 @@
     <!-- ./Section header -->
     <!-- Main content -->
     <section class="content">
+        @php
+            $printSettings = $appSettings ?? AppHelper::getAppSettings(null, true);
+        @endphp
         <div class="print-profile-header">
             <div>
-                <img src="{{ AppHelper::instituteAsset('logo', 'images/logo-md.png', $appSettings) }}" alt="School Logo">
+                <img src="{{ AppHelper::instituteAsset('logo', 'images/logo-md.png', $printSettings) }}" alt="School Logo">
             </div>
             <div class="school-meta">
-                <strong style="font-size: 14px;">{{ $appSettings['institute_settings']['name'] ?? config('app.name') }}</strong><br>
-                @if(!empty($appSettings['institute_settings']['address']))
-                    <span>{{ $appSettings['institute_settings']['address'] }}</span><br>
+                <strong style="font-size: 14px;">{{ $printSettings['institute_settings']['name'] ?? config('app.name') }}</strong><br>
+                @if(!empty($printSettings['institute_settings']['address']))
+                    <span>{{ $printSettings['institute_settings']['address'] }}</span><br>
                 @endif
                 <span>
-                    @if(!empty($appSettings['institute_settings']['phone_no']))Tel: {{ $appSettings['institute_settings']['phone_no'] }}@endif
-                    @if(!empty($appSettings['institute_settings']['email'])) | {{ $appSettings['institute_settings']['email'] }}@endif
+                    @if(!empty($printSettings['institute_settings']['phone_no']))Tel: {{ $printSettings['institute_settings']['phone_no'] }}@endif
+                    @if(!empty($printSettings['institute_settings']['email'])) | {{ $printSettings['institute_settings']['email'] }}@endif
                 </span><br>
                 <strong>Student Academic Profile</strong> &middot; Printed: {{ now()->format('d/m/Y') }}
             </div>
