@@ -905,4 +905,34 @@ class AppHelper
         }
     }
 
+    /**
+     * Load optional operational profile details (fees, library issues, linked parents) for Student Profile views.
+     */
+    public static function studentProfileExtras(\App\Registration $registration): array
+    {
+        $studentId = (int) $registration->student_id;
+
+        $feeInvoices = Schema::hasTable('student_fee_invoices')
+            ? \App\StudentFeeInvoice::where('student_id', $studentId)
+                ->orderBy('id', 'desc')
+                ->limit(25)
+                ->get()
+            : collect();
+
+        $bookIssues = Schema::hasTable('book_issues') && Schema::hasTable('books')
+            ? \App\BookIssue::with('book')
+                ->where('borrower_type', 'STUDENT')
+                ->where('student_id', $studentId)
+                ->orderBy('id', 'desc')
+                ->limit(25)
+                ->get()
+            : collect();
+
+        $linkedParents = ($registration->student && Schema::hasTable('parent_student') && Schema::hasTable('users'))
+            ? $registration->student->parents()->get(['users.id', 'users.name', 'users.username', 'users.email', 'users.phone_no'])
+            : collect();
+
+        return compact('feeInvoices', 'bookIssues', 'linkedParents');
+    }
+
 }

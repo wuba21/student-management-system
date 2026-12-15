@@ -477,7 +477,10 @@ class StudentController extends Controller
                 }
         }
 
-        return view('backend.student.view', compact('student', 'username'));
+        return view('backend.student.view', array_merge(
+            compact('student', 'username'),
+            AppHelper::studentProfileExtras($student)
+        ));
 
 
     }

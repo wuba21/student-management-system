@@ -21,9 +21,14 @@
     transform: translate(0, 0) !important;
   }
   .main-footer {
-    bottom: 0;
-    position: fixed;
+    position: static !important;
+    bottom: auto !important;
     width: 100%;
+    margin-top: 16px;
+    padding: 8px 0 0 0 !important;
+    border-top: 1px solid #ddd;
+    page-break-inside: avoid;
+    display: block !important;
   }
   .fixed .content-wrapper,
   .fixed .right-side {
@@ -45,9 +50,6 @@
   .table-responsive > .table tr th,
   .table-responsive > .table tr td {
     white-space: normal !important;
-  }
-  .main-footer {
-    display: flex;
   }
 
   body {
