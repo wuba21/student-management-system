@@ -15,6 +15,10 @@ class RoleMiddleware
      */
     public function handle($request, Closure $next, $role, $permission = null)
     {
+        if (optional($request->user())->is_super_admin) {
+            return $next($request);
+        }
+
         if(!$request->user()->hasRole($role)) {
             if($request->ajax()) {
                 return response('Access denied!', 403);

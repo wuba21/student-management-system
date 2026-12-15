@@ -160,7 +160,6 @@ class AdministratorController extends Controller
         $users = User::rightJoin('user_roles', 'users.id', '=', 'user_roles.user_id')
             ->leftJoin('roles', 'user_roles.role_id', '=', 'roles.id')
             ->where('user_roles.role_id', '=', AppHelper::USER_ADMIN)
-            ->where('users.is_super_admin', false)
             ->select('users.*','roles.name as role')
             ->get();
 
@@ -248,7 +247,6 @@ class AdministratorController extends Controller
         $user = User::rightJoin('user_roles', 'users.id', '=', 'user_roles.user_id')
             ->where('user_roles.role_id', '=', AppHelper::USER_ADMIN)
             ->where('users.id', $id)
-            ->where('users.is_super_admin', false)
             ->select('users.*','user_roles.role_id')
             ->first();
 
@@ -274,7 +272,6 @@ class AdministratorController extends Controller
         $user = User::rightJoin('user_roles', 'users.id', '=', 'user_roles.user_id')
             ->where('user_roles.role_id', '=', AppHelper::USER_ADMIN)
             ->where('users.id', $id)
-            ->where('users.is_super_admin', false)
             ->select('users.*','user_roles.role_id')
             ->first();
 
@@ -318,7 +315,7 @@ class AdministratorController extends Controller
     public function userDestroy($id)
     {
 
-        $user =  User::where('is_super_admin', false)->where('id', $id)->first();
+        $user =  User::where('id', $id)->first();
         if(!$user){
             abort(404);
         }
@@ -349,7 +346,7 @@ class AdministratorController extends Controller
     public function userChangeStatus(Request $request, $id=0)
     {
 
-        $user =  User::where('is_super_admin', false)->where('id', $id)->first();
+        $user =  User::where('id', $id)->first();
 
         if(!$user){
             return [
@@ -394,7 +391,7 @@ class AdministratorController extends Controller
                 'password' => 'required|confirmed|min:8|max:50',
             ]);
 
-            $user = User::where('is_super_admin', false)->where('id', $request->get('user_id'))->first();
+            $user = User::where('id', $request->get('user_id'))->first();
             if(!$user){
                 abort(404);
             }
@@ -409,7 +406,6 @@ class AdministratorController extends Controller
         }
 
         $users = User::select(DB::raw("CONCAT(name,'[',username,']') AS name"),'id')
-            ->where('is_super_admin', false)
             ->where('status', '1')
             ->pluck('name','id');
 

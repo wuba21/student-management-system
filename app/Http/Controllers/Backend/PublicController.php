@@ -22,13 +22,24 @@ class PublicController extends Controller
 
     public function studentProfile(Request $request) {
 
+        $isSuperAdmin = (bool) optional(auth()->user())->is_super_admin;
+
         // sanity check
-        if(session('user_role_id',0) != AppHelper::USER_STUDENT){
+        if(!$isSuperAdmin && session('user_role_id',0) != AppHelper::USER_STUDENT){
             abort(401);
         }
 
-        $studentInfo = auth()->user()->student;
+        $studentId = (int) $request->query('student_id', 0);
+        $studentInfo = ($isSuperAdmin && $studentId > 0)
+            ? Student::find($studentId)
+            : auth()->user()->student;
         if(!$studentInfo){
+            if ($isSuperAdmin) {
+                return redirect()->route('student.index')->with(
+                    'info',
+                    'Select a student from the Student List to view their profile.'
+                );
+            }
             return redirect()->route('user.dashboard')->with(
                 'warning',
                 'This Student login is not linked to a student record. Please contact a school administrator.'
@@ -43,6 +54,12 @@ class PublicController extends Controller
             ->with('acYear')
             ->first();
         if(!$student){
+            if ($isSuperAdmin) {
+                return redirect()->route('student.index')->with(
+                    'info',
+                    'No active registration found for the requested student.'
+                );
+            }
             return redirect()->route('user.dashboard')->with(
                 'warning',
                 'No current student registration is linked to this account. Please contact a school administrator.'
@@ -89,6 +106,10 @@ class PublicController extends Controller
 
         if (!$registration) {
             abort(404);
+        }
+
+        if (optional(auth()->user())->is_super_admin) {
+            return $registration;
         }
 
         if ((int) session('user_role_id', 0) !== AppHelper::USER_STUDENT) {

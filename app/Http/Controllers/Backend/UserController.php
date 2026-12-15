@@ -438,6 +438,34 @@ class UserController extends Controller
     }
 
 
+    private function canManageAdminRole(): bool
+    {
+        return (bool) optional(auth()->user())->is_super_admin;
+    }
+
+    private function assignableRoles()
+    {
+        $query = Role::query();
+        if (!$this->canManageAdminRole()) {
+            $query->where('id', '<>', AppHelper::USER_ADMIN);
+        }
+
+        return $query->pluck('name', 'id');
+    }
+
+    private function findManageableUserWithRole($id)
+    {
+        $query = User::rightJoin('user_roles', 'users.id', '=', 'user_roles.user_id')
+            ->where('users.id', $id)
+            ->select('users.*', 'user_roles.role_id');
+
+        if (!$this->canManageAdminRole()) {
+            $query->where('user_roles.role_id', '<>', AppHelper::USER_ADMIN);
+        }
+
+        return $query->first();
+    }
+
     /**
      * Display a listing of the resource.
      *
@@ -471,7 +499,7 @@ class UserController extends Controller
      */
     public function create(Request $request)
     {
-        $roles = Role::where('id', '<>', AppHelper::USER_ADMIN)->pluck('name', 'id');
+        $roles = $this->assignableRoles();
         $user = null;
         $requestedRole = (int) $request->query('role', 0);
         $role = ($requestedRole > AppHelper::USER_ADMIN && isset($roles[$requestedRole])) ? $requestedRole : null;
@@ -504,7 +532,7 @@ class UserController extends Controller
 
         $data = $request->all();
 
-        if($data['role_id'] == AppHelper::USER_ADMIN){
+        if($data['role_id'] == AppHelper::USER_ADMIN && !$this->canManageAdminRole()){
             return redirect()->route('user.create')->with("error",'Do not mess with the system!!!');
 
         }
@@ -584,19 +612,14 @@ class UserController extends Controller
      */
     public function edit($id)
     {
-
-        $user = User::rightJoin('user_roles', 'users.id', '=', 'user_roles.user_id')
-            ->where('user_roles.role_id', '<>', AppHelper::USER_ADMIN)
-            ->where('users.id', $id)
-            ->select('users.*','user_roles.role_id')
-            ->first();
+        $user = $this->findManageableUserWithRole($id);
 
         if(!$user){
             abort(404);
         }
 
 
-        $roles = Role::where('id', '<>', AppHelper::USER_ADMIN)->pluck('name', 'id');
+        $roles = $this->assignableRoles();
         $role = $user->role_id;
 
         return view('backend.user.add', compact('user','roles','role'));
@@ -613,11 +636,7 @@ class UserController extends Controller
      */
     public function update(Request $request, $id)
     {
-        $user = User::rightJoin('user_roles', 'users.id', '=', 'user_roles.user_id')
-            ->where('user_roles.role_id', '<>', AppHelper::USER_ADMIN)
-            ->where('users.id', $id)
-            ->select('users.*','user_roles.role_id')
-            ->first();
+        $user = $this->findManageableUserWithRole($id);
 
         if(!$user){
             abort(404);
@@ -631,7 +650,7 @@ class UserController extends Controller
 
         ]);
 
-        if($request->get('role_id') == AppHelper::USER_ADMIN){
+        if($request->get('role_id') == AppHelper::USER_ADMIN && !$this->canManageAdminRole()){
             return redirect()->route('user.index')->with("error",'Do not mess with the system!!!');
 
         }
@@ -687,7 +706,7 @@ class UserController extends Controller
         }
 
          $userRole = UserRole::where('user_id', $user->id)->first();
-         if($userRole && $userRole->role_id == AppHelper::USER_ADMIN){
+         if($userRole && $userRole->role_id == AppHelper::USER_ADMIN && !$this->canManageAdminRole()){
              return redirect()->route('user.index')->with('error', 'Don not mess with the system');
 
          }
@@ -760,7 +779,7 @@ class UserController extends Controller
 
         $userRole = UserRole::where('user_id', $user->id)->first();
 
-        if($userRole && $userRole->role_id == AppHelper::USER_ADMIN){
+        if($userRole && $userRole->role_id == AppHelper::USER_ADMIN && !$this->canManageAdminRole()){
             return [
                 'success' => false,
                 'message' => 'Don not mess with the system!'
@@ -798,7 +817,7 @@ class UserController extends Controller
 
         $userRole = UserRole::where('user_id', $user->id)->first();
 
-        if($userRole && $userRole->role_id == AppHelper::USER_ADMIN){
+        if($userRole && $userRole->role_id == AppHelper::USER_ADMIN && !$this->canManageAdminRole()){
             return redirect()->route('user.index')->with('error', 'Don not mess with the system.');
 
         }

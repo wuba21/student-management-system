@@ -17,7 +17,7 @@
                     <select name="student_id" class="form-control" onchange="this.form.submit()">
                         @foreach($children as $child)
                             <option value="{{ $child->id }}" {{ $selectedChild && $selectedChild->id === $child->id ? 'selected' : '' }}>
-                                {{ $child->name }} ({{ $child->pivot->relationship }})
+                                {{ $child->name }}{{ optional($child->pivot)->relationship ? ' (' . $child->pivot->relationship . ')' : '' }}
                             </option>
                         @endforeach
                     </select>

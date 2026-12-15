@@ -78,9 +78,13 @@ class ParentPortalController extends Controller
     public function myChildren(Request $request)
     {
         $user = auth()->user();
-        abort_unless((int) session('user_role_id', 0) === AppHelper::USER_PARENTS, 403);
+        $isSuperAdmin = (bool) optional($user)->is_super_admin;
+        abort_unless($isSuperAdmin || (int) session('user_role_id', 0) === AppHelper::USER_PARENTS, 403);
 
         $children = $user->parentStudents()->orderBy('students.name')->get();
+        if ($isSuperAdmin && $children->isEmpty()) {
+            $children = Student::orderBy('name')->get();
+        }
         if ($children->isEmpty()) {
             return view('backend.parents.portal', [
                 'children' => $children,
