@@ -91,7 +91,12 @@
                                     <td>{{ $info->regi_no }}</td>
                                     <td>{{ $info->roll_no }}</td>
                                     <td>{{ $info->card_no }}</td>
-                                    <td>{{ $info->student->name }}</td>
+                                    <td>
+                                        {{ $info->student->name }}
+                                        @if($info->class || $info->section)
+                                            <br><small class="text-muted">{{ optional($info->class)->name }}{{ $info->section ? ' - ' . $info->section->name : '' }}</small>
+                                        @endif
+                                    </td>
                                     <td>{{ $info->student->phone_no }}</td>
                                     <td>{{ $info->student->email }}</td>
                                     <td>

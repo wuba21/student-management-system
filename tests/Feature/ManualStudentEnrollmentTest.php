@@ -227,5 +227,14 @@ class ManualStudentEnrollmentTest extends TestCase
         $this->assertSame('LEGACY', DB::table('registrations')->value('entry_type'));
         $this->assertSame(2, (int) DB::table('students')->value('admission_academic_year_id'));
         $this->assertSame(1, DB::table('student_subjects')->count());
+
+        Cache::forever('app_settings', ['academic_year' => 2]);
+
+        $indexDefault = app(StudentController::class)->index(Request::create('/student', 'GET'));
+        $this->assertCount(1, $indexDefault->getData()['students']);
+
+        $indexFiltered = app(StudentController::class)->index(Request::create('/student', 'GET', ['class' => 92]));
+        $this->assertCount(1, $indexFiltered->getData()['students']);
+        $this->assertArrayHasKey(1, $indexFiltered->getData()['sections']->toArray());
     }
 }

@@ -68,23 +68,29 @@ class OperationalExportController extends Controller
         abort_unless(auth()->user()->can('student.index'), 403);
 
         $filters = $this->studentFilters($request);
-        if (!$filters['class']) {
-            return [];
-        }
 
         $academicYear = $filters['academic_year'];
         if (AppHelper::getInstituteCategory() !== 'college') {
             $settings = AppHelper::getAppSettings();
             if (!isset($settings['academic_year']) || (int) $settings['academic_year'] < 1) {
-                abort(422, 'The academic year has not been configured.');
+                if ($filters['class']) {
+                    abort(422, 'The academic year has not been configured.');
+                }
+
+                return [];
             }
             $academicYear = $settings['academic_year'];
         }
 
-        return Registration::where('class_id', $filters['class'])
-            ->where('academic_year_id', $academicYear)
+        return Registration::when($filters['class'], function ($query) use ($filters) {
+                $query->where('class_id', $filters['class']);
+            })
+            ->when($academicYear, function ($query) use ($academicYear) {
+                $query->where('academic_year_id', $academicYear);
+            })
             ->where('status', $filters['status'])
             ->section($filters['section'])
+            ->whereHas('student')
             ->with('student')
             ->orderBy('student_id', 'asc')
             ->get()

@@ -43,6 +43,10 @@ export default class Academic {
 
         $('select[name="class_id"]').on('change', function () {
             let class_id = $(this).val();
+            if ($('#student_list_filter').length) {
+                applyStudentListFilter(true);
+                return;
+            }
             Academic.getSection(class_id);
 
         });
@@ -86,35 +90,47 @@ export default class Academic {
             loadSubjects(class_id);
         });
 
-        $('#student_list_filter').on('change', function () {
+        function applyStudentListFilter(resetSection) {
+            if (!$('#student_list_filter').length) {
+                return;
+            }
             let class_id = $('select[name="class_id"]').val();
-            let section_id = $(this).val();
+            let section_id = resetSection ? '' : $('#student_list_filter').val();
             let status = $('select[name="status"]').val();
-            let urlLastPart = '';
+            let params = new URLSearchParams();
+
             if (institute_category == 'college') {
                 let ac_year = $('select[name="academic_year"]').val();
                 if (!ac_year) {
                     toastr.error('Select academic year!');
                     return false;
                 }
-
-                urlLastPart = "&academic_year=" + ac_year;
+                params.set('academic_year', ac_year);
             }
-            urlLastPart += "&status="+status;
-
+            if (class_id) {
+                params.set('class', class_id);
+            }
             if (class_id && section_id) {
-                let getUrl = window.location.href.split('?')[0] + "?class=" + class_id + "&section=" + section_id + urlLastPart;
-                window.location = getUrl;
-
+                params.set('section', section_id);
+            }
+            if (status !== undefined && status !== null && status !== '') {
+                params.set('status', status);
             }
 
+            let baseUrl = window.location.href.split('?')[0];
+            let qs = params.toString();
+            window.location = qs ? (baseUrl + '?' + qs) : baseUrl;
+        }
+
+        $('#student_list_filter').on('change', function () {
+            applyStudentListFilter(false);
         });
         $('select[name="academic_year"]').on('change', function () {
-            $('#student_list_filter').trigger('change');
+            applyStudentListFilter(false);
         });
 
         $('select[name="status"]').on('change', function () {
-            $('#student_list_filter').trigger('change');
+            applyStudentListFilter(false);
         });
 
         $('#checkStudentCapacity').on('change', function () {

@@ -39,54 +39,49 @@ class StudentController extends Controller
             $academic_years = AcademicYear::where('status', '1')->orderBy('id', 'desc')->pluck('title', 'id');
         }
 
-        $iclass = null;
-        $students = [];
+        $class_id = (int) $request->query->get('class', 0);
+        $section_id = (int) $request->query->get('section', 0);
+        $acYear = (int) $request->query->get('academic_year', 0);
+        $status = (string) $request->query->get('status', '1');
+
+        $iclass = $class_id ?: null;
+        $students = collect();
         $sections = [];
-        $status = '1';
 
-        // get query parameter for filter the fetch
-        $class_id = $request->query->get('class',0);
-        $section_id = $request->query->get('section',0);
-        $acYear = $request->query->get('academic_year',0);
-        $status = $request->query->get('status','1');
-
-
-        $classInfo = null;
-        $sectionInfo = null;
-        if($class_id){
-
-            if(AppHelper::getInstituteCategory() != 'college') {
-                // now check is academic year set or not
-                $settings = AppHelper::getAppSettings();
-                if(!isset($settings['academic_year']) || (int)($settings['academic_year']) < 1){
+        if (AppHelper::getInstituteCategory() != 'college') {
+            $settings = AppHelper::getAppSettings();
+            if (!isset($settings['academic_year']) || (int) $settings['academic_year'] < 1) {
+                if ($class_id) {
                     return redirect()->route('student.index')
-                        ->with("error",'Academic year not set yet! Please go to settings and set it.')
+                        ->with("error", 'Academic year not set yet! Please go to settings and set it.')
                         ->withInput();
                 }
-                $acYear = $settings['academic_year'];
+                $acYear = 0;
+            } else {
+                $acYear = (int) $settings['academic_year'];
             }
+        }
 
-
-            //get student
-            $students = Registration::where('class_id', $class_id)
-                ->where('academic_year_id', $acYear)
-                ->where('status', $status)
+        if ($acYear || AppHelper::getInstituteCategory() == 'college') {
+            $students = Registration::with(['student', 'class', 'section'])
+                ->when($acYear, function ($query) use ($acYear) {
+                    $query->where('academic_year_id', $acYear);
+                })
+                ->when($class_id, function ($query) use ($class_id) {
+                    $query->where('class_id', $class_id);
+                })
                 ->section($section_id)
-                ->with('student')
-                ->orderBy('student_id','asc')
+                ->where('status', $status)
+                ->whereHas('student')
+                ->orderBy('student_id', 'asc')
                 ->get();
+        }
 
-            //if section is mention then full this class section list
-            if($section_id){
-                $sections = Section::where('status', AppHelper::ACTIVE)
-                    ->where('class_id', $class_id)
-                    ->orderBy('name','asc')
-                    ->pluck('name', 'id');
-
-            }
-
-            $iclass = $class_id;
-
+        if ($class_id) {
+            $sections = Section::where('status', AppHelper::ACTIVE)
+                ->where('class_id', $class_id)
+                ->orderBy('name', 'asc')
+                ->pluck('name', 'id');
         }
 
         return view('backend.student.list', compact('students', 'classes', 'iclass', 'sections',
