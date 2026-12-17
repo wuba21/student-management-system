@@ -35,10 +35,7 @@
             cursor: pointer;
         }
         #studentListTable .attendance-row-check {
-            display: inline-flex;
-            align-items: center;
-            margin: 0;
-            padding: 0;
+            color: #999;
         }
     </style>
 @endsection
@@ -176,9 +173,8 @@
                                                 {{$student->roll_no}}
                                             </td>
                                             <td>
-                                                <div class="checkbox icheck attendance-row-check">
-                                                    <input type="checkbox" name="present[{{$student->id}}]">
-                                                </div>
+                                                <input type="hidden" class="attendance-present-hidden" data-name="present[{{$student->id}}]" value="1">
+                                                <span class="attendance-row-check">&mdash;</span>
                                             </td>
                                         </tr>
                                         @endforeach
@@ -213,12 +209,27 @@
         window.attendanceUrl = '{{route('student_attendance.index')}}';
         $(document).ready(function () {
             Academic.attendanceInit();
-            $('#presentHeaderToggle').on('ifChecked ifUnchecked', function (event) {
-                var targetState = event.type === 'ifChecked' ? 'check' : 'uncheck';
-                var $toggleAll = $('#toggleCheckboxes');
-                if ($toggleAll.prop('checked') !== (targetState === 'check')) {
-                    $toggleAll.iCheck(targetState);
+            var syncingAttendanceHeader = false;
+            function syncAttendancePresentState(isChecked) {
+                $('.attendance-present-hidden').each(function () {
+                    if (isChecked) {
+                        $(this).attr('name', $(this).data('name'));
+                    } else {
+                        $(this).removeAttr('name');
+                    }
+                });
+            }
+            $('#presentHeaderToggle, #toggleCheckboxes').on('ifChecked ifUnchecked', function (event) {
+                if (syncingAttendanceHeader) {
+                    return;
                 }
+                syncingAttendanceHeader = true;
+                var isChecked = event.type === 'ifChecked';
+                var action = isChecked ? 'check' : 'uncheck';
+                var otherId = this.id === 'presentHeaderToggle' ? '#toggleCheckboxes' : '#presentHeaderToggle';
+                $(otherId).iCheck(action);
+                syncAttendancePresentState(isChecked);
+                syncingAttendanceHeader = false;
             });
         });
     </script>
