@@ -64,6 +64,28 @@ class StudentAttendanceCreateTest extends TestCase
             $table->softDeletes();
         });
 
+        $schema->create('permissions', function (Blueprint $table) {
+            $table->increments('id');
+            $table->string('slug')->unique();
+            $table->string('name');
+            $table->string('group')->default('Academic');
+            $table->timestamps();
+        });
+
+        $schema->create('roles_permissions', function (Blueprint $table) {
+            $table->unsignedInteger('role_id');
+            $table->unsignedInteger('permission_id');
+            $table->timestamps();
+            $table->softDeletes();
+        });
+
+        $schema->create('users_permissions', function (Blueprint $table) {
+            $table->unsignedInteger('user_id');
+            $table->unsignedInteger('permission_id');
+            $table->timestamps();
+            $table->softDeletes();
+        });
+
         $schema->create('user_roles', function (Blueprint $table) {
             $table->increments('id');
             $table->unsignedInteger('user_id');
@@ -218,5 +240,15 @@ class StudentAttendanceCreateTest extends TestCase
             'registrationIds' => [1],
         ]));
         $this->assertSame('0', (string) StudentAttendance::orderBy('id', 'desc')->first()->getAttributes()['present']);
+
+        $listResponse = $controller->index(Request::create('/student-attendance', 'GET', [
+            'class' => 2,
+            'section' => 2,
+            'attendance_date' => '18/12/2026',
+            'academic_year' => 4,
+        ]));
+        $listHtml = $listResponse->render();
+        $this->assertStringContainsString('Selamawit Tadesse Bekele', $listHtml);
+        $this->assertStringContainsString('Edit Sheet', $listHtml);
     }
 }

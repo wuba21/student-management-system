@@ -14,7 +14,10 @@ class Employee extends Model
     use SoftDeletes;
     use UserstampsTrait;
 
-    protected $dates = ['joining_date','leave_date'];
+    protected $casts = [
+        'joining_date' => 'date',
+        'leave_date' => 'date',
+    ];
 
 
     /**

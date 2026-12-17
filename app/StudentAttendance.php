@@ -33,7 +33,10 @@ class StudentAttendance extends Model
     ];
 
 
-    protected $dates = ['attendance_date','in_time','out_time'];
+    protected $casts = [
+        'in_time' => 'datetime',
+        'out_time' => 'datetime',
+    ];
 
 
     public function student()

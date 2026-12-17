@@ -29,7 +29,9 @@ class Leave extends Model
         'status',
     ];
 
-    protected $dates = ['leave_date'];
+    protected $casts = [
+        'leave_date' => 'date',
+    ];
 
 
     public function getLeaveTypeAttribute($value)

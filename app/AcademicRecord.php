@@ -16,7 +16,9 @@ class AcademicRecord extends Model
         'recorded_by',
     ];
 
-    protected $dates = ['published_at'];
+    protected $casts = [
+        'published_at' => 'datetime',
+    ];
 
     public function registration()
     {

@@ -11,8 +11,8 @@ class Event extends Model
     use SoftDeletes;
     use UserstampsTrait;
 
-    protected $dates = [
-        'event_time'
+    protected $casts = [
+        'event_time' => 'datetime',
     ];
 
 
