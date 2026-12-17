@@ -118,7 +118,7 @@ class HomeController extends Controller
     public function teacherProfile()
     {
 
-        $profiles = TeacherProfile::paginate(env('MAX_RECORD_PER_PAGE_FRONT',10));
+        $profiles = TeacherProfile::paginate((int) config('app.max_record_per_page_front', 10));
 
         return view('frontend.teacher', compact('profiles'));
 
@@ -130,7 +130,7 @@ class HomeController extends Controller
     public function event()
     {
 
-        $events = Event::paginate(env('MAX_RECORD_PER_PAGE_FRONT',10));
+        $events = Event::paginate((int) config('app.max_record_per_page_front', 10));
 
         return view('frontend.event', compact('events'));
 
@@ -155,7 +155,7 @@ class HomeController extends Controller
     public function gallery()
     {
         //for get request
-        $images = SiteMeta::where('meta_key','gallery')->paginate(env('MAX_RECORD_PER_PAGE_FRONT',10));
+        $images = SiteMeta::where('meta_key','gallery')->paginate((int) config('app.max_record_per_page_front', 10));
         return view('frontend.gallery', compact('images'));
 
     }
@@ -186,16 +186,16 @@ class HomeController extends Controller
             //now send mail
             $data = [
                 'from' =>  $request->get('email'),
-                'to'  => env('MAIL_RECEIVER','wubante92@gmail.com'),
-                'subject' => "[".$request->get('name')."]".$request->get('subject'),
-                'body' => $request->get('message')
+                'name' => $request->get('name'),
+                'to'  => config('app.mail_receiver', 'wubante92@gmail.com'),
+                'subject' => "[".$request->get('name')."] ".$request->get('subject', 'Contact Message'),
+                'body' => (string) $request->get('message')
             ];
 
-          Mail::send(array(), array(), function ($message) use ($data) {
+            Mail::raw($data['body'], function ($message) use ($data) {
                 $message->to($data['to'])
-                ->subject($data['subject'])
-                ->from($data['from'])
-                ->setBody($data['body']);
+                    ->replyTo($data['from'], $data['name'])
+                    ->subject($data['subject']);
             });
 
             $response = [

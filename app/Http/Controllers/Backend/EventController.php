@@ -12,7 +12,7 @@ class EventController extends Controller
 {
     public function index()
     {
-        $events = Event::paginate(env('MAX_RECORD_PER_PAGE',25));
+        $events = Event::paginate((int) config('app.max_record_per_page', 25));
         return view('backend.site.event.list', compact('events'));
     }
 

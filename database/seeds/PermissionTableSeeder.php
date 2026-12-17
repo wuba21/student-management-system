@@ -1104,6 +1104,8 @@ class PermissionTableSeeder extends Seeder
                     'assignments.grade',
                     'assignments.download',
                     'assignments.destroy',
+                    'marks.edit',
+                    'marks.update',
                     'announcements.index',
                     'announcements.store',
                 ],

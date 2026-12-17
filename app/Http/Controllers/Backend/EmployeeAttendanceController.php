@@ -149,7 +149,7 @@ class EmployeeAttendanceController extends Controller
         });
 
 
-        $dateTimeNow = Carbon::now(env('APP_TIMEZONE', 'Asia/Dhaka'));
+        $dateTimeNow = Carbon::now(config('app.timezone', 'Africa/Addis_Ababa'));
         $attendances = [];
         $absentIds = [];
         $parseError = false;

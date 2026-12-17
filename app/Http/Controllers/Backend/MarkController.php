@@ -270,7 +270,7 @@ class MarkController extends Controller
                 ->where('status', AppHelper::ACTIVE)
                 ->select( 'regi_no', 'roll_no', 'id','student_id')
                 ->orderBy('roll_no','asc')
-                ->take(env('PER_PAGE_MARKS_ENTRY',25))
+                ->take((int) config('app.per_page_marks_entry', 25))
                 ->get();
 
             if(!$students->count()) {
@@ -400,7 +400,7 @@ class MarkController extends Controller
 
         $distributedMarks = $request->get('marks_type');
         $absent = $request->get('absent');
-        $timeStampNow = Carbon::now(env('APP_TIMEZONE', 'Asia/Dhaka'));
+        $timeStampNow = Carbon::now(config('app.timezone', 'Africa/Addis_Ababa'));
         $userId = auth()->user()->id;
 
         $marksData = [];
@@ -1151,7 +1151,7 @@ class MarkController extends Controller
                         $finalGrade = $this->findGradeFromPoint($finalPoint, $gradingRules);
                     }
 
-                    $timeStampNow = Carbon::now(env('APP_TIMEZONE', 'Asia/Dhaka'));
+                    $timeStampNow = Carbon::now(config('app.timezone', 'Africa/Addis_Ababa'));
                     $resultInsertData[] = [
                         'academic_year_id' => $acYear,
                         'class_id' => $class_id,

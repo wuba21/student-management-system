@@ -316,7 +316,7 @@ class SiteController extends Controller
 
 
         //for get request
-        $images = SiteMeta::where('meta_key','gallery')->paginate(env('MAX_RECORD_PER_PAGE',25));
+        $images = SiteMeta::where('meta_key','gallery')->paginate((int) config('app.max_record_per_page', 25));
 
         return view('backend.site.gallery.content', compact('images'));
     }
@@ -449,7 +449,7 @@ class SiteController extends Controller
 
         //for get request
         //for get request
-        $faqs = SiteMeta::where('meta_key','faq')->paginate(env('MAX_RECORD_PER_PAGE',25));
+        $faqs = SiteMeta::where('meta_key','faq')->paginate((int) config('app.max_record_per_page', 25));
         return view('backend.site.faq', compact('faqs'));
     }
 

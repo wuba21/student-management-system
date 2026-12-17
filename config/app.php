@@ -71,6 +71,15 @@ return [
     */
 
     'timezone' => env('APP_TIMEZONE', 'Africa/Addis_Ababa'),
+    'currency_symbol' => env('CURRENCY_SYMBOL', 'ETB'),
+    'institute_category' => env('INSTITUTE_CATEGORY', 'school'),
+    'house_list' => env('HOUSE_LIST', ''),
+    'max_record_per_page' => (int) env('MAX_RECORD_PER_PAGE', 25),
+    'max_record_per_page_front' => (int) env('MAX_RECORD_PER_PAGE_FRONT', 10),
+    'per_page_marks_entry' => (int) env('PER_PAGE_MARKS_ENTRY', 25),
+    'dashboard_student_count_default_academic_year' => env('DASHBOARD_STUDENT_COUNT_DEFAULT_ACADEMIC_YEAR', date('Y')),
+    'mail_receiver' => env('MAIL_RECEIVER', 'wubante92@gmail.com'),
+    'trusted_proxies' => env('TRUSTED_PROXIES'),
 
     /*
     |--------------------------------------------------------------------------

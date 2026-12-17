@@ -3,11 +3,14 @@
 namespace App\Http\Controllers\Backend;
 
 use App\AcademicYear;
+use App\Announcement;
+use App\Assignment;
 use App\Employee;
 use App\IClass;
 use App\Permission;
 use App\Registration;
 use App\Role;
+use App\StudentFeeInvoice;
 use App\Subject;
 use App\User;
 use App\UserRole;
@@ -287,6 +290,7 @@ class UserController extends Controller
         $subjects = 0;
         $attendanceChartPresentData = [];
         $attendanceChartAbsentData = [];
+        $portalSummary = null;
 
         //only admin
         if($userRoleId == AppHelper::USER_ADMIN){
@@ -294,9 +298,57 @@ class UserController extends Controller
             [$teachers, $employee, $students, $subjects] = $this->getStatisticData();
         }
 
-        //all user except students
-        if($userRoleId != AppHelper::USER_STUDENT) {
-            //attendance chart data
+        // Student or Parent role-specific dashboard summary
+        if ($userRoleId == AppHelper::USER_STUDENT) {
+            $student = optional(auth()->user())->student;
+            $reg = $student && Schema::hasTable('registrations')
+                ? Registration::with(['class', 'section', 'acYear'])
+                    ->where('student_id', $student->id)
+                    ->where('status', AppHelper::ACTIVE)
+                    ->orderBy('id', 'desc')
+                    ->first()
+                : null;
+            $assignmentCount = ($reg && Schema::hasTable('assignments'))
+                ? Assignment::where('academic_year_id', $reg->academic_year_id)
+                    ->where('class_id', $reg->class_id)
+                    ->where('status', AppHelper::ACTIVE)
+                    ->count()
+                : 0;
+            $unpaidBalance = ($student && Schema::hasTable('student_fee_invoices'))
+                ? (float) StudentFeeInvoice::where('student_id', $student->id)->where('balance', '>', 0)->sum('balance')
+                : 0.0;
+            $recentAnnouncements = Schema::hasTable('announcements')
+                ? Announcement::where('status', AppHelper::ACTIVE)->whereIn('audience', ['ALL', 'STUDENTS'])->orderBy('published_at', 'desc')->limit(5)->get()
+                : collect();
+
+            $portalSummary = [
+                'type' => 'student',
+                'registration' => $reg,
+                'assignmentCount' => $assignmentCount,
+                'unpaidBalance' => $unpaidBalance,
+                'announcements' => $recentAnnouncements,
+            ];
+        } elseif ($userRoleId == AppHelper::USER_PARENTS) {
+            $user = auth()->user();
+            $children = ($user && Schema::hasTable('parent_student'))
+                ? $user->parentStudents()->orderBy('students.name')->get()
+                : collect();
+            $childIds = $children->pluck('id')->all();
+            $unpaidBalance = (!empty($childIds) && Schema::hasTable('student_fee_invoices'))
+                ? (float) StudentFeeInvoice::whereIn('student_id', $childIds)->where('balance', '>', 0)->sum('balance')
+                : 0.0;
+            $recentAnnouncements = Schema::hasTable('announcements')
+                ? Announcement::where('status', AppHelper::ACTIVE)->whereIn('audience', ['ALL', 'PARENTS'])->orderBy('published_at', 'desc')->limit(5)->get()
+                : collect();
+
+            $portalSummary = [
+                'type' => 'parent',
+                'children' => $children,
+                'unpaidBalance' => $unpaidBalance,
+                'announcements' => $recentAnnouncements,
+            ];
+        } else {
+            //attendance chart data for Admin & school staff
             [$attendanceChartPresentData, $attendanceChartAbsentData] = $this->getClassWiseTodayAttendanceCount();
         }
 
@@ -307,7 +359,8 @@ class UserController extends Controller
             'subjects',
             'userRoleId',
             'attendanceChartPresentData',
-            'attendanceChartAbsentData'
+            'attendanceChartAbsentData',
+            'portalSummary'
         ));
     }
 
@@ -1105,7 +1158,7 @@ class UserController extends Controller
 
         $rolePermissions = [];
 
-        $now = Carbon::now(env('APP_TIMEZONE','Asia/Dhaka'));
+        $now = Carbon::now(config('app.timezone', 'Africa/Addis_Ababa'));
 
         $allowedIds = Permission::whereNotIn('group', ['Administration', 'Administration Exclusive', 'Common'])
             ->pluck('id')
@@ -1157,7 +1210,7 @@ class UserController extends Controller
        $academicYearId = 0;
        if (AppHelper::getInstituteCategory() == 'college') {
            $academicYearInfo = AcademicYear::where('status', AppHelper::ACTIVE)
-               ->where('title', env('DASHBOARD_STUDENT_COUNT_DEFAULT_ACADEMIC_YEAR',date('Y')))->first();
+               ->where('title', config('app.dashboard_student_count_default_academic_year', date('Y')))->first();
            if ($academicYearInfo) {
                $academicYearId = $academicYearInfo->id;
            }

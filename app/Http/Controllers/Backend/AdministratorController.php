@@ -444,7 +444,7 @@ class AdministratorController extends Controller
 
         $rolePermissions = [];
 
-        $now = Carbon::now(env('APP_TIMEZONE','Asia/Dhaka'));
+        $now = Carbon::now(config('app.timezone', 'Africa/Addis_Ababa'));
 
         if(count($permissionList)) {
 

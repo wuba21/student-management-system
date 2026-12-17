@@ -11,7 +11,7 @@ class TeacherProfileController extends Controller
 {
     public function index()
     {
-        $profiles = TeacherProfile::paginate(env('MAX_RECORD_PER_PAGE',25));
+        $profiles = TeacherProfile::paginate((int) config('app.max_record_per_page', 25));
         return view('backend.site.teacher.list', compact('profiles'));
     }
 

@@ -16,7 +16,7 @@ class TrustProxies extends Middleware
 
     public function __construct()
     {
-        $configured = env('TRUSTED_PROXIES');
+        $configured = config('app.trusted_proxies');
         if (is_string($configured) && trim($configured) !== '') {
             $this->proxies = trim($configured) === '*'
                 ? '*'

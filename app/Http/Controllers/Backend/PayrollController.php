@@ -202,7 +202,7 @@ class PayrollController extends Controller
             ? AppHelper::getAppSettings('institute_settings')
             : [];
         $schoolName = (string) ($instituteSettings['name'] ?? config('app.name', 'TINISHU METTI HIGH SCHOOL'));
-        $currency = (string) env('CURRENCY_SYMBOL', 'ETB');
+        $currency = (string) config('app.currency_symbol', 'ETB');
         $period = sprintf('%02d/%04d', (int) $run->payroll_month, (int) $run->payroll_year);
 
         $items = PayrollItem::with(['employee.user'])

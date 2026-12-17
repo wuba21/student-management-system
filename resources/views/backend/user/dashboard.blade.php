@@ -97,7 +97,7 @@
             </div>
         @endif
 
-        @if($userRoleId != AppHelper::USER_STUDENT)
+        @if(!in_array((int) $userRoleId, [AppHelper::USER_STUDENT, AppHelper::USER_PARENTS], true))
         <div class="row">
             {{--<div class="col-md-6">--}}
             {{--<div class="box box-primary">--}}
@@ -128,12 +128,105 @@
         </div>
         @endif
         @if($userRoleId == AppHelper::USER_STUDENT)
+            @php
+                $portalSummary = $portalSummary ?? ['registration' => null, 'assignmentCount' => 0, 'unpaidBalance' => 0, 'announcements' => collect()];
+            @endphp
             <div class="row">
-                <div class="col-md-3 col-md-offset-4">
-                <div class="callout callout-success text-center">
-                    <h3>@lang('backend.welcome', ['school' => config('app.name')])</h3>
-                    <p>Learn | Grow | Shine</p>
+                <div class="col-md-4 col-sm-6">
+                    <div class="small-box bg-aqua">
+                        <div class="inner">
+                            <h4>{{ optional(optional($portalSummary['registration'])->class)->name ?? 'Not Enrolled' }}</h4>
+                            <p>{{ optional(optional($portalSummary['registration'])->section)->name ? 'Section ' . optional(optional($portalSummary['registration'])->section)->name : 'Student Profile' }}</p>
+                        </div>
+                        <div class="icon"><i class="fa fa-user"></i></div>
+                        <a href="{{ URL::route('public.student_profile') }}" class="small-box-footer">My Profile <i class="fa fa-arrow-circle-right"></i></a>
+                    </div>
                 </div>
+                <div class="col-md-4 col-sm-6">
+                    <div class="small-box bg-green">
+                        <div class="inner">
+                            <h3>{{ $portalSummary['assignmentCount'] ?? 0 }}</h3>
+                            <p>Active Homework / Assignments</p>
+                        </div>
+                        <div class="icon"><i class="fa fa-book"></i></div>
+                        <a href="{{ URL::route('assignments.index') }}" class="small-box-footer">Open Homework <i class="fa fa-arrow-circle-right"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-12">
+                    <div class="small-box {{ ($portalSummary['unpaidBalance'] ?? 0) > 0 ? 'bg-yellow' : 'bg-teal' }}">
+                        <div class="inner">
+                            <h3>ETB {{ number_format((float) ($portalSummary['unpaidBalance'] ?? 0), 2) }}</h3>
+                            <p>Outstanding Fee Balance</p>
+                        </div>
+                        <div class="icon"><i class="fa fa-calendar"></i></div>
+                        <a href="{{ URL::route('timetable.my') }}" class="small-box-footer">My Timetable <i class="fa fa-arrow-circle-right"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="box box-primary">
+                        <div class="box-header with-border"><h3 class="box-title">Quick Links</h3></div>
+                        <div class="box-body">
+                            <a href="{{ URL::route('public.student_profile') }}" class="btn btn-default btn-sm"><i class="fa fa-id-card-o"></i> My Profile &amp; Print</a>
+                            <a href="{{ URL::route('timetable.my') }}" class="btn btn-info btn-sm"><i class="fa fa-calendar"></i> Class Timetable</a>
+                            <a href="{{ URL::route('assignments.index') }}" class="btn btn-success btn-sm"><i class="fa fa-tasks"></i> Assignments</a>
+                            <a href="{{ URL::route('report.marksheet_pub') }}" class="btn btn-primary btn-sm"><i class="fa fa-graduation-cap"></i> Exam Results</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="box box-info">
+                        <div class="box-header with-border"><h3 class="box-title">Recent Announcements</h3></div>
+                        <div class="box-body">
+                            @forelse(($portalSummary['announcements'] ?? collect()) as $ann)
+                                <p><strong>{{ $ann->title }}</strong> <small class="text-muted">{{ optional($ann->published_at)->format('Y-m-d') }}</small><br>{{ \Illuminate\Support\Str::limit($ann->body, 110) }}</p>
+                            @empty
+                                <p class="text-muted">No announcements posted.</p>
+                            @endforelse
+                        </div>
+                    </div>
+                </div>
+            </div>
+        @endif
+        @if($userRoleId == AppHelper::USER_PARENTS)
+            @php
+                $portalSummary = $portalSummary ?? ['children' => collect(), 'unpaidBalance' => 0, 'announcements' => collect()];
+            @endphp
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="small-box bg-aqua">
+                        <div class="inner">
+                            <h3>{{ ($portalSummary['children'] ?? collect())->count() }}</h3>
+                            <p>Linked Student(s)</p>
+                        </div>
+                        <div class="icon"><i class="fa fa-child"></i></div>
+                        <a href="{{ URL::route('parents.my_children') }}" class="small-box-footer">Open Parent Portal <i class="fa fa-arrow-circle-right"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="small-box {{ ($portalSummary['unpaidBalance'] ?? 0) > 0 ? 'bg-yellow' : 'bg-green' }}">
+                        <div class="inner">
+                            <h3>ETB {{ number_format((float) ($portalSummary['unpaidBalance'] ?? 0), 2) }}</h3>
+                            <p>Total Fee Balance Across Children</p>
+                        </div>
+                        <div class="icon"><i class="fa fa-money"></i></div>
+                        <a href="{{ URL::route('parents.my_children') }}" class="small-box-footer">View Invoices &amp; Results <i class="fa fa-arrow-circle-right"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="box box-info">
+                        <div class="box-header with-border"><h3 class="box-title">Recent School Announcements</h3></div>
+                        <div class="box-body">
+                            @forelse(($portalSummary['announcements'] ?? collect()) as $ann)
+                                <p><strong>{{ $ann->title }}</strong> <small class="text-muted">{{ optional($ann->published_at)->format('Y-m-d') }}</small><br>{{ \Illuminate\Support\Str::limit($ann->body, 140) }}</p>
+                            @empty
+                                <p class="text-muted">No parent announcements posted.</p>
+                            @endforelse
+                        </div>
+                    </div>
                 </div>
             </div>
         @endif
@@ -147,10 +240,10 @@
 @section('extraScript')
     <script src="{{asset(mix('js/dashboard.js'))}}"></script>
     <script type="text/javascript">
-        @if($userRoleId != AppHelper::USER_STUDENT)
-            window.attendanceLabel = @php echo json_encode(array_keys($attendanceChartPresentData)) @endphp;
-            window.presentData = @php echo json_encode(array_values($attendanceChartPresentData)) @endphp;
-            window.absentData = @php echo json_encode(array_values($attendanceChartAbsentData)) @endphp;
+        @if(!in_array((int) $userRoleId, [AppHelper::USER_STUDENT, AppHelper::USER_PARENTS], true))
+            window.attendanceLabel = {!! json_encode(array_keys($attendanceChartPresentData)) !!};
+            window.presentData = {!! json_encode(array_values($attendanceChartPresentData)) !!};
+            window.absentData = {!! json_encode(array_values($attendanceChartAbsentData)) !!};
         @endif
 
         $(document).ready(function () {

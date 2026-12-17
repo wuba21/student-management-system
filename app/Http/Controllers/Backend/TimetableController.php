@@ -177,6 +177,11 @@ class TimetableController extends Controller
         $classId = (int) $request->query('class_id', 0);
         $sectionId = (int) $request->query('section_id', 0);
 
+        if ($yearId <= 0 || $classId <= 0 || $sectionId <= 0) {
+            return redirect()->route('timetable.index')
+                ->with('warning', 'Select an academic year, class, and section before printing a timetable.');
+        }
+
         $classInfo = IClass::findOrFail($classId);
         $section = Section::findOrFail($sectionId);
         $academicYear = AcademicYear::findOrFail($yearId);

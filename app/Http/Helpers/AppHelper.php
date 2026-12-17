@@ -164,7 +164,7 @@ class AppHelper
     public static function getInstituteCategory()
     {
 
-        $iCategory = env('INSTITUTE_CATEGORY', 'school');
+        $iCategory = config('app.institute_category', 'school');
         if ($iCategory != 'school' && $iCategory != 'college') {
             $iCategory = 'school';
         }
@@ -751,7 +751,7 @@ class AppHelper
     }
 
     public static function getHouseList() {
-        $houseList = env('HOUSE_LIST', "");
+        $houseList = config('app.house_list', '');
         if(strlen($houseList)){
             $houseList = explode(',', $houseList);
             array_unshift($houseList, ' ');
