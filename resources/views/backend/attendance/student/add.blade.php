@@ -11,25 +11,37 @@
         #studentListTable td {
             vertical-align: middle;
         }
+        #studentListTable .attendance-col-box {
+            width: 190px;
+            max-width: 100%;
+            margin: 0 auto;
+            text-align: left;
+        }
+        #studentListTable .attendance-col-title {
+            text-align: center;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
         #studentListTable .attendance-check-wrap {
             display: inline-flex;
             align-items: center;
-            justify-content: center;
-            gap: 6px;
+            justify-content: flex-start;
+            gap: 8px;
             margin: 0;
             padding: 0;
         }
         #studentListTable .attendance-check-wrap label {
             display: inline-flex;
             align-items: center;
-            gap: 6px;
+            gap: 8px;
             margin: 0;
             padding-left: 0;
             font-weight: 600;
             cursor: pointer;
         }
-        #studentListTable .attendance-toggle-row {
-            margin-top: 4px;
+        #studentListTable .attendance-row-label {
+            font-weight: 400;
+            color: #555;
         }
     </style>
 @endsection
@@ -139,13 +151,15 @@
                                             {{--<th width="15%">In Time</th>--}}
                                             {{--<th width="15%">Out Time</th>--}}
                                             {{--<th width="5%">Staying Hours</th>--}}
-                                            <th width="30%" class="text-center">
-                                                <div>Is Present?</div>
-                                                <div class="checkbox icheck attendance-check-wrap attendance-toggle-row">
-                                                    <label>
-                                                        <input type="checkbox" id="toggleCheckboxes" class="dont-style-notMe">
-                                                        <span>Select or Deselect All</span>
-                                                    </label>
+                                            <th width="30%">
+                                                <div class="attendance-col-box">
+                                                    <div class="attendance-col-title">Is Present?</div>
+                                                    <div class="checkbox icheck attendance-check-wrap">
+                                                        <label>
+                                                            <input type="checkbox" id="toggleCheckboxes" class="dont-style-notMe">
+                                                            <span>Select or Deselect All</span>
+                                                        </label>
+                                                    </div>
                                                 </div>
                                             </th>
                                         </tr>
@@ -163,9 +177,14 @@
                                             <td>
                                                 {{$student->roll_no}}
                                             </td>
-                                            <td class="text-center">
-                                                <div class="checkbox icheck attendance-check-wrap">
-                                                    <input type="checkbox" name="present[{{$student->id}}]">
+                                            <td>
+                                                <div class="attendance-col-box">
+                                                    <div class="checkbox icheck attendance-check-wrap">
+                                                        <label>
+                                                            <input type="checkbox" name="present[{{$student->id}}]">
+                                                            <span class="attendance-row-label">Present</span>
+                                                        </label>
+                                                    </div>
                                                 </div>
                                             </td>
                                         </tr>
