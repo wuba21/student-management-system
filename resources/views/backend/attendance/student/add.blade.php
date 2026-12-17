@@ -210,7 +210,7 @@
         $(document).ready(function () {
             Academic.attendanceInit();
             function syncAttendancePresentState() {
-                var shouldBePresent = $('#presentHeaderToggle').prop('checked') || $('#toggleCheckboxes').prop('checked');
+                var shouldBePresent = $('#presentHeaderToggle').is(':checked') || $('#toggleCheckboxes').is(':checked');
                 $('.attendance-present-hidden').each(function () {
                     if (shouldBePresent) {
                         $(this).attr('name', $(this).data('name'));
@@ -219,9 +219,13 @@
                     }
                 });
             }
-            $('#presentHeaderToggle, #toggleCheckboxes').on('ifChanged', function () {
+            $('#presentHeaderToggle, #toggleCheckboxes').on('ifChanged change', function () {
                 syncAttendancePresentState();
             });
+            $('#entryForm').on('submit', function () {
+                syncAttendancePresentState();
+            });
+            syncAttendancePresentState();
         });
     </script>
 @endsection
