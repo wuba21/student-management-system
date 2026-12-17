@@ -5,6 +5,8 @@ namespace App\Http\Controllers\Backend;
 use App\AcademicYear;
 use App\Grade;
 use App\Http\Helpers\AppHelper;
+use App\Services\EthiopianPaymentGatewayService;
+use App\Services\SmsNotificationService;
 use App\SmsGatewaySetting;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
@@ -13,6 +15,7 @@ use App\AppMeta;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Validator;
 use Twilio\Exceptions\TwilioException;
@@ -24,22 +27,50 @@ class SettingsController extends Controller
     {
         if ($request->isMethod('post')) {
             $existingSettings = SmsGatewaySetting::find(1);
-            $validator = Validator::make($request->only([
-                'account_sid',
-                'auth_token',
-                'from_number',
-                'enabled'
-            ]), [
-                'account_sid' => ['required', 'string', 'regex:/^AC[a-f0-9]{32}$/i'],
+            $hasProviderCols = Schema::hasColumn('sms_gateway_settings', 'provider');
+            $provider = $hasProviderCols
+                ? strtolower((string) $request->input('provider', $existingSettings->provider ?? 'twilio'))
+                : 'twilio';
+
+            if (!array_key_exists($provider, SmsNotificationService::PROVIDERS)) {
+                $provider = 'twilio';
+            }
+
+            $rules = [
+                'provider' => 'nullable|in:twilio,afromessage,custom_http',
                 'auth_token' => $existingSettings && $existingSettings->auth_token
                     ? 'nullable|string|max:255'
                     : 'required|string|max:255',
-                'from_number' => ['required', 'string', 'regex:/^\+[1-9][0-9]{1,14}$/'],
                 'enabled' => 'nullable|boolean',
-            ]);
+            ];
+
+            if ($provider === 'twilio') {
+                $rules['account_sid'] = ['required', 'string', 'regex:/^AC[a-f0-9]{32}$/i'];
+                $rules['from_number'] = ['required', 'string', 'regex:/^\+[1-9][0-9]{1,14}$/'];
+            } elseif ($provider === 'afromessage') {
+                $rules['account_sid'] = 'nullable|string|max:34';
+                $rules['from_number'] = 'nullable|string|max:16';
+                $rules['sender_id'] = 'required|string|max:60';
+                $rules['api_url'] = 'nullable|url|max:255';
+            } else {
+                $rules['account_sid'] = 'nullable|string|max:34';
+                $rules['from_number'] = 'nullable|string|max:16';
+                $rules['sender_id'] = 'nullable|string|max:60';
+                $rules['api_url'] = 'required|url|max:255';
+            }
+
+            $validator = Validator::make($request->only([
+                'provider',
+                'account_sid',
+                'auth_token',
+                'from_number',
+                'sender_id',
+                'api_url',
+                'enabled',
+            ]), $rules);
 
             if ($validator->fails()) {
-                return redirect()->route('settings.sms_gateway')->withErrors($validator);
+                return redirect()->route('settings.sms_gateway')->withErrors($validator)->withInput();
             }
 
             $settings = $existingSettings;
@@ -48,30 +79,39 @@ class SettingsController extends Controller
                 $settings->id = 1;
             }
 
-            $settings->account_sid = $request->input('account_sid');
+            $settings->account_sid = trim((string) $request->input('account_sid', '')) ?: ($provider === 'twilio' ? '' : strtoupper($provider));
             if ($request->filled('auth_token')) {
                 $settings->auth_token = Crypt::encrypt($request->input('auth_token'));
             }
-            $settings->from_number = $request->input('from_number');
+            $settings->from_number = trim((string) $request->input('from_number', ''));
+            if ($hasProviderCols) {
+                $settings->provider = $provider;
+                $settings->sender_id = trim((string) $request->input('sender_id', '')) ?: null;
+                $settings->api_url = trim((string) $request->input('api_url', '')) ?: null;
+            }
             $settings->enabled = $request->has('enabled');
             $settings->save();
 
-            return redirect()->route('settings.sms_gateway')->with('success', 'Twilio settings saved.');
+            return redirect()->route('settings.sms_gateway')->with('success', (SmsNotificationService::PROVIDERS[$provider] ?? 'SMS') . ' settings saved.');
         }
 
         $settings = SmsGatewaySetting::find(1);
 
         return view('backend.settings.sms_gateway', [
+            'providers' => SmsNotificationService::PROVIDERS,
             'smsGateway' => [
+                'provider' => $settings && isset($settings->provider) ? $settings->provider : 'twilio',
                 'account_sid' => $settings ? $settings->account_sid : '',
                 'from_number' => $settings ? $settings->from_number : '',
+                'sender_id' => $settings && isset($settings->sender_id) ? $settings->sender_id : '',
+                'api_url' => $settings && isset($settings->api_url) ? $settings->api_url : '',
                 'enabled' => $settings ? (bool) $settings->enabled : false,
                 'has_auth_token' => $settings && $settings->auth_token,
             ],
         ]);
     }
 
-    public function testSmsGateway(Request $request)
+    public function testSmsGateway(Request $request, SmsNotificationService $smsService)
     {
         $validator = Validator::make($request->only('test_phone'), [
             'test_phone' => ['required', 'string', 'regex:/^\+[1-9][0-9]{1,14}$/'],
@@ -84,7 +124,19 @@ class SettingsController extends Controller
         $settings = SmsGatewaySetting::find(1);
         if (!$settings || !$settings->enabled || !$settings->auth_token) {
             return redirect()->route('settings.sms_gateway')
-                ->with('error', 'Save and enable Twilio settings before sending a test message.');
+                ->with('error', 'Save and enable SMS gateway settings before sending a test message.');
+        }
+
+        $provider = strtolower((string) ($settings->provider ?? 'twilio'));
+        if ($provider !== 'twilio') {
+            $result = $smsService->send(
+                $request->input('test_phone'),
+                'SMS gateway test from ' . config('app.name') . '.'
+            );
+
+            return empty($result['sent'])
+                ? redirect()->route('settings.sms_gateway')->with('error', 'SMS delivery failed (' . ($result['reason'] ?? 'unknown') . '). Check API token, URL, and sender settings.')
+                : redirect()->route('settings.sms_gateway')->with('success', 'Test SMS sent successfully.');
         }
 
         if (!function_exists('curl_init')) {
@@ -120,6 +172,61 @@ class SettingsController extends Controller
         }
 
         return redirect()->route('settings.sms_gateway')->with('success', 'Test SMS sent successfully.');
+    }
+
+    public function paymentGateways(Request $request, EthiopianPaymentGatewayService $gatewayService)
+    {
+        if ($request->isMethod('post')) {
+            $request->validate([
+                'chapa_secret_key' => 'nullable|string|max:255',
+                'chapa_webhook_secret' => 'nullable|string|max:255',
+                'chapa_base_url' => 'nullable|url|max:255',
+                'telebirr_app_id' => 'nullable|string|max:120',
+                'telebirr_short_code' => 'nullable|string|max:60',
+                'telebirr_app_key' => 'nullable|string|max:255',
+                'telebirr_webhook_secret' => 'nullable|string|max:255',
+                'telebirr_base_url' => 'nullable|url|max:255',
+            ]);
+
+            $existing = AppHelper::getAppSettings('payment_gateway_settings');
+            if (!is_array($existing)) {
+                $existing = [];
+            }
+
+            $payload = [
+                'chapa_enabled' => $request->has('chapa_enabled'),
+                'chapa_base_url' => trim((string) $request->input('chapa_base_url', 'https://api.chapa.co/v1')) ?: 'https://api.chapa.co/v1',
+                'chapa_secret_key' => $request->filled('chapa_secret_key')
+                    ? Crypt::encrypt($request->input('chapa_secret_key'))
+                    : ($existing['chapa_secret_key'] ?? null),
+                'chapa_webhook_secret' => $request->filled('chapa_webhook_secret')
+                    ? Crypt::encrypt($request->input('chapa_webhook_secret'))
+                    : ($existing['chapa_webhook_secret'] ?? null),
+                'telebirr_enabled' => $request->has('telebirr_enabled'),
+                'telebirr_app_id' => trim((string) $request->input('telebirr_app_id', '')),
+                'telebirr_short_code' => trim((string) $request->input('telebirr_short_code', '')),
+                'telebirr_base_url' => trim((string) $request->input('telebirr_base_url', 'https://app.ethiomobilemoney.et:2121')) ?: 'https://app.ethiomobilemoney.et:2121',
+                'telebirr_app_key' => $request->filled('telebirr_app_key')
+                    ? Crypt::encrypt($request->input('telebirr_app_key'))
+                    : ($existing['telebirr_app_key'] ?? null),
+                'telebirr_webhook_secret' => $request->filled('telebirr_webhook_secret')
+                    ? Crypt::encrypt($request->input('telebirr_webhook_secret'))
+                    : ($existing['telebirr_webhook_secret'] ?? null),
+            ];
+
+            AppMeta::updateOrCreate(
+                ['meta_key' => 'payment_gateway_settings'],
+                ['meta_value' => json_encode($payload)]
+            );
+            Cache::forget('app_settings');
+
+            return redirect()->route('settings.payment_gateways')->with('success', 'Online payment gateway settings saved.');
+        }
+
+        return view('backend.settings.payment_gateways', [
+            'gatewayConfig' => $gatewayService->getConfig(),
+            'configuredGateways' => $gatewayService->configuredGateways(),
+        ]);
     }
 
     /**

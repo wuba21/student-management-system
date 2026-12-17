@@ -35,4 +35,18 @@ return [
         'secret' => env('STRIPE_SECRET'),
     ],
 
+    'chapa' => [
+        'secret_key' => env('CHAPA_SECRET_KEY'),
+        'webhook_secret' => env('CHAPA_WEBHOOK_SECRET'),
+        'base_url' => env('CHAPA_BASE_URL', 'https://api.chapa.co/v1'),
+    ],
+
+    'telebirr' => [
+        'app_id' => env('TELEBIRR_APP_ID'),
+        'app_key' => env('TELEBIRR_APP_KEY'),
+        'short_code' => env('TELEBIRR_SHORT_CODE'),
+        'webhook_secret' => env('TELEBIRR_WEBHOOK_SECRET'),
+        'base_url' => env('TELEBIRR_BASE_URL', 'https://app.ethiomobilemoney.et:2121'),
+    ],
+
 ];

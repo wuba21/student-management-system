@@ -4,18 +4,21 @@ namespace App\Http\Controllers\Backend;
 
 use App\AcademicYear;
 use App\FeeCategory;
+use App\FeePaymentTransaction;
 use App\FeeStructure;
 use App\Http\Controllers\Controller;
 use App\Http\Helpers\AppHelper;
 use App\IClass;
 use App\Registration;
 use App\Services\AuditLogger;
+use App\Services\EthiopianPaymentGatewayService;
 use App\Services\RealtimeNotificationService;
 use App\Services\SmsNotificationService;
 use App\StudentFeeInvoice;
 use App\StudentFeePayment;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
 
 class FeeController extends Controller
 {
@@ -324,13 +327,156 @@ class FeeController extends Controller
             ->with('success', 'Fee invoice created.');
     }
 
-    public function showInvoice($id)
+    public function showInvoice($id, ?EthiopianPaymentGatewayService $gatewayService = null)
     {
         $invoice = StudentFeeInvoice::with(['student', 'registration', 'classInfo', 'academicYear', 'category', 'payments.receiver'])
             ->findOrFail($id);
         $paymentMethods = self::PAYMENT_METHODS;
+        $gatewayService = $gatewayService ?: app(EthiopianPaymentGatewayService::class);
+        $configuredGateways = $gatewayService->configuredGateways();
+        $onlineTransactions = Schema::hasTable('fee_payment_transactions')
+            ? FeePaymentTransaction::where('invoice_id', $invoice->id)->orderBy('id', 'desc')->get()
+            : collect();
 
-        return view('backend.fees.show', compact('invoice', 'paymentMethods'));
+        return view('backend.fees.show', compact('invoice', 'paymentMethods', 'configuredGateways', 'onlineTransactions'));
+    }
+
+    public function initiateOnlinePayment(
+        Request $request,
+        $id,
+        EthiopianPaymentGatewayService $gatewayService,
+        AuditLogger $auditLogger
+    ) {
+        $invoice = StudentFeeInvoice::with('student')->findOrFail($id);
+        $user = auth()->user();
+        $this->authorizeInvoiceAccess($user, $invoice);
+
+        $balance = max(0, round((float) $invoice->net_amount - (float) $invoice->paid_amount, 2));
+        if ($balance <= 0) {
+            return redirect()->back()->with('info', 'This invoice is already paid in full.');
+        }
+
+        $data = $request->validate([
+            'gateway' => 'required|in:chapa,telebirr',
+            'amount' => 'nullable|numeric|min:1|max:' . $balance,
+        ]);
+
+        $amount = round((float) ($data['amount'] ?? $balance), 2);
+        $placeholderRef = 'PENDING-' . now()->timestamp;
+
+        try {
+            $tx = $gatewayService->initializeCheckout(
+                $invoice,
+                $data['gateway'],
+                $amount,
+                $user,
+                route('fees.online_callback', ['txRef' => '__TX_REF__']),
+                route('fees.webhook', ['gateway' => $data['gateway']])
+            );
+            $auditLogger->record('fees.online_payment_initiated', $tx, [
+                'invoice_id' => $invoice->id,
+                'gateway' => $data['gateway'],
+                'amount' => $amount,
+            ]);
+
+            if ($tx->checkout_url) {
+                return redirect()->away($tx->checkout_url);
+            }
+        } catch (\Throwable $exception) {
+            return redirect()->back()->with('error', $exception->getMessage());
+        }
+
+        return redirect()->back()->with('error', 'Unable to start online payment.');
+    }
+
+    public function onlineCallback(
+        $txRef,
+        EthiopianPaymentGatewayService $gatewayService,
+        AuditLogger $auditLogger
+    ) {
+        $tx = FeePaymentTransaction::with('invoice')->where('tx_ref', $txRef)->firstOrFail();
+        $user = auth()->user();
+        $this->authorizeInvoiceAccess($user, $tx->invoice);
+
+        if ($tx->status !== 'PAID') {
+            $verified = $gatewayService->verifyWithGateway($tx);
+            if (!empty($verified['paid'])) {
+                $gatewayService->settlePaidTransaction(
+                    $tx->tx_ref,
+                    (string) ($verified['reference'] ?? $tx->tx_ref),
+                    (array) ($verified['payload'] ?? []),
+                    $auditLogger
+                );
+            }
+        }
+
+        $fresh = $tx->fresh();
+        $redirectRoute = ((int) session('user_role_id', 0) === AppHelper::USER_PARENTS)
+            ? route('parents.my_children', ['student_id' => $tx->invoice->student_id])
+            : (((int) session('user_role_id', 0) === AppHelper::USER_STUDENT)
+                ? route('user.dashboard')
+                : route('fees.invoice_show', $tx->invoice_id));
+
+        if ($fresh->status === 'PAID') {
+            return redirect($redirectRoute)->with('success', "Online payment verified ({$fresh->tx_ref}). Thank you!");
+        }
+
+        return redirect($redirectRoute)->with('warning', "Payment {$fresh->tx_ref} is still pending confirmation.");
+    }
+
+    public function webhook(
+        Request $request,
+        $gateway,
+        EthiopianPaymentGatewayService $gatewayService,
+        AuditLogger $auditLogger
+    ) {
+        if (!$gatewayService->verifyWebhookSignature((string) $gateway, $request)) {
+            return response()->json(['message' => 'Invalid webhook signature.'], 403);
+        }
+
+        $payload = $request->all();
+        $txRef = (string) ($payload['tx_ref'] ?? ($payload['outTradeNo'] ?? ($payload['trx_ref'] ?? '')));
+        $status = strtolower((string) ($payload['status'] ?? ($payload['tradeStatus'] ?? '')));
+        $gatewayRef = (string) ($payload['reference'] ?? ($payload['ref_id'] ?? ($payload['tradeNo'] ?? $txRef)));
+
+        if ($txRef === '') {
+            return response()->json(['message' => 'Missing transaction reference.'], 422);
+        }
+
+        if (in_array($status, ['success', 'completed', 'paid', 'trade_success'], true)) {
+            $gatewayService->settlePaidTransaction($txRef, $gatewayRef, $payload, $auditLogger);
+        } else {
+            FeePaymentTransaction::where('tx_ref', $txRef)
+                ->where('status', 'PENDING')
+                ->update([
+                    'status' => 'FAILED',
+                    'raw_payload' => json_encode($payload),
+                ]);
+        }
+
+        return response()->json(['status' => 'ok']);
+    }
+
+    private function authorizeInvoiceAccess($user, ?StudentFeeInvoice $invoice): void
+    {
+        if (!$user || !$invoice) {
+            abort(403);
+        }
+
+        if ($user->is_super_admin || $user->can('fees.payment_collect')) {
+            return;
+        }
+
+        $roleId = (int) session('user_role_id', 0);
+        if ($roleId === AppHelper::USER_STUDENT && $user->student && (int) $user->student->id === (int) $invoice->student_id) {
+            return;
+        }
+
+        if ($roleId === AppHelper::USER_PARENTS && $user->parentStudents()->where('students.id', $invoice->student_id)->exists()) {
+            return;
+        }
+
+        abort(403);
     }
 
     public function collectPayment(Request $request, $id, AuditLogger $auditLogger, SmsNotificationService $smsService)

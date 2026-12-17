@@ -10,6 +10,7 @@ use App\Http\Helpers\AppHelper;
 use App\Registration;
 use App\Result;
 use App\Services\AuditLogger;
+use App\Services\EthiopianPaymentGatewayService;
 use App\Student;
 use App\StudentAttendance;
 use App\StudentFeeInvoice;
@@ -159,6 +160,8 @@ class ParentPortalController extends Controller
             ->limit(10)
             ->get();
 
+        $configuredGateways = app(EthiopianPaymentGatewayService::class)->configuredGateways();
+
         return view('backend.parents.portal', compact(
             'children',
             'selectedChild',
@@ -168,7 +171,8 @@ class ParentPortalController extends Controller
             'invoices',
             'timetable',
             'assignments',
-            'announcements'
+            'announcements',
+            'configuredGateways'
         ));
     }
 }

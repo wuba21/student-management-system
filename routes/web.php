@@ -69,7 +69,14 @@ Route::group(['namespace' => 'Backend', 'middleware' => ['auth', 'verified', 'tw
         ->name('user.export.csv');
     Route::get('/user/export/print', 'OperationalExportController@usersPrint')
         ->name('user.export.print');
+    Route::post('fees/invoices/{id}/pay-online', 'FeeController@initiateOnlinePayment')
+        ->name('fees.pay_online');
+    Route::get('fees/online/callback/{txRef}', 'FeeController@onlineCallback')
+        ->name('fees.online_callback');
 });
+
+Route::post('payments/webhook/{gateway}', 'Backend\FeeController@webhook')
+    ->name('fees.webhook');
 
 Route::group(['namespace' => 'Backend'], function () {
     Route::get('/reset/{token}', 'UserController@reset')->name('reset');
@@ -158,6 +165,9 @@ Route::group(
         Route::post('settings/sms-gateway', 'SettingsController@smsGateway');
         Route::post('settings/sms-gateway/test', 'SettingsController@testSmsGateway')
             ->name('settings.sms_gateway_test');
+        Route::get('settings/payment-gateways', 'SettingsController@paymentGateways')
+            ->name('settings.payment_gateways');
+        Route::post('settings/payment-gateways', 'SettingsController@paymentGateways');
 
         Route::get('/system-log/audit', 'SystemLogController@index')
             ->name('system_log.audit');
@@ -258,6 +268,8 @@ Route::group(
     Route::get('student-attendance', 'StudentAttendanceController@index')->name('student_attendance.index');
     Route::any('student-attendance/create', 'StudentAttendanceController@create')->name('student_attendance.create');
     Route::post('student-attendance/store', 'StudentAttendanceController@store')->name('student_attendance.store');
+    Route::get('student-attendance/edit', 'StudentAttendanceController@edit')->name('student_attendance.edit');
+    Route::post('student-attendance/update', 'StudentAttendanceController@update')->name('student_attendance.update');
     Route::post('student-attendance/status/{id}', 'StudentAttendanceController@changeStatus')
         ->name('student_attendance.status');
 

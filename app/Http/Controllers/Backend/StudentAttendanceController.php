@@ -408,4 +408,151 @@ class StudentAttendanceController extends Controller
             'message' => 'Status updated.'
         ];
     }
+
+    public function edit(Request $request)
+    {
+        $academic_years = [];
+        $acYear = (int) $request->query('academic_year', AppHelper::getAcademicYear());
+        if (AppHelper::getInstituteCategory() == 'college') {
+            $academic_years = AcademicYear::where('status', '1')->orderBy('id', 'desc')->pluck('title', 'id');
+        }
+
+        $classes = IClass::where('status', AppHelper::ACTIVE)
+            ->orderBy('order', 'asc')
+            ->pluck('name', 'id');
+
+        $class_id = (int) $request->query('class', 0);
+        $section_id = (int) $request->query('section', 0);
+        $attendance_date = trim((string) $request->query('attendance_date', date('d/m/Y')));
+        $sections = [];
+        $attendances = collect();
+        $class_name = '';
+        $section_name = '';
+
+        if ($class_id && $section_id && $acYear && strlen($attendance_date) >= 10) {
+            $att_date = Carbon::createFromFormat('d/m/Y', $attendance_date)->toDateString();
+            $attendances = Registration::where('academic_year_id', $acYear)
+                ->where('class_id', $class_id)
+                ->where('section_id', $section_id)
+                ->where('status', AppHelper::ACTIVE)
+                ->with(['student' => function ($query) {
+                    $query->select('name', 'id');
+                }])
+                ->with(['attendanceSingleDay' => function ($query) use ($att_date, $class_id, $acYear) {
+                    $query->select('id', 'present', 'registration_id', 'in_time', 'out_time', 'staying_hour')
+                        ->where('academic_year_id', $acYear)
+                        ->where('class_id', $class_id)
+                        ->whereDate('attendance_date', $att_date);
+                }])
+                ->whereHas('attendance', function ($query) use ($att_date, $class_id, $acYear) {
+                    $query->select('id', 'registration_id')
+                        ->where('academic_year_id', $acYear)
+                        ->where('class_id', $class_id)
+                        ->whereDate('attendance_date', $att_date);
+                })
+                ->select('id', 'regi_no', 'roll_no', 'student_id', 'shift')
+                ->orderBy('roll_no', 'asc')
+                ->get();
+
+            $sections = Section::where('status', AppHelper::ACTIVE)
+                ->where('class_id', $class_id)
+                ->pluck('name', 'id');
+            $class_name = (string) optional(IClass::find($class_id))->name;
+            $section_name = (string) optional(Section::find($section_id))->name;
+        }
+
+        return view('backend.attendance.student.edit', compact(
+            'academic_years',
+            'classes',
+            'sections',
+            'acYear',
+            'class_id',
+            'section_id',
+            'attendance_date',
+            'attendances',
+            'class_name',
+            'section_name'
+        ));
+    }
+
+    public function update(Request $request)
+    {
+        $data = $request->validate([
+            'academic_year' => 'required|integer',
+            'class_id' => 'required|integer',
+            'section_id' => 'required|integer',
+            'attendance_date' => 'required|min:10|max:11',
+            'attendanceIds' => 'required|array',
+            'status' => 'required|array',
+        ]);
+
+        $attDate = Carbon::createFromFormat('d/m/Y', $data['attendance_date'])->format('Y-m-d');
+        $shiftRaw = AppHelper::getAppSettings('shift_data');
+        $shiftData = $shiftRaw ? json_decode($shiftRaw, true) : [];
+        $timeZero = Carbon::createFromFormat('Y-m-dHis', $attDate . '000000');
+
+        $newlyAbsent = [];
+        DB::transaction(function () use ($data, $attDate, $shiftData, $timeZero, &$newlyAbsent) {
+            foreach ($data['attendanceIds'] as $attendanceId) {
+                $record = StudentAttendance::with('student.student')
+                    ->where('id', $attendanceId)
+                    ->where('academic_year_id', $data['academic_year'])
+                    ->where('class_id', $data['class_id'])
+                    ->first();
+
+                if (!$record) {
+                    continue;
+                }
+
+                $wasPresent = (string) $record->getOriginal('present') === '1';
+                $newPresent = (string) ($data['status'][$attendanceId] ?? '0') === '1' ? '1' : '0';
+
+                if ($newPresent === '1') {
+                    $shift = optional($record->student)->shift ?: 'Morning';
+                    if (isset($shiftData[$shift]['start'], $shiftData[$shift]['end'])) {
+                        $inTime = Carbon::createFromFormat('Y-m-d h:i a', $attDate . ' ' . $shiftData[$shift]['start']);
+                        $outTime = Carbon::createFromFormat('Y-m-d h:i a', $attDate . ' ' . $shiftData[$shift]['end']);
+                        $record->in_time = $inTime;
+                        $record->out_time = $outTime;
+                        $record->staying_hour = $inTime->diff($outTime)->format('%H:%I');
+                    }
+                } else {
+                    $record->in_time = $timeZero;
+                    $record->out_time = $timeZero;
+                    $record->staying_hour = '00:00:00';
+                    if ($wasPresent) {
+                        $newlyAbsent[] = $record;
+                    }
+                }
+
+                $record->present = $newPresent;
+                $record->save();
+            }
+        });
+
+        if (!empty($newlyAbsent)) {
+            $realtime = app(RealtimeNotificationService::class);
+            $smsService = app(\App\Services\SmsNotificationService::class);
+            foreach ($newlyAbsent as $absRecord) {
+                $reg = $absRecord->student;
+                $st = optional($reg)->student;
+                if (!$st) {
+                    continue;
+                }
+                $alertMessage = "Attendance Alert: {$st->name} ({$reg->regi_no}) was marked absent on {$attDate}.";
+                $realtime->notifyStudentAndParents($st->id, 'warning', $alertMessage);
+                if ($smsService->isConfigured()) {
+                    $phone = $st->guardian_phone_no ?: $st->father_phone_no ?: $st->mother_phone_no;
+                    $smsService->send($phone, $alertMessage);
+                }
+            }
+        }
+
+        return redirect()->route('student_attendance.index', [
+            'class' => $data['class_id'],
+            'section' => $data['section_id'],
+            'attendance_date' => $data['attendance_date'],
+            'academic_year' => $data['academic_year'],
+        ])->with('success', 'Attendance sheet updated successfully.');
+    }
 }

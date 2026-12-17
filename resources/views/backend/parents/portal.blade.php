@@ -70,7 +70,7 @@
                     <div class="box-header with-border"><h3 class="box-title">Fee Invoices (ETB)</h3></div>
                     <div class="box-body table-responsive">
                         <table class="table table-bordered table-condensed">
-                            <thead><tr><th>Invoice</th><th>Title</th><th>Net (ETB)</th><th>Paid (ETB)</th><th>Balance</th><th>Status</th></tr></thead>
+                            <thead><tr><th>Invoice</th><th>Title</th><th>Net (ETB)</th><th>Paid (ETB)</th><th>Balance</th><th>Status</th>@if(!empty($configuredGateways))<th>Pay Online</th>@endif</tr></thead>
                             <tbody>
                                 @forelse($invoices as $inv)
                                     <tr>
@@ -80,9 +80,24 @@
                                         <td>{{ number_format($inv->paid_amount, 2) }}</td>
                                         <td><strong>{{ number_format($inv->balance, 2) }}</strong></td>
                                         <td><span class="label label-{{ $inv->status === 'PAID' ? 'success' : 'danger' }}">{{ $inv->status }}</span></td>
+                                        @if(!empty($configuredGateways))
+                                        <td>
+                                            @if($inv->balance > 0)
+                                                @foreach($configuredGateways as $gwKey => $gwLabel)
+                                                    <form action="{{ route('fees.pay_online', $inv->id) }}" method="POST" style="display:inline-block;margin-bottom:2px;">
+                                                        @csrf
+                                                        <input type="hidden" name="gateway" value="{{ $gwKey }}">
+                                                        <button type="submit" class="btn btn-primary btn-xs">Pay via {{ strtoupper($gwKey) }}</button>
+                                                    </form>
+                                                @endforeach
+                                            @else
+                                                <span class="text-muted">Settled</span>
+                                            @endif
+                                        </td>
+                                        @endif
                                     </tr>
                                 @empty
-                                    <tr><td colspan="6" class="text-muted text-center">No fee invoices recorded.</td></tr>
+                                    <tr><td colspan="{{ !empty($configuredGateways) ? 7 : 6 }}" class="text-muted text-center">No fee invoices recorded.</td></tr>
                                 @endforelse
                             </tbody>
                         </table>

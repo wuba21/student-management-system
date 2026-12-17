@@ -214,6 +214,10 @@ class PermissionTableSeeder extends Seeder
             [ "slug" => "settings.sms_gateway_test",
                 "name" => "SMS Gateway Test",
                 "group" => "Administration"
+            ],
+            [ "slug" => "settings.payment_gateways",
+                "name" => "Online Payment Gateways",
+                "group" => "Administration"
             ]
         ];
 
@@ -423,6 +427,14 @@ class PermissionTableSeeder extends Seeder
             ],
             [   "slug" => "student_attendance.status",
                 "name" => "Student Attendance Edit",
+                "group" => "Academic"
+            ],
+            [   "slug" => "student_attendance.edit",
+                "name" => "Student Attendance Bulk Edit",
+                "group" => "Academic"
+            ],
+            [   "slug" => "student_attendance.update",
+                "name" => "Student Attendance Bulk Update",
                 "group" => "Academic"
             ],
             //student attendance end
@@ -1015,6 +1027,7 @@ class PermissionTableSeeder extends Seeder
                 'settings.report',
                 'settings.sms_gateway',
                 'settings.sms_gateway_test',
+                'settings.payment_gateways',
                 'site.settings',
                 'site.analytics',
             ]
@@ -1098,6 +1111,8 @@ class PermissionTableSeeder extends Seeder
             $roleSpecificSlugs = [
                 AppHelper::USER_TEACHER => [
                     'timetable.my',
+                    'student_attendance.edit',
+                    'student_attendance.update',
                     'assignments.index',
                     'assignments.store',
                     'assignments.show',
@@ -1111,6 +1126,8 @@ class PermissionTableSeeder extends Seeder
                 ],
                 AppHelper::USER_STUDENT => [
                     'timetable.my',
+                    'student_attendance.edit',
+                    'student_attendance.update',
                     'assignments.index',
                     'assignments.show',
                     'assignments.submit',

@@ -69,6 +69,31 @@
                     </div>
                 </form>
             </div>
+            @if(!empty($configuredGateways))
+            <div class="box box-info">
+                <div class="box-header with-border"><h3 class="box-title">Online Payment Gateway (ETB)</h3></div>
+                <form action="{{ route('fees.pay_online', $invoice->id) }}" method="POST">
+                    @csrf
+                    <div class="box-body">
+                        <div class="form-group">
+                            <label>Gateway</label>
+                            <select name="gateway" class="form-control" required>
+                                @foreach($configuredGateways as $gwKey => $gwLabel)
+                                    <option value="{{ $gwKey }}">{{ $gwLabel }}</option>
+                                @endforeach
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Amount (ETB)</label>
+                            <input type="number" step="0.01" min="1" max="{{ $invoice->balance }}" name="amount" value="{{ $invoice->balance }}" class="form-control" required>
+                        </div>
+                    </div>
+                    <div class="box-footer">
+                        <button type="submit" class="btn btn-primary pull-right"><i class="fa fa-credit-card"></i> Pay Online Now</button>
+                    </div>
+                </form>
+            </div>
+            @endif
             @endif
         </div>
 
@@ -110,6 +135,30 @@
                     </table>
                 </div>
             </div>
+
+            @if(isset($onlineTransactions) && $onlineTransactions->isNotEmpty())
+            <div class="box box-default">
+                <div class="box-header with-border"><h3 class="box-title">Online Checkout Attempts (Chapa / Telebirr)</h3></div>
+                <div class="box-body table-responsive">
+                    <table class="table table-bordered table-condensed">
+                        <thead>
+                            <tr><th>Reference</th><th>Gateway</th><th>Amount (ETB)</th><th>Status</th><th>Gateway Ref</th></tr>
+                        </thead>
+                        <tbody>
+                            @foreach($onlineTransactions as $tx)
+                                <tr>
+                                    <td><code>{{ $tx->tx_ref }}</code></td>
+                                    <td>{{ strtoupper($tx->gateway) }}</td>
+                                    <td>ETB {{ number_format($tx->amount, 2) }}</td>
+                                    <td><span class="label label-{{ $tx->status === 'PAID' ? 'success' : ($tx->status === 'FAILED' ? 'danger' : 'warning') }}">{{ $tx->status }}</span></td>
+                                    <td>{{ $tx->gateway_reference ?: '-' }}</td>
+                                </tr>
+                            @endforeach
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            @endif
         </div>
     </div>
 </section>

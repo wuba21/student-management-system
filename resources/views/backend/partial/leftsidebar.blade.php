@@ -500,6 +500,11 @@
                                     <i class="fa fa-commenting-o"></i> <span>@lang('backend.sms_gateways')</span>
                                 </a>
                             </li>
+                            <li>
+                                <a href="{{ URL::route('settings.payment_gateways') }}">
+                                    <i class="fa fa-credit-card"></i> <span>Online Payments (Chapa/Telebirr)</span>
+                                </a>
+                            </li>
                         @endif
                         @if(auth()->user()->is_super_admin)
                             <li>

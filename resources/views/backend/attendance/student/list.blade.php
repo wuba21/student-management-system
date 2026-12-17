@@ -53,6 +53,13 @@
                             </div>
                         </div>
                         <div class="box-tools pull-right">
+                            @can('student_attendance.edit')
+                                @if($class_id && $section_id && count($attendances))
+                                    <a class="btn btn-warning btn-sm" href="{{ URL::route('student_attendance.edit', ['class' => $class_id, 'section' => $section_id, 'attendance_date' => $attendance_date, 'academic_year' => $acYear]) }}"><i class="fa fa-edit"></i> Edit Sheet</a>
+                                @else
+                                    <a class="btn btn-default btn-sm" href="{{ URL::route('student_attendance.edit') }}"><i class="fa fa-edit"></i> Edit Sheet</a>
+                                @endif
+                            @endcan
                             @can('student_attendance.create')
                                 <a class="btn btn-info btn-sm" href="{{ URL::route('student_attendance.create') }}"><i class="fa fa-plus-circle"></i> Add New</a>
                             @endcan

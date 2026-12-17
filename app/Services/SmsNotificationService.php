@@ -4,17 +4,35 @@ namespace App\Services;
 
 use App\SmsGatewaySetting;
 use Illuminate\Support\Facades\Crypt;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 use Twilio\Exceptions\TwilioException;
 use Twilio\Rest\Client as TwilioClient;
 
 class SmsNotificationService
 {
+    public const PROVIDERS = [
+        'twilio' => 'Twilio (International / Global)',
+        'afromessage' => 'AfroMessage (Ethiopia)',
+        'custom_http' => 'Custom Ethiopian SMS API (JSON POST)',
+    ];
+
     public function isConfigured(): bool
     {
         $settings = SmsGatewaySetting::find(1);
+        if (!$settings || !$settings->enabled || !$settings->auth_token) {
+            return false;
+        }
 
-        return (bool) ($settings && $settings->enabled && $settings->account_sid && $settings->auth_token && $settings->from_number);
+        $provider = strtolower((string) ($settings->provider ?? 'twilio'));
+        if ($provider === 'afromessage') {
+            return (bool) ($settings->account_sid || $settings->sender_id);
+        }
+        if ($provider === 'custom_http') {
+            return (bool) $settings->api_url;
+        }
+
+        return (bool) ($settings->account_sid && $settings->from_number);
     }
 
     public function normalizeEthiopianPhone(?string $phone): ?string
@@ -56,19 +74,80 @@ class SmsNotificationService
             return ['sent' => false, 'reason' => 'gateway_disabled'];
         }
 
-        if (!function_exists('curl_init')) {
+        $provider = strtolower((string) ($settings->provider ?? 'twilio'));
+        if ($provider === 'twilio' && !function_exists('curl_init')) {
             return ['sent' => false, 'reason' => 'curl_missing'];
         }
 
+        $bodyText = mb_substr(trim($message), 0, 480);
+
         try {
             $authToken = Crypt::decrypt($settings->auth_token);
+
+            if ($provider === 'afromessage') {
+                $endpoint = trim((string) ($settings->api_url ?: 'https://api.afromessage.com/api/send'));
+                $payload = [
+                    'to' => $normalized,
+                    'message' => $bodyText,
+                ];
+                if ($settings->account_sid) {
+                    $payload['from'] = $settings->account_sid;
+                }
+                if ($settings->sender_id) {
+                    $payload['sender'] = $settings->sender_id;
+                }
+
+                $response = Http::withToken($authToken)
+                    ->acceptJson()
+                    ->timeout(12)
+                    ->post($endpoint, $payload);
+
+                if (!$response->successful()) {
+                    Log::warning('AfroMessage SMS delivery failed.', [
+                        'to' => $normalized,
+                        'status' => $response->status(),
+                    ]);
+
+                    return ['sent' => false, 'reason' => 'delivery_failed'];
+                }
+
+                return ['sent' => true, 'to' => $normalized, 'provider' => 'afromessage'];
+            }
+
+            if ($provider === 'custom_http') {
+                $endpoint = trim((string) $settings->api_url);
+                if ($endpoint === '') {
+                    return ['sent' => false, 'reason' => 'gateway_disabled'];
+                }
+
+                $response = Http::withToken($authToken)
+                    ->acceptJson()
+                    ->timeout(12)
+                    ->post($endpoint, [
+                        'to' => $normalized,
+                        'message' => $bodyText,
+                        'sender' => $settings->sender_id ?: $settings->from_number,
+                    ]);
+
+                if (!$response->successful()) {
+                    Log::warning('Custom HTTP SMS delivery failed.', [
+                        'to' => $normalized,
+                        'status' => $response->status(),
+                    ]);
+
+                    return ['sent' => false, 'reason' => 'delivery_failed'];
+                }
+
+                return ['sent' => true, 'to' => $normalized, 'provider' => 'custom_http'];
+            }
+
             $client = new TwilioClient($settings->account_sid, $authToken);
             $client->messages->create($normalized, [
                 'from' => $settings->from_number,
-                'body' => mb_substr(trim($message), 0, 480),
+                'body' => $bodyText,
             ]);
 
-            return ['sent' => true, 'to' => $normalized];
+            return ['sent' => true, 'to' => $normalized, 'provider' => 'twilio'];
         } catch (\Throwable $exception) {
             Log::warning('SMS delivery skipped or failed.', [
                 'to' => $normalized,
