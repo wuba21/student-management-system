@@ -148,7 +148,7 @@
                                             <th width="35%">
                                                 <div class="attendance-header-flex">
                                                     <label class="checkbox icheck attendance-check-item">
-                                                        <input type="checkbox" id="presentHeaderToggle" class="dont-style-notMe">
+                                                        <input type="checkbox" id="presentHeaderToggle" class="notMe">
                                                         <span>Is Present?</span>
                                                     </label>
                                                     <label class="checkbox icheck attendance-check-item">
@@ -209,27 +209,18 @@
         window.attendanceUrl = '{{route('student_attendance.index')}}';
         $(document).ready(function () {
             Academic.attendanceInit();
-            var syncingAttendanceHeader = false;
-            function syncAttendancePresentState(isChecked) {
+            function syncAttendancePresentState() {
+                var shouldBePresent = $('#presentHeaderToggle').prop('checked') || $('#toggleCheckboxes').prop('checked');
                 $('.attendance-present-hidden').each(function () {
-                    if (isChecked) {
+                    if (shouldBePresent) {
                         $(this).attr('name', $(this).data('name'));
                     } else {
                         $(this).removeAttr('name');
                     }
                 });
             }
-            $('#presentHeaderToggle, #toggleCheckboxes').on('ifChecked ifUnchecked', function (event) {
-                if (syncingAttendanceHeader) {
-                    return;
-                }
-                syncingAttendanceHeader = true;
-                var isChecked = event.type === 'ifChecked';
-                var action = isChecked ? 'check' : 'uncheck';
-                var otherId = this.id === 'presentHeaderToggle' ? '#toggleCheckboxes' : '#presentHeaderToggle';
-                $(otherId).iCheck(action);
-                syncAttendancePresentState(isChecked);
-                syncingAttendanceHeader = false;
+            $('#presentHeaderToggle, #toggleCheckboxes').on('ifChanged', function () {
+                syncAttendancePresentState();
             });
         });
     </script>
