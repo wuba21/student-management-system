@@ -7,6 +7,15 @@ use Illuminate\Support\Facades\Cache;
 
 class UserObserver
 {
+    private function isCompleteUserModel(User $user): bool
+    {
+        $attributes = $user->getAttributes();
+
+        return array_key_exists('username', $attributes)
+            && array_key_exists('password', $attributes)
+            && array_key_exists('is_super_admin', $attributes);
+    }
+
     public function updating(User $user)
     {
         if ($user->isDirty('email')) {
@@ -19,7 +28,12 @@ class UserObserver
      */
     public function saved(User $user)
     {
-        Cache::put("user.{$user->id}", $user, now()->addMinutes(60));
+        if ($this->isCompleteUserModel($user)) {
+            Cache::put("user.{$user->id}", $user, now()->addMinutes(60));
+            return;
+        }
+
+        Cache::forget("user.{$user->id}");
     }
     /**
      * @param User $user
@@ -33,13 +47,20 @@ class UserObserver
      */
     public function restored(User $user)
     {
-        Cache::put("user.{$user->id}", $user, now()->addMinutes(60));
+        if ($this->isCompleteUserModel($user)) {
+            Cache::put("user.{$user->id}", $user, now()->addMinutes(60));
+            return;
+        }
+
+        Cache::forget("user.{$user->id}");
     }
     /**
      * @param User $user
      */
     public function retrieved(User $user)
     {
-        Cache::add("user.{$user->id}", $user, now()->addMinutes(60));
+        if ($this->isCompleteUserModel($user)) {
+            Cache::add("user.{$user->id}", $user, now()->addMinutes(60));
+        }
     }
 }

@@ -59,6 +59,10 @@ class SuperAdminUnrestrictedAccessTest extends TestCase
             $table->text('two_factor_secret')->nullable();
             $table->text('two_factor_recovery_codes')->nullable();
             $table->timestamp('two_factor_confirmed_at')->nullable();
+            $table->unsignedBigInteger('two_factor_last_used_counter')->nullable();
+            $table->unsignedTinyInteger('failed_login_attempts')->default(0);
+            $table->timestamp('login_failure_window_started_at')->nullable();
+            $table->timestamp('locked_until')->nullable();
             $table->timestamps();
             $table->softDeletes();
             $table->unsignedInteger('created_by')->nullable();
@@ -155,6 +159,18 @@ class SuperAdminUnrestrictedAccessTest extends TestCase
             $table->unsignedBigInteger('notifiable_id');
             $table->text('data');
             $table->timestamp('read_at')->nullable();
+            $table->timestamps();
+        });
+
+        $schema->create('system_audit_logs', function (Blueprint $table) {
+            $table->bigIncrements('id');
+            $table->unsignedInteger('actor_id')->nullable()->index();
+            $table->string('action')->index();
+            $table->string('subject_type')->nullable();
+            $table->string('subject_id')->nullable();
+            $table->string('ip_address', 45)->nullable();
+            $table->text('user_agent')->nullable();
+            $table->json('metadata')->nullable();
             $table->timestamps();
         });
 
@@ -326,5 +342,41 @@ class SuperAdminUnrestrictedAccessTest extends TestCase
         });
         $rolesHtml = view('backend.role.list', ['roles' => Role::get()])->render();
         $this->assertStringContainsString(route('user.role_update', AppHelper::USER_ADMIN), $rolesHtml);
+    }
+
+    public function test_partial_user_queries_do_not_poison_superadmin_cache_on_login()
+    {
+        Cache::flush();
+
+        $superAdmin = User::create([
+            'name' => 'Cache Test Super Admin',
+            'username' => 'cache-super',
+            'email' => 'cachesuper@school.test',
+            'password' => bcrypt('secret123'),
+        ]);
+        $superAdmin->is_super_admin = true;
+        $superAdmin->email_verified_at = now();
+        $superAdmin->force_logout = false;
+        $superAdmin->save();
+        UserRole::create(['user_id' => $superAdmin->id, 'role_id' => AppHelper::USER_ADMIN]);
+
+        // Simulate a partial User query like LoginLockoutService::lockedUntil() and a poisoned cache entry.
+        Cache::forget("user.{$superAdmin->id}");
+        $partial = User::where('username', 'cache-super')->first(['id', 'locked_until']);
+        $this->assertNotNull($partial);
+        $this->assertNull(Cache::get("user.{$superAdmin->id}"));
+
+        // Even if a partial model was somehow cached before, CacheUserProvider must recover the full user.
+        Cache::put("user.{$superAdmin->id}", $partial, now()->addMinutes(5));
+
+        $loginResponse = $this->post(route('login'), [
+            'username' => 'cache-super',
+            'password' => 'secret123',
+        ]);
+        $loginResponse->assertRedirect(route('two_factor.settings'));
+
+        $this->get(route('two_factor.settings'))
+            ->assertOk()
+            ->assertSeeText('Set up an authenticator app');
     }
 }

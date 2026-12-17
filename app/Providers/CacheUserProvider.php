@@ -29,6 +29,21 @@ class CacheUserProvider extends EloquentUserProvider
      */
     public function retrieveById($identifier)
     {
-        return Cache::get("user.$identifier") ?? parent::retrieveById($identifier);
+        $cached = Cache::get("user.$identifier");
+        if (
+            $cached instanceof User
+            && array_key_exists('username', $cached->getAttributes())
+            && array_key_exists('password', $cached->getAttributes())
+            && array_key_exists('is_super_admin', $cached->getAttributes())
+        ) {
+            return $cached;
+        }
+
+        $user = parent::retrieveById($identifier);
+        if ($user) {
+            Cache::put("user.$identifier", $user, now()->addMinutes(60));
+        }
+
+        return $user;
     }
 }
