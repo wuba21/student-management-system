@@ -11,37 +11,34 @@
         #studentListTable td {
             vertical-align: middle;
         }
-        #studentListTable .attendance-col-box {
-            width: 190px;
-            max-width: 100%;
-            margin: 0 auto;
+        #studentListTable th:last-child,
+        #studentListTable td:last-child {
             text-align: left;
+            padding-left: 14px;
+            padding-right: 14px;
         }
-        #studentListTable .attendance-col-title {
-            text-align: center;
-            font-weight: 700;
-            margin-bottom: 4px;
+        #studentListTable .attendance-header-flex {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: nowrap;
+            gap: 20px;
         }
-        #studentListTable .attendance-check-wrap {
+        #studentListTable .attendance-check-item {
             display: inline-flex;
             align-items: center;
-            justify-content: flex-start;
             gap: 8px;
             margin: 0;
             padding: 0;
-        }
-        #studentListTable .attendance-check-wrap label {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            margin: 0;
-            padding-left: 0;
-            font-weight: 600;
+            font-weight: 700;
+            white-space: nowrap;
             cursor: pointer;
         }
-        #studentListTable .attendance-row-label {
-            font-weight: 400;
-            color: #555;
+        #studentListTable .attendance-row-check {
+            display: inline-flex;
+            align-items: center;
+            margin: 0;
+            padding: 0;
         }
     </style>
 @endsection
@@ -146,20 +143,21 @@
                                         <thead>
                                         <tr>
                                             <th width="5%">#</th>
-                                            <th width="55%">Name</th>
+                                            <th width="50%">Name</th>
                                             <th width="10%">Roll No.</th>
                                             {{--<th width="15%">In Time</th>--}}
                                             {{--<th width="15%">Out Time</th>--}}
                                             {{--<th width="5%">Staying Hours</th>--}}
-                                            <th width="30%">
-                                                <div class="attendance-col-box">
-                                                    <div class="attendance-col-title">Is Present?</div>
-                                                    <div class="checkbox icheck attendance-check-wrap">
-                                                        <label>
-                                                            <input type="checkbox" id="toggleCheckboxes" class="dont-style-notMe">
-                                                            <span>Select or Deselect All</span>
-                                                        </label>
-                                                    </div>
+                                            <th width="35%">
+                                                <div class="attendance-header-flex">
+                                                    <label class="checkbox icheck attendance-check-item">
+                                                        <input type="checkbox" id="presentHeaderToggle" class="dont-style-notMe">
+                                                        <span>Is Present?</span>
+                                                    </label>
+                                                    <label class="checkbox icheck attendance-check-item">
+                                                        <input type="checkbox" id="toggleCheckboxes" class="dont-style-notMe">
+                                                        <span>Select or Deselect All</span>
+                                                    </label>
                                                 </div>
                                             </th>
                                         </tr>
@@ -178,13 +176,8 @@
                                                 {{$student->roll_no}}
                                             </td>
                                             <td>
-                                                <div class="attendance-col-box">
-                                                    <div class="checkbox icheck attendance-check-wrap">
-                                                        <label>
-                                                            <input type="checkbox" name="present[{{$student->id}}]">
-                                                            <span class="attendance-row-label">Present</span>
-                                                        </label>
-                                                    </div>
+                                                <div class="checkbox icheck attendance-row-check">
+                                                    <input type="checkbox" name="present[{{$student->id}}]">
                                                 </div>
                                             </td>
                                         </tr>
@@ -220,6 +213,13 @@
         window.attendanceUrl = '{{route('student_attendance.index')}}';
         $(document).ready(function () {
             Academic.attendanceInit();
+            $('#presentHeaderToggle').on('ifChecked ifUnchecked', function (event) {
+                var targetState = event.type === 'ifChecked' ? 'check' : 'uncheck';
+                var $toggleAll = $('#toggleCheckboxes');
+                if ($toggleAll.prop('checked') !== (targetState === 'check')) {
+                    $toggleAll.iCheck(targetState);
+                }
+            });
         });
     </script>
 @endsection
