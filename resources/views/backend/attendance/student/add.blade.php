@@ -5,6 +5,35 @@
 @section('pageTitle') Student Attendance @endsection
 <!-- End block -->
 
+@section('extraStyle')
+    <style>
+        #studentListTable th,
+        #studentListTable td {
+            vertical-align: middle;
+        }
+        #studentListTable .attendance-check-wrap {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            margin: 0;
+            padding: 0;
+        }
+        #studentListTable .attendance-check-wrap label {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin: 0;
+            padding-left: 0;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        #studentListTable .attendance-toggle-row {
+            margin-top: 4px;
+        }
+    </style>
+@endsection
+
 <!-- BEGIN PAGE CONTENT-->
 @section('pageContent')
     <!-- Section header -->
@@ -100,7 +129,8 @@
                                         <input type="hidden" name="class_id" value="{{$class_id}}">
                                         <input type="hidden" name="section_id" value="{{$section_id}}">
                                         <input type="hidden" name="attendance_date" value="{{$attendance_date}}">
-                                    <table id="studentListTable" class="table table-bordered table-striped table-responsive attendance-add">
+                                    <div class="table-responsive">
+                                    <table id="studentListTable" class="table table-bordered table-striped attendance-add" style="width: 100%;">
                                         <thead>
                                         <tr>
                                             <th width="5%">#</th>
@@ -109,11 +139,12 @@
                                             {{--<th width="15%">In Time</th>--}}
                                             {{--<th width="15%">Out Time</th>--}}
                                             {{--<th width="5%">Staying Hours</th>--}}
-                                            <th width="30%">
-                                                Is Present?
-                                                <div class="checkbox icheck inline_icheck">
+                                            <th width="30%" class="text-center">
+                                                <div>Is Present?</div>
+                                                <div class="checkbox icheck attendance-check-wrap attendance-toggle-row">
                                                     <label>
-                                                        <input type="checkbox" id="toggleCheckboxes" class="dont-style-notMe"> <span class="text-bold">Select or Deselect All</span>
+                                                        <input type="checkbox" id="toggleCheckboxes" class="dont-style-notMe">
+                                                        <span>Select or Deselect All</span>
                                                     </label>
                                                 </div>
                                             </th>
@@ -132,8 +163,8 @@
                                             <td>
                                                 {{$student->roll_no}}
                                             </td>
-                                            <td>
-                                                <div class="checkbox icheck inline_icheck">
+                                            <td class="text-center">
+                                                <div class="checkbox icheck attendance-check-wrap">
                                                     <input type="checkbox" name="present[{{$student->id}}]">
                                                 </div>
                                             </td>
@@ -141,6 +172,7 @@
                                         @endforeach
                                         </tbody>
                                     </table>
+                                    </div>
                                         <button type="submit" class="btn btn-info pull-right"><i class="fa fa-plus-circle"></i> Add Attendance</button>
                                     </form>
                                     @endif

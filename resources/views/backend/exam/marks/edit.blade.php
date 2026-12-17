@@ -61,7 +61,7 @@
                                                     @endif
                                                 @endforeach
                                                 <th>Total Marks</th>
-                                                <th>Absent</th>
+                                                <th class="text-center">Absent</th>
                                             </tr>
                                             </thead>
                                             <tbody>
@@ -85,8 +85,8 @@
                                                 <td>
                                                     <input type="text" readonly class="form-control totalMarks" value="{{$marks->total_marks}}">
                                                 </td>
-                                                <td>
-                                                    <div class="checkbox icheck inline_icheck">
+                                                <td class="text-center" style="vertical-align: middle;">
+                                                    <div class="checkbox icheck" style="margin: 0; display: inline-block;">
                                                         <input type="checkbox" @if($marks->present == 0) checked @endif name="absent">
                                                     </div>
                                                 </td>
