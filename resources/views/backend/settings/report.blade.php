@@ -36,8 +36,8 @@
                                 <div class="col-md-3">
                                     <div class="form-group has-feedback">
                                         <label for="background_color">Background Color</label>
-                                        <input type="text" class="form-control  my-colorpicker" name="background_color"
-                                               placeholder="#ff0000" value="@if(isset($metas['report_background_color']) && strlen($metas['report_background_color'])){{ $metas['report_background_color'] }}@else{{old('background_color') }}@endif">
+                                        <input type="text" id="background_color" class="form-control  my-colorpicker" name="background_color"
+                                               placeholder="#ffffff" value="@if(isset($metas['report_background_color']) && strlen($metas['report_background_color'])){{ $metas['report_background_color'] }}@else{{old('background_color', '#ffffff') }}@endif">
                                         <span class="fa fa-info form-control-feedback"></span>
                                         <span class="text-danger">{{ $errors->first('background_color') }}</span>
                                     </div>
@@ -45,10 +45,18 @@
                                 <div class="col-md-3">
                                     <div class="form-group has-feedback">
                                         <label for="text_color">Text Color</label>
-                                        <input type="text" class="form-control  my-colorpicker" name="text_color"
-                                               placeholder="#ff0000" value="@if(isset($metas['report_text_color']) && strlen($metas['report_text_color'])){{ $metas['report_text_color'] }}@else{{old('text_color') }}@endif">
+                                        <input type="text" id="text_color" class="form-control  my-colorpicker" name="text_color"
+                                               placeholder="#1e293b" value="@if(isset($metas['report_text_color']) && strlen($metas['report_text_color'])){{ $metas['report_text_color'] }}@else{{old('text_color', '#1e293b') }}@endif">
                                         <span class="fa fa-info form-control-feedback"></span>
                                         <span class="text-danger">{{ $errors->first('text_color') }}</span>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label>&nbsp;</label><br>
+                                        <button type="button" id="resetReportColorsBtn" class="btn btn-default btn-sm">
+                                            <i class="fa fa-undo"></i> Reset Default Colors
+                                        </button>
                                     </div>
                                 </div>
                                 <div class="col-md-2">
@@ -94,7 +102,10 @@
     <script type="text/javascript">
         $(document).ready(function () {
             Settings.reportInit();
-
+            $('#resetReportColorsBtn').on('click', function () {
+                $('#background_color').val('#ffffff').trigger('change');
+                $('#text_color').val('#1e293b').trigger('change');
+            });
         });
     </script>
 @endsection

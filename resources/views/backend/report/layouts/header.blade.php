@@ -1,30 +1,25 @@
 <div class="report-header">
-    <div class="row">
-        <div class="col-xs-12">
-            <div class="report-info">
-                @if($showLogo && strlen($logo))
-                    <table>
-                        <tr>
-                            <td style="text-align: left" width="40%">
-                                <img src="{{asset('storage/logo/'.$logo)}}" alt="Logo">
-
-                            </td>
-                            <td style="text-align: left;" width="60%">
-                                <h3 class="institute-name">{{$instituteName}}</h3>
-                                <h5 class="institute-address">{{$instituteAddress}}</h5>
-                                <h4 class="report-title">{{$reportTitle}}</h4>
-                                <h5 class="report-subtitle">{!! $reportSubTitle !!}</h5>
-                            </td>
-                        </tr>
-                    </table>
-                @else
-                <h3 class="institute-name">{{$instituteName}}</h3>
-                <h5 class="institute-address">{{$instituteAddress}}</h5>
-                <h4 class="report-title">{{$reportTitle}}</h4>
-                <h5 class="report-subtitle">{!! $reportSubTitle !!}</h5>
+    <table class="report-header-table">
+        <tr>
+            @if($showLogo && strlen($logo))
+                <td class="report-header-logo" width="22%">
+                    <img src="{{asset('storage/logo/'.$logo)}}" alt="Logo">
+                </td>
+                <td class="report-header-center" width="56%">
+            @else
+                <td class="report-header-spacer" width="22%"></td>
+                <td class="report-header-center" width="56%">
+            @endif
+                    <h3 class="institute-name">{{$instituteName}}</h3>
+                    <h5 class="institute-address">{{$instituteAddress}}</h5>
+                    <h4 class="report-title">{{$reportTitle}}</h4>
+                    <h5 class="report-subtitle">{!! $reportSubTitle !!}</h5>
+                </td>
+            <td class="report-header-meta" width="22%">
+                @if($showDate)
+                    <div class="print-date">Print Date:<br>{{ \App\Http\Helpers\CalendarHelper::formatDual(now()) }}</div>
                 @endif
-            </div>
-            @if($showDate)<small class="print-date">Print Date: {{ \App\Http\Helpers\CalendarHelper::formatDual(now()) }}</small>@endif
-        </div>
-    </div>
+            </td>
+        </tr>
+    </table>
 </div>

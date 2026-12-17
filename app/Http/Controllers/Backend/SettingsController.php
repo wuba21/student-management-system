@@ -418,12 +418,12 @@ class SettingsController extends Controller
 
             AppMeta::updateOrCreate(
                 ['meta_key' => 'report_background_color'],
-                ['meta_value' => $request->get('background_color', '')]
+                ['meta_value' => $request->get('background_color') ?: '#ffffff']
             );
 
             AppMeta::updateOrCreate(
                 ['meta_key' => 'report_text_color'],
-                ['meta_value' => $request->get('text_color', '')]
+                ['meta_value' => $request->get('text_color') ?: '#1e293b']
             );
 
             Cache::forget('app_settings');
