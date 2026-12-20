@@ -177,13 +177,13 @@
                                     <label for="">Full Name</label>
                                 </div>
                                 <div class="col-md-3">
-                                    <p for="">: {{$student->student->name}} @if(strlen($student->student->nick_name))[{{$student->student->nick_name}}]@endif</p>
+                                    <p for="">{{$student->student->name}} @if(strlen($student->student->nick_name))[{{$student->student->nick_name}}]@endif</p>
                                 </div>
                                 <div class="col-md-3">
                                     <label for="">Date of Birth</label>
                                 </div>
                                 <div class="col-md-3">
-                                    <p for="">: {{$student->student->dob}}</p>
+                                    <p for="">{{ $student->student->dob ?: '—' }}</p>
                                 </div>
                             </div>
                             <div class="row">
@@ -191,13 +191,13 @@
                                     <label for="">Gender</label>
                                 </div>
                                 <div class="col-md-3">
-                                    <p for="">: {{$student->student->gender}}</p>
+                                    <p for="">{{ $student->student->gender ?: '—' }}</p>
                                 </div>
                                 <div class="col-md-3">
                                     <label for="">Religion</label>
                                 </div>
                                 <div class="col-md-3">
-                                    <p for="">: {{$student->student->religion}}</p>
+                                    <p for="">{{ $student->student->religion ?: '—' }}</p>
                                 </div>
                             </div>
                             <div class="row">
@@ -205,13 +205,13 @@
                                     <label for="">Blood Group</label>
                                 </div>
                                 <div class="col-md-3">
-                                    <p for="">: {{$student->student->blood_group}}</p>
+                                    <p for="">{{ $student->student->blood_group ?: '—' }}</p>
                                 </div>
                                 <div class="col-md-3">
                                     <label for="">Nationality</label>
                                 </div>
                                 <div class="col-md-3">
-                                    <p for="">: {{$student->student->nationality}}</p>
+                                    <p for="">{{ $student->student->nationality ?: '—' }}</p>
                                 </div>
                             </div>
                                 <div class="row">
@@ -219,13 +219,13 @@
                                     <label for="">Email</label>
                                 </div>
                                 <div class="col-md-3">
-                                    <p for="">: {{$student->student->email}}</p>
+                                    <p for="">{{ $student->student->email ?: '—' }}</p>
                                 </div>
                                 <div class="col-md-3">
                                     <label for="">Phone No.</label>
                                 </div>
                                 <div class="col-md-3">
-                                    <p for="">: {{$student->student->phone_no}}</p>
+                                    <p for="">{{ $student->student->phone_no ?: '—' }}</p>
                                 </div>
                             </div>
                             <div class="row">
@@ -233,13 +233,13 @@
                                     <label for="">Extra Curricular Activities </label>
                                 </div>
                                 <div class="col-md-3">
-                                    <p for="">: {{ $student->student->extra_activity ?: '—' }}</p>
+                                    <p for="">{{ $student->student->extra_activity ?: '—' }}</p>
                                 </div>
                                 <div class="col-md-3">
                                     <label for="">Note</label>
                                 </div>
                                 <div class="col-md-3">
-                                    <p for="">: {{ $student->student->note ?: '—' }}</p>
+                                    <p for="">{{ $student->student->note ?: '—' }}</p>
                                 </div>
                             </div>
                             <p class="text-info" style="font-size: 16px;border-bottom: 1px solid #eee;">Parents Info:</p>
@@ -248,13 +248,13 @@
                                     <label for="">Father Name </label>
                                 </div>
                                 <div class="col-md-3">
-                                    <p for="">: {{ $student->student->father_name ?: '—' }}</p>
+                                    <p for="">{{ $student->student->father_name ?: '—' }}</p>
                                 </div>
                                 <div class="col-md-3">
                                     <label for="">Father Phone No.</label>
                                 </div>
                                 <div class="col-md-3">
-                                    <p for="">: {{ $student->student->father_phone_no ?: '—' }}</p>
+                                    <p for="">{{ $student->student->father_phone_no ?: '—' }}</p>
                                 </div>
                             </div>
                             <div class="row">
@@ -262,13 +262,13 @@
                                     <label for="">Mother Name </label>
                                 </div>
                                 <div class="col-md-3">
-                                    <p for="">: {{ $student->student->mother_name ?: '—' }}</p>
+                                    <p for="">{{ $student->student->mother_name ?: '—' }}</p>
                                 </div>
                                 <div class="col-md-3">
                                     <label for="">Mother Phone No.</label>
                                 </div>
                                 <div class="col-md-3">
-                                    <p for="">: {{ $student->student->mother_phone_no ?: '—' }}</p>
+                                    <p for="">{{ $student->student->mother_phone_no ?: '—' }}</p>
                                 </div>
                             </div>
                             <div class="row">
@@ -276,13 +276,13 @@
                                     <label for="">Guardian Name </label>
                                 </div>
                                 <div class="col-md-3">
-                                    <p for="">: {{ $student->student->guardian ?: '—' }}</p>
+                                    <p for="">{{ $student->student->guardian ?: '—' }}</p>
                                 </div>
                                 <div class="col-md-3">
                                     <label for="">Guardian Phone No.</label>
                                 </div>
                                 <div class="col-md-3">
-                                    <p for="">: {{ $student->student->guardian_phone_no ?: '—' }}</p>
+                                    <p for="">{{ $student->student->guardian_phone_no ?: '—' }}</p>
                                 </div>
                             </div>
                             <div class="row">
@@ -290,13 +290,13 @@
                                     <label for="">Present Address </label>
                                 </div>
                                 <div class="col-md-3">
-                                    <p for="">: {{ $student->student->present_address ?: '—' }}</p>
+                                    <p for="">{{ $student->student->present_address ?: '—' }}</p>
                                 </div>
                                 <div class="col-md-3">
                                     <label for="">Permanent Address</label>
                                 </div>
                                 <div class="col-md-3">
-                                    <p for="">: {{ $student->student->permanent_address ?: '—' }}</p>
+                                    <p for="">{{ $student->student->permanent_address ?: '—' }}</p>
                                 </div>
                             </div>
                             <p class="text-info" style="font-size: 16px;border-bottom: 1px solid #eee;">Academic Info:</p>
@@ -305,13 +305,13 @@
                                     <label for="">Academic Year</label>
                                 </div>
                                 <div class="col-md-3">
-                                    <p for="">: {{ optional($student->acYear)->title ?: '—' }}</p>
+                                    <p for="">{{ optional($student->acYear)->title ?: '—' }}</p>
                                 </div>
                                 <div class="col-md-3">
                                     <label for="">Registration No.</label>
                                 </div>
                                 <div class="col-md-3">
-                                    <p for="">: {{ $student->regi_no ?: '—' }}</p>
+                                    <p for="">{{ $student->regi_no ?: '—' }}</p>
                                 </div>
 
                             </div>
@@ -320,13 +320,13 @@
                                     <label for="">Class</label>
                                 </div>
                                 <div class="col-md-3">
-                                    <p for="">: {{ optional($student->class)->name ?: '—' }}</p>
+                                    <p for="">{{ optional($student->class)->name ?: '—' }}</p>
                                 </div>
                                 <div class="col-md-3">
                                     <label for="">Section </label>
                                 </div>
                                 <div class="col-md-3">
-                                    <p for="">: {{ optional($student->section)->name ?: '—' }}</p>
+                                    <p for="">{{ optional($student->section)->name ?: '—' }}</p>
                                 </div>
                             </div>
                             <div class="row">
@@ -334,13 +334,13 @@
                                     <label for="">Roll No.</label>
                                 </div>
                                 <div class="col-md-3">
-                                    <p for="">: {{ $student->roll_no ?: '—' }}</p>
+                                    <p for="">{{ $student->roll_no ?: '—' }}</p>
                                 </div>
                                 <div class="col-md-3">
                                     <label for="">Shift</label>
                                 </div>
                                 <div class="col-md-3">
-                                    <p for="">: {{ $student->shift ?: '—' }}</p>
+                                    <p for="">{{ $student->shift ?: '—' }}</p>
                                 </div>
                             </div>
                             <div class="row">
@@ -348,13 +348,13 @@
                                     <label for="">Board Registration No.</label>
                                 </div>
                                 <div class="col-md-3">
-                                    <p for="">: {{ $student->board_regi_no ?: '—' }}</p>
+                                    <p for="">{{ $student->board_regi_no ?: '—' }}</p>
                                 </div>
                                 <div class="col-md-3">
                                     <label for="">Card No.</label>
                                 </div>
                                 <div class="col-md-3">
-                                    <p for="">: {{ $student->card_no ?: '—' }}</p>
+                                    <p for="">{{ $student->card_no ?: '—' }}</p>
                                 </div>
                             </div>
 
@@ -363,13 +363,13 @@
                                     <label for="">Notification SMS No.</label>
                                 </div>
                                 <div class="col-md-3">
-                                    <p for="">: {{ \Illuminate\Support\Arr::get(AppHelper::STUDENT_SMS_NOTIFICATION_NO, $student->student->sms_receive_no, '—') }}</p>
+                                    <p for="">{{ \Illuminate\Support\Arr::get(AppHelper::STUDENT_SMS_NOTIFICATION_NO, $student->student->sms_receive_no, '—') }}</p>
                                 </div>
                                 <div class="col-md-3">
                                     <label for="">Siblings</label>
                                 </div>
                                 <div class="col-md-3">
-                                    <p for="">: {{ $student->student->siblings ?: '—' }}</p>
+                                    <p for="">{{ $student->student->siblings ?: '—' }}</p>
                                 </div>
                             </div>
                             <div class="row">
@@ -377,13 +377,13 @@
                                     <label for="">Username</label>
                                 </div>
                                 <div class="col-md-3">
-                                    <p for="">: {{ $username ?: '—' }}</p>
+                                    <p for="">{{ $username ?: '—' }}</p>
                                 </div>
                                 <div class="col-md-3">
                                     <label for="">Status</label>
                                 </div>
                                 <div class="col-md-3">
-                                    <p for="">:
+                                    <p for="">
                                         @if($student->status)
                                             <span class="bg-green badge">Active</span>
                                         @else

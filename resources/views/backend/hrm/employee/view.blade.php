@@ -151,13 +151,13 @@
                                                 <label for="">Full Name</label>
                                             </div>
                                             <div class="col-md-3">
-                                                <p for="">: {{$employee->name}}</p>
+                                                <p for="">{{$employee->name}}</p>
                                             </div>
                                             <div class="col-md-3">
                                                 <label for="">Date of Birth</label>
                                             </div>
                                             <div class="col-md-3">
-                                                <p for="">: {{$employee->dob}}</p>
+                                                <p for="">{{$employee->dob}}</p>
                                             </div>
                                         </div>
                                         <div class="row">
@@ -165,13 +165,13 @@
                                                 <label for="">Qualification</label>
                                             </div>
                                             <div class="col-md-3">
-                                                <p for="">: {{$employee->qualification}}</p>
+                                                <p for="">{{$employee->qualification}}</p>
                                             </div>
                                             <div class="col-md-3">
                                                 <label for="">Designation</label>
                                             </div>
                                             <div class="col-md-3">
-                                                <p for="">: {{$employee->designation}}</p>
+                                                <p for="">{{$employee->designation}}</p>
                                             </div>
                                         </div>
                                         <div class="row">
@@ -179,13 +179,13 @@
                                                 <label for="">Gender</label>
                                             </div>
                                             <div class="col-md-3">
-                                                <p for="">: {{$employee->gender}}</p>
+                                                <p for="">{{$employee->gender}}</p>
                                             </div>
                                             <div class="col-md-3">
                                                 <label for="">Religion</label>
                                             </div>
                                             <div class="col-md-3">
-                                                <p for="">: {{$employee->religion}}</p>
+                                                <p for="">{{$employee->religion}}</p>
                                             </div>
                                         </div>
                                         @if($employee->leave_date)
@@ -194,13 +194,13 @@
                                                     <label for="">Join Date</label>
                                                 </div>
                                                 <div class="col-md-3">
-                                                    <p for="">: {{ \App\Http\Helpers\CalendarHelper::formatDual($employee->joining_date) }}</p>
+                                                    <p for="">{{ \App\Http\Helpers\CalendarHelper::formatDual($employee->joining_date) }}</p>
                                                 </div>
                                                 <div class="col-md-3">
                                                     <label for="">Leave Date</label>
                                                 </div>
                                                 <div class="col-md-3">
-                                                    <p for="">: {{ \App\Http\Helpers\CalendarHelper::formatDual($employee->leave_date) }}</p>
+                                                    <p for="">{{ \App\Http\Helpers\CalendarHelper::formatDual($employee->leave_date) }}</p>
                                                 </div>
                                             </div>
                                             <div class="row">
@@ -208,7 +208,7 @@
                                                     <label for="">Username</label>
                                                 </div>
                                                 <div class="col-md-3">
-                                                    <p for="">: {{$employee->user->username}}</p>
+                                                    <p for="">{{$employee->user->username}}</p>
                                                 </div>
                                             </div>
                                         @else
@@ -217,13 +217,13 @@
                                                     <label for="">Join Date</label>
                                                 </div>
                                                 <div class="col-md-3">
-                                                    <p for="">: {{ \App\Http\Helpers\CalendarHelper::formatDual($employee->joining_date) }}</p>
+                                                    <p for="">{{ \App\Http\Helpers\CalendarHelper::formatDual($employee->joining_date) }}</p>
                                                 </div>
                                                 <div class="col-md-3">
                                                     <label for="">Username</label>
                                                 </div>
                                                 <div class="col-md-3">
-                                                    <p for="">: {{$employee->user->username}}</p>
+                                                    <p for="">{{$employee->user->username}}</p>
                                                 </div>
                                             </div>
                                         @endif
@@ -232,7 +232,7 @@
                                                 <label for="">Address</label>
                                             </div>
                                             <div class="col-md-3">
-                                                <p for="">: {{$employee->address}}</p>
+                                                <p for="">{{$employee->address}}</p>
                                             </div>
                                             <div class="col-md-3">
                                                 <label for="">Signature</label>
