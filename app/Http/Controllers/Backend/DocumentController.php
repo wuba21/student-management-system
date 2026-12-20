@@ -64,17 +64,58 @@ class DocumentController extends Controller
         $classId = (int) $request->query('class_id', 0);
         $sectionId = (int) $request->query('section_id', 0);
 
-        $registrations = Registration::with(['student', 'class', 'section', 'acYear'])
-            ->where('academic_year_id', $yearId)
-            ->where('class_id', $classId)
-            ->when($sectionId, function ($q) use ($sectionId) {
-                $q->where('section_id', $sectionId);
+        $selectedIds = collect((array) $request->query('registration_ids', []))
+            ->map(function ($id) {
+                return (int) $id;
             })
-            ->where('status', AppHelper::ACTIVE)
-            ->orderBy('roll_no')
-            ->get();
+            ->filter(function ($id) {
+                return $id > 0;
+            })
+            ->unique()
+            ->values()
+            ->all();
 
-        return view('backend.documents.id_cards_print', compact('registrations'));
+        $query = Registration::with(['student', 'class', 'section', 'acYear'])
+            ->where('status', AppHelper::ACTIVE)
+            ->orderBy('roll_no');
+
+        if (!empty($selectedIds)) {
+            $query->whereIn('id', $selectedIds);
+        } else {
+            if ($yearId > 0) {
+                $query->where('academic_year_id', $yearId);
+            }
+            $query->where('class_id', $classId);
+            if ($sectionId > 0) {
+                $query->where('section_id', $sectionId);
+            }
+        }
+
+        $registrations = $query->get();
+        $appSettings = AppHelper::getAppSettings(null, true);
+        $showBack = $request->query('side', 'both') !== 'front';
+
+        $barcodes = [];
+        if (class_exists(\Picqer\Barcode\BarcodeGeneratorSVG::class)) {
+            $generator = new \Picqer\Barcode\BarcodeGeneratorSVG();
+            foreach ($registrations as $reg) {
+                $code = trim((string) (optional($reg->student)->student_code ?: $reg->regi_no));
+                if ($code !== '') {
+                    try {
+                        $barcodes[$reg->id] = $generator->getBarcode($code, $generator::TYPE_CODE_128, 1.4, 28);
+                    } catch (\Throwable $e) {
+                        $barcodes[$reg->id] = '';
+                    }
+                }
+            }
+        }
+
+        return view('backend.documents.id_cards_print', compact(
+            'registrations',
+            'appSettings',
+            'barcodes',
+            'showBack'
+        ));
     }
 
     public function transcript(Request $request)

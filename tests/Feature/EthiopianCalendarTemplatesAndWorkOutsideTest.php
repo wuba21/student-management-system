@@ -345,6 +345,8 @@ class EthiopianCalendarTemplatesAndWorkOutsideTest extends TestCase
             ->withSession(['two_factor.verified_user_id' => $admin->id])
             ->get('/settings/templates')
             ->assertOk()
+            ->assertSee('Alert Categories')
+            ->assertSee('Live Sample Preview')
             ->assertSee('student_absent')
             ->assertSee('fee_payment_receipt')
             ->assertSee('exam_result_published');

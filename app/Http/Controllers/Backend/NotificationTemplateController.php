@@ -3,21 +3,44 @@
 namespace App\Http\Controllers\Backend;
 
 use App\Http\Controllers\Controller;
+use App\Http\Helpers\AppHelper;
 use App\NotificationTemplate;
 use App\Services\AuditLogger;
 use App\Services\NotificationTemplateService;
+use App\Services\SmsNotificationService;
+use App\SmsGatewaySetting;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Schema;
 
 class NotificationTemplateController extends Controller
 {
-    public function index(NotificationTemplateService $service)
+    public function index(NotificationTemplateService $service, SmsNotificationService $smsService)
     {
         $service->ensureDefaultsExist();
         $templates = NotificationTemplate::orderBy('id')->get();
 
+        $institute = Schema::hasTable('app_metas')
+            ? (AppHelper::getAppSettings('institute_settings') ?? [])
+            : [];
+        $schoolName = $institute['name'] ?? config('app.name', 'TINISHU METTI HIGH SCHOOL');
+
+        $smsConfigured = false;
+        $smsProviderLabel = 'Not Configured';
+        if (Schema::hasTable('sms_gateway_settings')) {
+            $smsConfigured = $smsService->isConfigured();
+            $gatewayRow = SmsGatewaySetting::find(1);
+            if ($gatewayRow && !empty($gatewayRow->provider)) {
+                $smsProviderLabel = SmsNotificationService::PROVIDERS[strtolower((string) $gatewayRow->provider)] ?? strtoupper((string) $gatewayRow->provider);
+            }
+        }
+
         return view('backend.settings.notification_templates', [
             'templates' => $templates,
+            'smsConfigured' => $smsConfigured,
+            'smsProviderLabel' => $smsProviderLabel,
+            'schoolName' => $schoolName,
             'sampleVariables' => [
+                'school_name' => $schoolName,
                 'student_name' => 'Selamawit Tadesse',
                 'regi_no' => '269001',
                 'class_name' => 'Grade 9',
@@ -70,6 +93,7 @@ class NotificationTemplateController extends Controller
         ]);
 
         return redirect()->route('settings.templates')
+            ->with('active_template_id', $template->id)
             ->with('success', "Template \"{$template->name}\" updated.");
     }
 
@@ -94,6 +118,7 @@ class NotificationTemplateController extends Controller
         $auditLogger->record('notification_template.reset', $template, ['template_key' => $template->template_key]);
 
         return redirect()->route('settings.templates')
+            ->with('active_template_id', $template->id)
             ->with('success', "Template \"{$template->name}\" restored to Ethiopian default.");
     }
 }

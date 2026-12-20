@@ -44,6 +44,14 @@ class EthiopianHighSchoolModulesTest extends TestCase
 
         $schema = Schema::connection('sqlite');
 
+        $schema->create('app_metas', function (Blueprint $table) {
+            $table->increments('id');
+            $table->string('meta_key');
+            $table->text('meta_value')->nullable();
+            $table->timestamps();
+            $table->softDeletes();
+        });
+
         $schema->create('users', function (Blueprint $table) {
             $table->increments('id');
             $table->string('name');
@@ -572,5 +580,29 @@ class EthiopianHighSchoolModulesTest extends TestCase
         );
 
         $this->assertSame(1, $view->getData()['selectedChild']->id);
+    }
+
+    public function test_student_id_card_preview_and_print_renders_front_back_barcode_and_selected_cards()
+    {
+        $docController = app(DocumentController::class);
+
+        $preview = $docController->idCards(Request::create('/documents/id-cards', 'GET', [
+            'academic_year_id' => 1,
+            'class_id' => 1,
+            'section_id' => 1,
+        ]));
+        $this->assertCount(1, $preview->getData()['registrations']);
+
+        $printResponse = $docController->idCardsPrint(Request::create('/documents/id-cards/print', 'GET', [
+            'registration_ids' => [1],
+        ]));
+        $html = $printResponse->render();
+
+        $this->assertStringContainsString('Student Identity Card', $html);
+        $this->assertStringContainsString('Selamawit Tadesse', $html);
+        $this->assertStringContainsString('TMHS-001', $html);
+        $this->assertStringContainsString('2592001', $html);
+        $this->assertStringContainsString('Student Card Terms', $html);
+        $this->assertStringContainsString('<svg', $html);
     }
 }

@@ -33,7 +33,12 @@ class ComposerServiceProvider extends ServiceProvider
                 'backend.user.forgot',
                 'backend.user.reset',
                 'backend.user.lock',
-                'backend.settings.institute'
+                'backend.settings.institute',
+                'backend.documents.id_cards_print',
+                'backend.documents.clearance_print',
+                'backend.fees.receipt',
+                'backend.payroll.payslip',
+                'backend.timetable.print',
             ],
             'App\Http\ViewComposers\BackendMasterComposer'
         );
