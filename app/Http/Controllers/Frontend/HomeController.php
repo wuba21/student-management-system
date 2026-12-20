@@ -184,19 +184,49 @@ class HomeController extends Controller
             }
 
             //now send mail
+            $institute = \Illuminate\Support\Facades\Schema::hasTable('app_metas')
+                ? (\App\Http\Helpers\AppHelper::getAppSettings('institute_settings') ?? [])
+                : [];
+            $contactEmail = \Illuminate\Support\Facades\Schema::hasTable('site_metas')
+                ? trim((string) SiteMeta::where('meta_key', 'contact_email')->value('meta_value'))
+                : '';
+            $instituteEmail = trim((string) ($institute['email'] ?? ''));
+            $configEmail = trim((string) config('app.mail_receiver', 'wubante92@gmail.com'));
+
+            $receiverEmail = collect([$contactEmail, $instituteEmail, $configEmail, 'wubante92@gmail.com'])
+                ->first(function ($candidate) {
+                    return $candidate !== '' && filter_var($candidate, FILTER_VALIDATE_EMAIL);
+                });
+
+            $senderEmail = trim((string) $request->get('email'));
+            $senderName = trim((string) $request->get('name'));
+            $subjectText = trim((string) $request->get('subject', ''));
+            if ($subjectText === '') {
+                $subjectText = 'Contact Message';
+            }
+
             $data = [
-                'from' =>  $request->get('email'),
-                'name' => $request->get('name'),
-                'to'  => config('app.mail_receiver', 'wubante92@gmail.com'),
-                'subject' => "[".$request->get('name')."] ".$request->get('subject', 'Contact Message'),
-                'body' => (string) $request->get('message')
+                'from' => $senderEmail,
+                'name' => $senderName,
+                'to' => $receiverEmail,
+                'subject' => "[{$senderName}] {$subjectText}",
+                'body' => (string) $request->get('message'),
             ];
 
-            Mail::raw($data['body'], function ($message) use ($data) {
-                $message->to($data['to'])
-                    ->replyTo($data['from'], $data['name'])
-                    ->subject($data['subject']);
-            });
+            try {
+                Mail::raw($data['body'], function ($message) use ($data) {
+                    $message->to($data['to'])
+                        ->replyTo($data['from'], $data['name'])
+                        ->subject($data['subject']);
+                });
+            } catch (\Throwable $e) {
+                report($e);
+
+                return response()->json([
+                    'info' => 'error',
+                    'message' => 'Failed to send email right now. Please try again later.',
+                ]);
+            }
 
             $response = [
                 'info' => 'success',

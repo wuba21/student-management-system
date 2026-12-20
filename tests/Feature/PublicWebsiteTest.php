@@ -8,6 +8,7 @@ use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Schema;
 use Tests\TestCase;
 
@@ -275,5 +276,59 @@ class PublicWebsiteTest extends TestCase
         $this->assertSame('existing-logo2x.png', $updated['logo2x']);
         $this->assertSame('existing-favicon.png', $updated['favicon']);
         $this->assertSame('https://facebook.com/tinishumetti', $updated['facebook']);
+    }
+
+    public function test_contact_us_sends_email_to_institute_email_when_site_contact_email_is_empty()
+    {
+        config(['app.mail_receiver' => 'old-receiver@example.com']);
+        Mail::shouldReceive('raw')
+            ->once()
+            ->withArgs(function ($body, $callback) {
+                $mailer = \Mockery::mock();
+                $mailer->shouldReceive('to')->once()->with('wubante92@gmail.com')->andReturnSelf();
+                $mailer->shouldReceive('replyTo')->once()->with('visitor@example.com', 'Abebe Bikila')->andReturnSelf();
+                $mailer->shouldReceive('subject')->once()->with('[Abebe Bikila] Admission Question')->andReturnSelf();
+                $callback($mailer);
+
+                return $body === 'When does registration open?';
+            });
+
+        $this->post('/contact-us', [
+            'name' => 'Abebe Bikila',
+            'email' => 'visitor@example.com',
+            'subject' => 'Admission Question',
+            'message' => 'When does registration open?',
+        ])->assertOk()->assertJson([
+            'info' => 'success',
+        ]);
+    }
+
+    public function test_contact_us_prefers_configured_site_contact_email()
+    {
+        SiteMeta::create([
+            'meta_key' => 'contact_email',
+            'meta_value' => 'wubante92@gmail.com',
+        ]);
+
+        Mail::shouldReceive('raw')
+            ->once()
+            ->withArgs(function ($body, $callback) {
+                $mailer = \Mockery::mock();
+                $mailer->shouldReceive('to')->once()->with('wubante92@gmail.com')->andReturnSelf();
+                $mailer->shouldReceive('replyTo')->once()->with('parent@example.com', 'Kebede Tadesse')->andReturnSelf();
+                $mailer->shouldReceive('subject')->once()->with('[Kebede Tadesse] Contact Message')->andReturnSelf();
+                $callback($mailer);
+
+                return str_contains($body, 'Hello from parent');
+            });
+
+        $this->post('/contact-us', [
+            'name' => 'Kebede Tadesse',
+            'email' => 'parent@example.com',
+            'subject' => '',
+            'message' => 'Hello from parent portal test',
+        ])->assertOk()->assertJson([
+            'info' => 'success',
+        ]);
     }
 }

@@ -104,6 +104,17 @@
         L.marker([{{ $mapLat }}, {{ $mapLng }}]).addTo(map)
             .bindPopup(contentString)
             .openPopup();
+
+        $(document).ajaxComplete(function (event, xhr, settings) {
+            if (settings && settings.url && settings.url.indexOf('/contact-us') !== -1) {
+                $('.supportForm .cws-button').show();
+                if (xhr.status >= 400) {
+                    $('.email_server_responce').html(
+                        "<div class='message_box error-box'><div class='message_box_header'>Error</div><p>Unable to send your message right now. Please try again.</p></div>"
+                    ).show();
+                }
+            }
+        });
 	</script>
 
 @endsection
