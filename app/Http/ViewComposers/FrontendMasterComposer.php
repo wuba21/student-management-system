@@ -12,15 +12,16 @@ class FrontendMasterComposer
     {
         //get site meta values
         $metas = AppHelper::getSiteMetas();
+        $institute = AppHelper::getAppSettings('institute_settings') ?? [];
 
         $GA_TRACKING_ID = isset($metas['ga_tracking_id']) ? $metas['ga_tracking_id'] : null;
 
         $siteInfo = [
-            'address' => isset($metas['contact_address']) ? $metas['contact_address'] : '',
-            'phone' => isset($metas['contact_phone']) ? $metas['contact_phone'] : '',
-            'email' => isset($metas['contact_email']) ? $metas['contact_email'] : 'wubante92@gmail.com',
-            'name' => 'TINISHU METTI HIGH SCHOOL',
-            'short_name' => 'METTI',
+            'address' => !empty($metas['contact_address']) ? $metas['contact_address'] : ($institute['address'] ?? ''),
+            'phone' => !empty($metas['contact_phone']) ? $metas['contact_phone'] : ($institute['phone_no'] ?? ''),
+            'email' => !empty($metas['contact_email']) ? $metas['contact_email'] : ($institute['email'] ?? 'wubante92@gmail.com'),
+            'name' => !empty($institute['name']) ? $institute['name'] : 'TINISHU METTI HIGH SCHOOL',
+            'short_name' => !empty($institute['short_name']) ? $institute['short_name'] : 'METTI',
             'logo' => '',
             'logo2x' => '',
             'favicon' => '',
@@ -28,21 +29,40 @@ class FrontendMasterComposer
             'instagram' => '',
             'twitter' => '',
             'youtube' => '',
+            'website_link' => $institute['website_link'] ?? url('/'),
         ];
         $upComingEvent = AppHelper::getUpcommingEvent();
         $settings = AppHelper::getWebsiteSettings();
         $info = null;
         if($settings){
             $info = json_decode($settings->meta_value);
-            $siteInfo['name'] = $info->name ?: 'TINISHU METTI HIGH SCHOOL';
-            $siteInfo['short_name'] = $info->short_name ?: 'METTI';
+            if (!empty($info->name)) {
+                $siteInfo['name'] = $info->name;
+            }
+            if (!empty($info->short_name)) {
+                $siteInfo['short_name'] = $info->short_name;
+            }
             $siteInfo['logo'] = $info->logo ?? null;
             $siteInfo['logo2x'] = $info->logo2x ?? null;
             $siteInfo['favicon'] = $info->favicon ?? null;
-            $siteInfo['facebook'] = $info->facebook;
-            $siteInfo['instagram'] = $info->instagram;
-            $siteInfo['twitter'] = $info->twitter;
-            $siteInfo['youtube'] = $info->youtube;
+            $siteInfo['facebook'] = trim((string) ($info->facebook ?? ''));
+            $siteInfo['instagram'] = trim((string) ($info->instagram ?? ''));
+            $siteInfo['twitter'] = trim((string) ($info->twitter ?? ''));
+            $siteInfo['youtube'] = trim((string) ($info->youtube ?? ''));
+        }
+
+        if (!empty($siteInfo['logo']) && file_exists(public_path('storage/site/' . $siteInfo['logo']))) {
+            $siteInfo['logo_url'] = asset('storage/site/' . $siteInfo['logo']);
+        } elseif (!empty($institute['logo']) && file_exists(public_path('storage/logo/' . $institute['logo']))) {
+            $siteInfo['logo_url'] = asset('storage/logo/' . $institute['logo']);
+        } else {
+            $siteInfo['logo_url'] = asset('frontend/img/logo.png');
+        }
+
+        if (!empty($siteInfo['favicon']) && file_exists(public_path('storage/site/' . $siteInfo['favicon']))) {
+            $siteInfo['favicon_url'] = asset('storage/site/' . $siteInfo['favicon']);
+        } else {
+            $siteInfo['favicon_url'] = AppHelper::instituteAsset('favicon', 'images/favicon.png');
         }
 
 

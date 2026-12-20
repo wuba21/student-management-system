@@ -23,7 +23,7 @@
 			<main>
 				<div class=" grid-col-row clear-fix">
 
-					@foreach($events as $event)
+					@forelse($events as $event)
 					<div class="grid-col grid-col-4">
 						<!-- blog post -->
 						<div class="blog-post">
@@ -63,7 +63,7 @@
 								@if($event->tags)
 								<div class="tags-post">
 									@foreach(explode(',', $event->tags) as $tag)
-									<a href="#" rel="tag">{{$tag}}</a>
+									<span class="tag">{{$tag}}</span>
 									@endforeach
 								</div>
 									@endif
@@ -71,27 +71,35 @@
 						</div>
 						<!-- / blog post -->
 					</div>
-					@endforeach
+					@empty
+					<div class="grid-col grid-col-12">
+						<div class="info-boxes warning-message">
+							<p>@lang('site.empty_content')</p>
+						</div>
+					</div>
+					@endforelse
 
 
 				</div>
 
+				@if($events->hasPages())
 				<!-- pagination -->
 				<div class="page-pagination clear-fix">
 
-					<a title="prev"  @if($events->previousPageUrl()) href="{{$events->previousPageUrl()}}" @else href="#"  class="disabled" @endif>
+					<a title="prev"  @if($events->previousPageUrl()) href="{{$events->previousPageUrl()}}" @else href="javascript:void(0)"  class="disabled" @endif>
 						<i class="fa fa-angle-double-left"></i>
 					</a>
-					<a href="#" class="active">
+					<a href="javascript:void(0)" class="active">
 						{{AppHelper::translateNumber($events->currentPage())}}
 					</a>
-					<a title="next" @if($events->nextPageUrl()) href="{{$events->nextPageUrl()}}" @else href="#"  class="disabled" @endif>
+					<a title="next" @if($events->nextPageUrl()) href="{{$events->nextPageUrl()}}" @else href="javascript:void(0)"  class="disabled" @endif>
 						<i class="fa fa-angle-double-right"></i>
 					</a>
 
 
 				</div>
 				<!-- / pagination -->
+				@endif
 			</main>
 		</div>
 

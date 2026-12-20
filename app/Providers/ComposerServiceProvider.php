@@ -19,6 +19,7 @@ class ComposerServiceProvider extends ServiceProvider
         View::composer(
             [
                 'frontend.layouts.master',
+                'frontend.home',
                 'frontend.contact_us'
             ],
             'App\Http\ViewComposers\FrontendMasterComposer'

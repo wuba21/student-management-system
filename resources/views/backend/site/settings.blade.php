@@ -67,25 +67,25 @@
                             </div>
                             <div class="form-group has-feedback">
                                 <label for="facebook">Facebook Link</label>
-                                <input  type="text" class="form-control" name="facebook"  placeholder="url" value="@if($info) {{ $info->facebook }} @endif" maxlength="500">
+                                <input  type="url" class="form-control" name="facebook"  placeholder="https://facebook.com/..." value="{{ old('facebook', $info->facebook ?? '') }}" maxlength="500">
                                 <span class="fa fa-facebook form-control-feedback"></span>
                                 <span class="text-danger">{{ $errors->first('facebook') }}</span>
                             </div>
                             <div class="form-group has-feedback">
                                 <label for="instagram">Instagram Link</label>
-                                <input  type="text" class="form-control" name="instagram"  placeholder="url" value="@if($info) {{ $info->instagram }} @endif" maxlength="500">
+                                <input  type="url" class="form-control" name="instagram"  placeholder="https://instagram.com/..." value="{{ old('instagram', $info->instagram ?? '') }}" maxlength="500">
                                 <span class="fa fa-instagram form-control-feedback"></span>
                                 <span class="text-danger">{{ $errors->first('instagram') }}</span>
                             </div>
                             <div class="form-group has-feedback">
                                 <label for="twitter">Twitter Link</label>
-                                <input  type="text" class="form-control" name="twitter"  placeholder="url" value="@if($info) {{ $info->twitter }} @endif" maxlength="500">
+                                <input  type="url" class="form-control" name="twitter"  placeholder="https://x.com/..." value="{{ old('twitter', $info->twitter ?? '') }}" maxlength="500">
                                 <span class="fa fa-twitter form-control-feedback"></span>
                                 <span class="text-danger">{{ $errors->first('twitter') }}</span>
                             </div>
                             <div class="form-group has-feedback">
                                 <label for="youtube">Youtube Link</label>
-                                <input  type="text" class="form-control" name="youtube"  placeholder="url" value="@if($info) {{ $info->youtube }} @endif" maxlength="500">
+                                <input  type="url" class="form-control" name="youtube"  placeholder="https://youtube.com/..." value="{{ old('youtube', $info->youtube ?? '') }}" maxlength="500">
                                 <span class="fa fa-youtube form-control-feedback"></span>
                                 <span class="text-danger">{{ $errors->first('youtube') }}</span>
                             </div>

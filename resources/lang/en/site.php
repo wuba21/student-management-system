@@ -67,6 +67,9 @@ return [
     'not_found_title' => 'This page doesn\'t exist.',
     'code_500' => '500',
     'code_500_title' => 'Internal Server Error! Contact System Administrator.',
+    'portal_login' => 'Portal Login',
+    'welcome_subtitle' => 'Access classes, academic records, online exam results, and school updates.',
+    'check_results' => 'Check Results',
 
 
 

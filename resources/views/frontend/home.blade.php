@@ -7,6 +7,7 @@
 
 @section('pageContent')
 	<!-- revolution slider -->
+	@if($sliders && $sliders->count())
 	<div class="tp-banner-container">
 		<div class="tp-banner-slider">
 			<ul>
@@ -33,7 +34,7 @@
 								 data-transform_out="opacity:0;s:300;s:1000;" data-start="400">
 								<div class="sl-title">{{$slider->title}}</div>
 								<p>{{$slider->subtitle}}</p>
-								<a href="#" class="cws-button border-radius">@lang('site.apply_now')
+								<a href="{{route('admissions.index')}}" class="cws-button border-radius">@lang('site.apply_now')
 									<i class="fa fa-angle-double-right"></i>
 								</a>
 							</div>
@@ -46,7 +47,7 @@
 								 data-transform_out="opacity:0;s:300;s:1000;" data-start="400">
 								<div class="sl-title">{{$slider->title}}</div>
 								<p>{{$slider->subtitle}}</p>
-								<a href="#" class="cws-button border-radius">@lang('site.apply_now')
+								<a href="{{route('admissions.index')}}" class="cws-button border-radius">@lang('site.apply_now')
 									<i class="fa fa-angle-double-right"></i>
 								</a>
 							</div>
@@ -59,7 +60,7 @@
 								 data-transform_in="opacity:0;s:1000;e:Power2.easeInOut;" data-transform_out="opacity:0;s:300;s:1000;" data-start="400">
 								<div class="sl-title">{{$slider->title}}</div>
 								<p>{{$slider->subtitle}}</p>
-								<a href="#" class="cws-button border-radius">@lang('site.apply_now')
+								<a href="{{route('admissions.index')}}" class="cws-button border-radius">@lang('site.apply_now')
 									<i class="fa fa-angle-double-right"></i>
 								</a>
 							</div>
@@ -69,6 +70,30 @@
 			</ul>
 		</div>
 	</div>
+	@else
+	<div class="parallaxed" style="padding: 80px 0;">
+		<div class="parallax-image" data-parallax-left="0.5" data-parallax-top="0.3" data-parallax-scroll-speed="0.5">
+			<img src="{{ asset('frontend/img/parallax.png') }}" alt="{{$siteInfo['name']}}">
+		</div>
+		<div class="them-mask bg-color-1"></div>
+		<div class="grid-row center-text" style="position: relative; z-index: 2; padding: 30px 15px;">
+			<div class="font-style-1 margin-none">{{ $siteInfo['name'] }}</div>
+			<div class="divider-mini"></div>
+			<p class="parallax-text">{{ $siteInfo['address'] ? $siteInfo['address'] . ' — ' : '' }}@lang('site.welcome_subtitle')</p>
+			<div style="margin-top: 20px;">
+				<a href="{{ route('login') }}" class="cws-button border-radius" style="margin: 5px;">
+					@lang('site.portal_login') <i class="fa fa-sign-in"></i>
+				</a>
+				<a href="{{ route('report.marksheet_pub') }}" class="cws-button bt-color-3 border-radius alt" style="margin: 5px;">
+					@lang('site.check_results') <i class="fa fa-graduation-cap"></i>
+				</a>
+				<a href="{{ route('site.contact_us_view') }}" class="cws-button border-radius alt" style="margin: 5px;">
+					@lang('site.menu_contact_us') <i class="fa fa-envelope-o"></i>
+				</a>
+			</div>
+		</div>
+	</div>
+	@endif
 	<!-- / revolution slider -->
 	<hr class="divider-color">
 	<!-- content -->
@@ -129,7 +154,7 @@
 
 						</div>
 						<div class="grid-col grid-col-6">
-							@if($aboutImages)
+							@if($aboutImages && $aboutImages->count())
 								<div class="owl-carousel full-width-slider">
 									@foreach($aboutImages as $slider)
 										<div class="gallery-item picture">
@@ -283,6 +308,7 @@
 		<section class="fullwidth-background testimonial padding-section">
 			<div class="grid-row">
 				<h2 class="center-text">@lang('site.testimonials')</h2>
+				@if($testimonials && $testimonials->count())
 				<div class="owl-carousel testimonials-carousel">
 					@foreach($testimonials as $test)
 					<div class="gallery-item">
@@ -295,6 +321,9 @@
 						@endforeach
 
 				</div>
+				@else
+				<p class="center-text">@lang('site.empty_content')</p>
+				@endif
 			</div>
 		</section>
 

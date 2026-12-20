@@ -355,6 +355,9 @@ class ReportController extends Controller
                 ->where('exam_id', $exam->id)
                 ->select('registration_id','grade', 'point', 'total_marks')
                 ->first();
+            if(!$result){
+                return redirect()->back()->with('error', 'Result not generated for this student yet!');
+            }
             $result->published_at = Carbon::createFromFormat('Y-m-d', $publishedResult->publish_date)
                 ->format('d/m/Y');
 

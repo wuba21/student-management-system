@@ -22,6 +22,7 @@
 		<!-- content  -->
 		<div class="grid-row">
 			<h2 class="center-text">@lang('site.timeline_title')</h2>
+			@if($timeline && $timeline->count())
 			<div class="time-line">
 				@foreach($timeline as $line)
 					@php
@@ -62,7 +63,12 @@
 					</div>
 				@endforeach
 			</div>
+			@else
+			<div class="info-boxes warning-message">
+				<p>@lang('site.empty_content')</p>
+			</div>
+			@endif
 		</div>
-
-		<!-- / content  -->
+	</div>
+	<!-- / content -->
 @endsection

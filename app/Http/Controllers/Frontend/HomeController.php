@@ -104,8 +104,8 @@ class HomeController extends Controller
 
         $profile = ClassProfile::where('slug',$name)->first();
 
-        if(! $profile){
-            aboart(404);
+        if (! $profile) {
+            abort(404);
         }
 
         return view('frontend.class_details', compact('profile'));
@@ -208,9 +208,19 @@ class HomeController extends Controller
 
         }
         //for get request
+        $institute = \App\Http\Helpers\AppHelper::getAppSettings('institute_settings') ?? [];
         $address = SiteMeta::where('meta_key', 'contact_address')->first();
+        if (!$address && !empty($institute['address'])) {
+            $address = (object) ['meta_value' => $institute['address']];
+        }
         $phone = SiteMeta::where('meta_key', 'contact_phone')->first();
+        if (!$phone && !empty($institute['phone_no'])) {
+            $phone = (object) ['meta_value' => $institute['phone_no']];
+        }
         $email = SiteMeta::where('meta_key', 'contact_email')->first();
+        if (!$email && !empty($institute['email'])) {
+            $email = (object) ['meta_value' => $institute['email']];
+        }
         $latlong = SiteMeta::where('meta_key', 'contact_latlong')->first();
         return view('frontend.contact_us', compact('address', 'phone', 'email', 'latlong'));
 

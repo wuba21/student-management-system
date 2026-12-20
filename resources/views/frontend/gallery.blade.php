@@ -36,6 +36,7 @@
 
 					</div>
 					<div class="grid-col-row">
+						@if($images && $images->count())
 						<div class="isotope">
 							@foreach($images as $image)
 							<div class="item">
@@ -50,23 +51,30 @@
 							@endforeach
 
 						</div>
+						@else
+						<div class="info-boxes warning-message">
+							<p>@lang('site.empty_content')</p>
+						</div>
+						@endif
 					</div>
+					@if($images->hasPages())
 					<!-- pagination -->
 					<div class="page-pagination clear-fix">
 
-						<a title="prev"  @if($images->previousPageUrl()) href="{{$images->previousPageUrl()}}" @else href="#"  class="disabled" @endif>
+						<a title="prev"  @if($images->previousPageUrl()) href="{{$images->previousPageUrl()}}" @else href="javascript:void(0)"  class="disabled" @endif>
 							<i class="fa fa-angle-double-left"></i>
 						</a>
-						<a href="#" class="active">
+						<a href="javascript:void(0)" class="active">
 							{{AppHelper::translateNumber($images->currentPage())}}
 						</a>
-						<a title="next" @if($images->nextPageUrl()) href="{{$images->nextPageUrl()}}" @else href="#"  class="disabled" @endif>
+						<a title="next" @if($images->nextPageUrl()) href="{{$images->nextPageUrl()}}" @else href="javascript:void(0)"  class="disabled" @endif>
 							<i class="fa fa-angle-double-right"></i>
 						</a>
 
 
 					</div>
 					<!-- / pagination -->
+					@endif
 
 				</div>
 			</main>

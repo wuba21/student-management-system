@@ -11,27 +11,40 @@
 				</a>
 			</address>
 			<div class="header-top-panel">
-				<a title="login" href="{{route('login')}}" class="fa fa-sign-in login-icon"></a>
+				<a title="@lang('site.portal_login')" href="{{route('login')}}" class="fa fa-sign-in login-icon"></a>
+				@php
+					$hasSocialLinks = !empty($siteInfo['facebook']) || !empty($siteInfo['instagram']) || !empty($siteInfo['twitter']) || !empty($siteInfo['youtube']);
+				@endphp
+				@if($hasSocialLinks)
 				<div title="social links" id="top_social_links_wrapper">
 					<div class="share-toggle-button">
 						<i class="share-icon fa fa-share-alt"></i>
 					</div>
 					<div class="cws_social_links">
-						<a target="_blank" href="@if($siteInfo['facebook']){{$siteInfo['facebook']}}@else #@endif" class="cws_social_link" title="Facebook">
+						@if(!empty($siteInfo['facebook']))
+						<a target="_blank" rel="noopener noreferrer" href="{{$siteInfo['facebook']}}" class="cws_social_link" title="Facebook">
 							<i class="share-icon fa fa-facebook"></i>
 						</a>
-						<a target="_blank" href="@if($siteInfo['instagram']){{$siteInfo['instagram']}}@else #@endif" class="cws_social_link" title="Instagram">
+						@endif
+						@if(!empty($siteInfo['instagram']))
+						<a target="_blank" rel="noopener noreferrer" href="{{$siteInfo['instagram']}}" class="cws_social_link" title="Instagram">
 							<i class="share-icon fa fa-instagram" style="transform: matrix(0, 0, 0, 0, 0, 0);"></i>
 						</a>
-						<a target="_blank" href="@if($siteInfo['twitter']){{$siteInfo['twitter']}}@else #@endif" class="cws_social_link" title="Twitter">
+						@endif
+						@if(!empty($siteInfo['twitter']))
+						<a target="_blank" rel="noopener noreferrer" href="{{$siteInfo['twitter']}}" class="cws_social_link" title="Twitter">
 							<i class="share-icon fa fa-twitter"></i>
 						</a>
-						<a target="_blank" href="@if($siteInfo['youtube']){{$siteInfo['youtube']}}@else #@endif" class="cws_social_link" title="Youtube">
+						@endif
+						@if(!empty($siteInfo['youtube']))
+						<a target="_blank" rel="noopener noreferrer" href="{{$siteInfo['youtube']}}" class="cws_social_link" title="Youtube">
 							<i class="share-icon fa fa-youtube"></i>
 						</a>
+						@endif
 					</div>
 
 				</div>
+				@endif
 				<div title="language" id="top_lang_links_wrapper">
 					<div class="lang-toggle-button">
 						<i class="fa fa-language"></i>
@@ -44,9 +57,6 @@
 						<a href="{{route('setLocale','en')}}" class="cws_lang_link" title="English">
 							<span class="lang-icon">EN</span>
 						</a>
-						{{--<a href="/in" class="cws_lang_link" title="Hindi">--}}
-							{{--<i class="lang-icon flag-icon flag-icon-in"></i>--}}
-						{{--</a>--}}
 					</div>
 				</div>
 
@@ -62,7 +72,7 @@
 				<!-- logo -->
 				<a href="{{URL::route('home')}}" class="logo">
 
-					<img src="@if($siteInfo['logo']){{asset('storage/site/'.$siteInfo['logo'])}} @else{{ asset('frontend/img/logo.png') }}@endif" alt>
+					<img src="{{ $siteInfo['logo_url'] ?? (!empty($siteInfo['logo']) ? asset('storage/site/'.$siteInfo['logo']) : asset('frontend/img/logo.png')) }}" alt="{{$siteInfo['name']}}">
 					<h1>{{$siteInfo['name']}}</h1>
 				</a>
 				<!-- / logo -->
@@ -85,7 +95,13 @@
 							<a href="{{URL::route('site.gallery_view')}}" >@lang('site.menu_gallery')</a>
 						</li>
 						<li>
+							<a href="{{route('report.marksheet_pub')}}">@lang('site.menu_result')</a>
+						</li>
+						<li>
 							<a href="{{URL::route('site.contact_us_view')}}">@lang('site.menu_contact_us')</a>
+						</li>
+						<li>
+							<a href="{{route('login')}}">@lang('site.portal_login')</a>
 						</li>
 					</ul>
 				</nav>

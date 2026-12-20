@@ -26,6 +26,7 @@
 						<section class="padding-top-none">
 							<h2>@lang('site.faq_title')</h2>
 							<!-- accordions -->
+							@if($faqs && $faqs->count())
 							<div class="accordions">
 							@foreach($faqs as $faq)
 								@php
@@ -41,6 +42,11 @@
 								<!--/accordions content -->
 								@endforeach
 							</div>
+							@else
+							<div class="info-boxes warning-message">
+								<p>@lang('site.empty_content')</p>
+							</div>
+							@endif
 							<!-- accordions -->
 						</section>
 					</div>

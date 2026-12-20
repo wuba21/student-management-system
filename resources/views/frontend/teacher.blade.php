@@ -25,7 +25,7 @@
 					<h2>@lang('site.meet_teacher')</h2>
 					<div class="grid-col-row">
 						@php $counter = 0; @endphp
-						@foreach($profiles as $profile)
+						@forelse($profiles as $profile)
 
 							@php
 								++$counter;
@@ -36,41 +36,56 @@
 							@endphp
 							<div class="grid-col grid-col-6 @if($loop->iteration > 2) margin-top-20 @endif">
 								<div class="item-instructor bg-color-{{$counter}}">
-									<a href="#" class="instructor-avatar">
-										<img src="@if($profile->image){{asset('storage/teacher_profile/'.$profile->image)}} @else {{ asset('images/avatar.jpg')}} @endif" alt>
-									</a>
+									<span class="instructor-avatar">
+										<img src="@if($profile->image){{asset('storage/teacher_profile/'.$profile->image)}} @else {{ asset('images/avatar.jpg')}} @endif" alt="{{$profile->name}}">
+									</span>
 									<div class="info-box">
 										<h3>{{$profile->name}}</h3>
 										<span class="instructor-profession">{{$profile->designation}}</span>
 										<div class="divider"></div>
 										<p>{{$profile->description}}</p>
 										<div class="social-link">
-											<a target="_blank" href="@if($profile->facebook) {{$profile->facebook}} @else # @endif" class="fa fa-facebook"></a>
-											<a target="_blank" href="@if($profile->instagram) {{$profile->instagram}} @else # @endif" class="fa fa-instagram"></a>
-											<a target="_blank" href="@if($profile->twitter) {{$profile->twitter}} @else # @endif" class="fa fa-twitter"></a>
+											@if(!empty($profile->facebook))
+											<a target="_blank" rel="noopener noreferrer" href="{{$profile->facebook}}" class="fa fa-facebook"></a>
+											@endif
+											@if(!empty($profile->instagram))
+											<a target="_blank" rel="noopener noreferrer" href="{{$profile->instagram}}" class="fa fa-instagram"></a>
+											@endif
+											@if(!empty($profile->twitter))
+											<a target="_blank" rel="noopener noreferrer" href="{{$profile->twitter}}" class="fa fa-twitter"></a>
+											@endif
 										</div>
 									</div>
 								</div>
 							</div>
-					@endforeach
+						@empty
+							<div class="grid-col grid-col-12">
+								<div class="info-boxes warning-message">
+									<p>@lang('site.empty_content')</p>
+								</div>
+							</div>
+						@endforelse
+					</div>
 
 				</section>
+				@if($profiles->hasPages())
 				<!-- pagination -->
 				<div class="page-pagination clear-fix">
 
-					<a title="prev"  @if($profiles->previousPageUrl()) href="{{$profiles->previousPageUrl()}}" @else href="#"  class="disabled" @endif>
+					<a title="prev"  @if($profiles->previousPageUrl()) href="{{$profiles->previousPageUrl()}}" @else href="javascript:void(0)"  class="disabled" @endif>
 						<i class="fa fa-angle-double-left"></i>
 					</a>
-					<a href="#" class="active">
+					<a href="javascript:void(0)" class="active">
 						{{AppHelper::translateNumber($profiles->currentPage())}}
 					</a>
-					<a title="next" @if($profiles->nextPageUrl()) href="{{$profiles->nextPageUrl()}}" @else href="#"  class="disabled" @endif>
+					<a title="next" @if($profiles->nextPageUrl()) href="{{$profiles->nextPageUrl()}}" @else href="javascript:void(0)"  class="disabled" @endif>
 						<i class="fa fa-angle-double-right"></i>
 					</a>
 
 
 				</div>
 				<!-- / pagination -->
+				@endif
 			</div>
 		</main>
 	</div>

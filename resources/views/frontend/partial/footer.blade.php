@@ -47,7 +47,7 @@
 							<a href="{{URL::route('site.faq_view')}}">@lang('site.menu_faq')</a>
 						</li>
 						<li>
-							<a href="#">@lang('site.menu_admission')</a>
+							<a href="{{route('admissions.index')}}">@lang('site.menu_admission')</a>
 						</li>
 						<li>
 							<a href="{{route('report.marksheet_pub')}}">@lang('site.menu_result')</a>
@@ -76,14 +76,22 @@
 				</div>
 
 				<div class="footer-social">
-					<a target="_blank" href="@if($siteInfo['facebook']){{$siteInfo['facebook']}}@else #@endif" class="fa fa-facebook"></a>
-					<a target="_blank" href="@if($siteInfo['instagram']){{$siteInfo['instagram']}}@else #@endif" class="fa fa-instagram"></a>
-					<a target="_blank" href="@if($siteInfo['twitter']){{$siteInfo['twitter']}}@else #@endif" class="fa fa-twitter"></a>
-					<a target="_blank" href="@if($siteInfo['youtube']){{$siteInfo['youtube']}}@else #@endif" class="fa fa-youtube"></a>
+					@if(!empty($siteInfo['facebook']))
+					<a target="_blank" rel="noopener noreferrer" href="{{$siteInfo['facebook']}}" class="fa fa-facebook"></a>
+					@endif
+					@if(!empty($siteInfo['instagram']))
+					<a target="_blank" rel="noopener noreferrer" href="{{$siteInfo['instagram']}}" class="fa fa-instagram"></a>
+					@endif
+					@if(!empty($siteInfo['twitter']))
+					<a target="_blank" rel="noopener noreferrer" href="{{$siteInfo['twitter']}}" class="fa fa-twitter"></a>
+					@endif
+					@if(!empty($siteInfo['youtube']))
+					<a target="_blank" rel="noopener noreferrer" href="{{$siteInfo['youtube']}}" class="fa fa-youtube"></a>
+					@endif
 				</div>
 
 				<div class="maintainedby">@lang('site.maintainer')
-					<a href="{{$maintainer_url}}" class="site">{{$maintainer}}</a>
+					<a href="{{$maintainer_url}}" target="_blank" rel="noopener noreferrer" class="site">{{$maintainer}}</a>
 				</div>
 			</div>
 		</div>

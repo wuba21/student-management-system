@@ -44,7 +44,7 @@
 								<div class="message"></div>
 							</div>
 							<div class="email_server_responce"></div>
-							<form action="{{URL::route('site.contact_us_form')}}" method="post" enctype="text/plain" class="supportForm alt clear-fix">
+							<form action="{{URL::route('site.contact_us_form')}}" method="post" class="supportForm alt clear-fix">
 								@csrf
 								<input type="text" name="name" value="" size="40" placeholder="@lang('site.yn')" aria-invalid="false" aria-required="true">
 								<input type="text" name="email" value="" size="40" placeholder="@lang('site.ye')" aria-required="true">

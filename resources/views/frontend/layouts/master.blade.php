@@ -10,9 +10,10 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
 	<!-- style -->
 	@php
-		$siteFavicon = (!empty($siteInfo['favicon']) && file_exists(public_path('storage/site/' . $siteInfo['favicon'])))
-			? asset('storage/site/' . $siteInfo['favicon'])
-			: asset('images/favicon.png');
+		$siteFavicon = $siteInfo['favicon_url']
+			?? ((!empty($siteInfo['favicon']) && file_exists(public_path('storage/site/' . $siteInfo['favicon'])))
+				? asset('storage/site/' . $siteInfo['favicon'])
+				: asset('images/favicon.png'));
 	@endphp
 	<link rel="icon" type="image/png" href="{{ $siteFavicon }}">
 	<link rel="shortcut icon" type="image/png" href="{{ $siteFavicon }}">
@@ -22,15 +23,6 @@
     <!-- Child Page css goes here  -->
     @yield("extraStyle")
      <!-- Child Page css -->
-
-    <!-- Locale specific font size for menu -->
-    @if(app()->getLocale() == 'bn')
-        <style>
-            .main-nav>ul>li {
-                font-size: 18px;
-            }
-        </style>
-        @endif
 </head>
 
 <body>

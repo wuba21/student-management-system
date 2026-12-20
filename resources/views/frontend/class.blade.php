@@ -26,7 +26,7 @@
 					<div class="clear-fix">
 						<div class="grid-col-row">
 							@php $counter = 0; @endphp
-							@foreach($profiles as $profile)
+							@forelse($profiles as $profile)
 
 								@php
 									++$counter;
@@ -61,7 +61,13 @@
 									</div>
 									<!-- / course item -->
 								</div>
-							@endforeach
+							@empty
+								<div class="grid-col grid-col-12">
+									<div class="info-boxes warning-message">
+										<p>@lang('site.empty_content')</p>
+									</div>
+								</div>
+							@endforelse
 
 						</div>
 

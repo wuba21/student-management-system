@@ -538,36 +538,36 @@ class SiteController extends Controller
                 'logo' => 'nullable|mimes:jpeg,jpg,png|max:1024|dimensions:min_width=82,min_height=72,max_width=82,max_height=72',
                 'logo2x' => 'nullable|mimes:jpeg,jpg,png|max:1024|dimensions:min_width=162,min_height=142,max_width=162,max_height=142',
                 'favicon' => 'nullable|mimes:png|max:512|dimensions:min_width=32,min_height=32,max_width=32,max_height=32',
-                'facebook' => 'max:255',
-                'instagram' => 'max:255',
-                'twitter' => 'max:255',
-                'youtube' => 'max:255',
-            ]);
+                'facebook' => 'nullable|url|max:500',
+                'instagram' => 'nullable|url|max:500',
+                'twitter' => 'nullable|url|max:500',
+                'youtube' => 'nullable|url|max:500',
+            ], $messages);
 
-            if($request->hasFile('logo')) {
-                $storagepath = $request->file('logo')->store('public/site');
-                $fileName = basename($storagepath);
-                $data['logo'] = $fileName;
+            $existingMeta = SiteMeta::where('meta_key', 'settings')->first();
+            $existingData = $existingMeta ? (json_decode($existingMeta->meta_value, true) ?: []) : [];
+            $data = [];
+
+            foreach (['logo', 'logo2x', 'favicon'] as $imageField) {
+                if (!empty($existingData[$imageField])) {
+                    $data[$imageField] = $existingData[$imageField];
+                }
+                if ($request->hasFile($imageField)) {
+                    $storagepath = $request->file($imageField)->store('public/site');
+                    $fileName = basename($storagepath);
+                    if (!empty($existingData[$imageField]) && $existingData[$imageField] !== $fileName) {
+                        Storage::delete('public/site/' . $existingData[$imageField]);
+                    }
+                    $data[$imageField] = $fileName;
+                }
             }
 
-            if($request->hasFile('logo2x')) {
-                $storagepath = $request->file('logo2x')->store('public/site');
-                $fileName = basename($storagepath);
-                $data['logo2x'] = $fileName;
-            }
-
-            if($request->hasFile('favicon')) {
-                $storagepath = $request->file('favicon')->store('public/site');
-                $fileName = basename($storagepath);
-                $data['favicon'] = $fileName;
-            }
-
-            $data['name'] = $request->get('name');
-            $data['short_name'] = $request->get('short_name');
-            $data['facebook'] = $request->get('facebook');
-            $data['instagram'] = $request->get('instagram');
-            $data['twitter'] = $request->get('twitter');
-            $data['youtube'] = $request->get('youtube');
+            $data['name'] = trim((string) $request->get('name'));
+            $data['short_name'] = trim((string) $request->get('short_name'));
+            $data['facebook'] = trim((string) $request->get('facebook', ''));
+            $data['instagram'] = trim((string) $request->get('instagram', ''));
+            $data['twitter'] = trim((string) $request->get('twitter', ''));
+            $data['youtube'] = trim((string) $request->get('youtube', ''));
 
             //now crate
             SiteMeta::updateOrCreate(
