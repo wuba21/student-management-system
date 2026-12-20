@@ -101,4 +101,9 @@ return [
     'academic_calendar' => 'Academic Calendar',
     'mail_sms_templates' => 'Mail / SMS Templates',
     'work_outside' => 'Work Outside',
+    'online_admissions_portal' => 'Ethiopian High School Online Admissions Portal',
+    'continuation_application' => 'Next Grade / Continuation Application',
+    'admissions_instructions_title' => 'Admissions Requirements (Grades 9–12)',
+    'master_roster' => 'Master Mark Roster',
+    'staff_id_cards' => 'Staff ID Cards',
 ];

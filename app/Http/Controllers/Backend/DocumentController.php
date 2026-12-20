@@ -5,12 +5,14 @@ namespace App\Http\Controllers\Backend;
 use App\AcademicRecord;
 use App\AcademicYear;
 use App\BookIssue;
+use App\Employee;
 use App\Http\Controllers\Controller;
 use App\Http\Helpers\AppHelper;
 use App\IClass;
 use App\Mark;
 use App\Registration;
 use App\Result;
+use App\Role;
 use App\Section;
 use App\Services\AuditLogger;
 use App\Student;
@@ -95,20 +97,9 @@ class DocumentController extends Controller
         $appSettings = AppHelper::getAppSettings(null, true);
         $showBack = $request->query('side', 'both') !== 'front';
 
-        $barcodes = [];
-        if (class_exists(\Picqer\Barcode\BarcodeGeneratorSVG::class)) {
-            $generator = new \Picqer\Barcode\BarcodeGeneratorSVG();
-            foreach ($registrations as $reg) {
-                $code = trim((string) (optional($reg->student)->student_code ?: $reg->regi_no));
-                if ($code !== '') {
-                    try {
-                        $barcodes[$reg->id] = $generator->getBarcode($code, $generator::TYPE_CODE_128, 1.4, 28);
-                    } catch (\Throwable $e) {
-                        $barcodes[$reg->id] = '';
-                    }
-                }
-            }
-        }
+        $barcodes = $this->generateBarcodeMap($registrations, function ($reg) {
+            return (string) (optional($reg->student)->student_code ?: $reg->regi_no);
+        });
 
         return view('backend.documents.id_cards_print', compact(
             'registrations',
@@ -116,6 +107,91 @@ class DocumentController extends Controller
             'barcodes',
             'showBack'
         ));
+    }
+
+    public function employeeIdCards(Request $request)
+    {
+        $selectedRole = (int) $request->query('role_id', 0);
+        $roles = Role::where('id', '!=', AppHelper::USER_STUDENT)
+            ->where('id', '!=', AppHelper::USER_PARENTS)
+            ->orderBy('name')
+            ->pluck('name', 'id');
+
+        $employees = Employee::with('role')
+            ->where('status', AppHelper::ACTIVE)
+            ->when($selectedRole, function ($query) use ($selectedRole) {
+                $query->where('role_id', $selectedRole);
+            })
+            ->orderBy('name')
+            ->get();
+
+        return view('backend.documents.employee_id_cards', compact(
+            'employees',
+            'roles',
+            'selectedRole'
+        ));
+    }
+
+    public function employeeIdCardsPrint(Request $request)
+    {
+        $selectedRole = (int) $request->query('role_id', 0);
+        $selectedIds = collect((array) $request->query('employee_ids', []))
+            ->map(function ($id) {
+                return (int) $id;
+            })
+            ->filter(function ($id) {
+                return $id > 0;
+            })
+            ->unique()
+            ->values()
+            ->all();
+
+        $query = Employee::with('role')
+            ->where('status', AppHelper::ACTIVE)
+            ->orderBy('name');
+
+        if (!empty($selectedIds)) {
+            $query->whereIn('id', $selectedIds);
+        } elseif ($selectedRole > 0) {
+            $query->where('role_id', $selectedRole);
+        }
+
+        $employees = $query->get();
+        $appSettings = AppHelper::getAppSettings(null, true);
+        $showBack = $request->query('side', 'both') !== 'front';
+
+        $barcodes = $this->generateBarcodeMap($employees, function ($employee) {
+            return (string) ($employee->id_card ?: 'STAFF-'.str_pad((string) $employee->id, 4, '0', STR_PAD_LEFT));
+        });
+
+        return view('backend.documents.employee_id_cards_print', compact(
+            'employees',
+            'appSettings',
+            'barcodes',
+            'showBack'
+        ));
+    }
+
+    private function generateBarcodeMap($records, callable $codeResolver): array
+    {
+        $barcodes = [];
+        if (!class_exists(\Picqer\Barcode\BarcodeGeneratorSVG::class)) {
+            return $barcodes;
+        }
+
+        $generator = new \Picqer\Barcode\BarcodeGeneratorSVG();
+        foreach ($records as $record) {
+            $code = trim((string) $codeResolver($record));
+            if ($code !== '') {
+                try {
+                    $barcodes[$record->id] = $generator->getBarcode($code, $generator::TYPE_CODE_128, 1.4, 28);
+                } catch (\Throwable $e) {
+                    $barcodes[$record->id] = '';
+                }
+            }
+        }
+
+        return $barcodes;
     }
 
     public function transcript(Request $request)

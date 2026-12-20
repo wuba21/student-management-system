@@ -75,6 +75,13 @@
                                                 <span class="text-danger">{{ $errors->first('publish_date') }}</span>
                                             </div>
                                         </div>
+                                            <div class="col-md-4">
+                                                <div class="checkbox" style="margin-top: 26px;">
+                                                    <label>
+                                                        <input type="checkbox" name="send_sms" value="1"> Notify Students / Parents via SMS
+                                                    </label>
+                                                </div>
+                                            </div>
                                             <div class="col-md-2">
                                                 <button type="submit" class="btn btn-info margin-top-20"><i class="fa fa-check-circle"></i> Generate</button>
                                             </div>

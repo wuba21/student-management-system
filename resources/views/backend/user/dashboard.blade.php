@@ -98,6 +98,58 @@
         @endif
 
         @if(!in_array((int) $userRoleId, [AppHelper::USER_STUDENT, AppHelper::USER_PARENTS], true))
+        @if(!empty($adminInsights))
+            <div class="row">
+                @can('admissions.review_index')
+                <div class="col-md-3 col-sm-6">
+                    <div class="info-box">
+                        <span class="info-box-icon bg-aqua"><i class="fa fa-graduation-cap"></i></span>
+                        <div class="info-box-content">
+                            <span class="info-box-text">Pending Admissions</span>
+                            <span class="info-box-number">{{ $adminInsights['pendingAdmissions'] }}</span>
+                            <a href="{{ route('admissions.review_index') }}" class="text-xs">Review Applications &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+                @endcan
+                @can('fees.reports')
+                <div class="col-md-3 col-sm-6">
+                    <div class="info-box">
+                        <span class="info-box-icon bg-green"><i class="fa fa-money"></i></span>
+                        <div class="info-box-content">
+                            <span class="info-box-text">Fees Collected (ETB)</span>
+                            <span class="info-box-number">{{ number_format($adminInsights['feeCollected'], 2) }}</span>
+                            <small class="text-danger">Outstanding: ETB {{ number_format($adminInsights['feeOutstanding'], 2) }}</small>
+                        </div>
+                    </div>
+                </div>
+                @endcan
+                @can('hrm.leave.index')
+                <div class="col-md-3 col-sm-6">
+                    <div class="info-box">
+                        <span class="info-box-icon bg-yellow"><i class="fa fa-calendar-check-o"></i></span>
+                        <div class="info-box-content">
+                            <span class="info-box-text">Pending Leave / Field</span>
+                            <span class="info-box-number">{{ $adminInsights['pendingLeave'] + $adminInsights['pendingWorkOutside'] }}</span>
+                            <small>{{ $adminInsights['pendingLeave'] }} Leave | {{ $adminInsights['pendingWorkOutside'] }} Work Outside</small>
+                        </div>
+                    </div>
+                </div>
+                @endcan
+                @can('settings.academic_calendar')
+                <div class="col-md-3 col-sm-6">
+                    <div class="info-box">
+                        <span class="info-box-icon bg-purple"><i class="fa fa-calendar"></i></span>
+                        <div class="info-box-content">
+                            <span class="info-box-text">Upcoming Events</span>
+                            <span class="info-box-number">{{ $adminInsights['upcomingEvents']->count() }}</span>
+                            <a href="{{ route('settings.academic_calendar') }}" class="text-xs">Academic Calendar &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+                @endcan
+            </div>
+        @endif
         <div class="row">
             {{--<div class="col-md-6">--}}
             {{--<div class="box box-primary">--}}
@@ -126,6 +178,40 @@
                 <!-- /.box -->
             </div>
         </div>
+        @if(!empty($adminInsights) && $adminInsights['upcomingEvents']->isNotEmpty())
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="box box-default">
+                        <div class="box-header with-border">
+                            <h3 class="box-title"><i class="fa fa-calendar"></i> Upcoming Ethiopian Academic Calendar Events</h3>
+                            @can('settings.academic_calendar')
+                                <a href="{{ route('settings.academic_calendar') }}" class="btn btn-xs btn-default pull-right">View Full Calendar</a>
+                            @endcan
+                        </div>
+                        <div class="box-body table-responsive">
+                            <table class="table table-condensed table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>Title</th>
+                                        <th>Type</th>
+                                        <th>Date (G.C. / E.C.)</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach($adminInsights['upcomingEvents'] as $event)
+                                        <tr>
+                                            <td>{{ $event->title }} @if($event->title_am) <small class="text-muted">({{ $event->title_am }})</small> @endif</td>
+                                            <td><span class="label label-{{ $event->is_holiday ? 'danger' : 'info' }}">{{ $event->category }}</span></td>
+                                            <td>{{ \App\Http\Helpers\CalendarHelper::formatDual($event->event_date) }}</td>
+                                        </tr>
+                                    @endforeach
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        @endif
         @endif
         @if($userRoleId == AppHelper::USER_STUDENT)
             @php
@@ -168,10 +254,13 @@
                     <div class="box box-primary">
                         <div class="box-header with-border"><h3 class="box-title">Quick Links</h3></div>
                         <div class="box-body">
-                            <a href="{{ URL::route('public.student_profile') }}" class="btn btn-default btn-sm"><i class="fa fa-id-card-o"></i> My Profile &amp; Print</a>
-                            <a href="{{ URL::route('timetable.my') }}" class="btn btn-info btn-sm"><i class="fa fa-calendar"></i> Class Timetable</a>
-                            <a href="{{ URL::route('assignments.index') }}" class="btn btn-success btn-sm"><i class="fa fa-tasks"></i> Assignments</a>
-                            <a href="{{ URL::route('report.marksheet_pub') }}" class="btn btn-primary btn-sm"><i class="fa fa-graduation-cap"></i> Exam Results</a>
+                            <a href="{{ URL::route('public.student_profile') }}" class="btn btn-default btn-sm" style="margin-bottom:4px;"><i class="fa fa-id-card-o"></i> My Profile &amp; Print</a>
+                            <a href="{{ URL::route('timetable.my') }}" class="btn btn-info btn-sm" style="margin-bottom:4px;"><i class="fa fa-calendar"></i> Class Timetable</a>
+                            <a href="{{ URL::route('assignments.index') }}" class="btn btn-success btn-sm" style="margin-bottom:4px;"><i class="fa fa-tasks"></i> Assignments</a>
+                            <a href="{{ URL::route('report.marksheet_pub') }}" class="btn btn-primary btn-sm" style="margin-bottom:4px;"><i class="fa fa-graduation-cap"></i> Exam Results</a>
+                            <a href="{{ URL::route('admissions.continue') }}" class="btn btn-warning btn-sm" style="margin-bottom:4px;"><i class="fa fa-level-up"></i> Apply Next Grade</a>
+                            <a href="{{ URL::route('settings.academic_calendar') }}" class="btn btn-default btn-sm" style="margin-bottom:4px;"><i class="fa fa-calendar-o"></i> Academic Calendar</a>
+                            <a href="{{ URL::route('announcements.feed') }}" class="btn btn-default btn-sm" style="margin-bottom:4px;"><i class="fa fa-bullhorn"></i> Notice Board</a>
                         </div>
                     </div>
                 </div>

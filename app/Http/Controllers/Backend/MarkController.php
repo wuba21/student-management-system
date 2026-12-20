@@ -19,6 +19,8 @@ use App\Http\Helpers\AppHelper;
 use App\IClass;
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\Validator;
 
 class MarkController extends Controller
@@ -1019,7 +1021,7 @@ class MarkController extends Controller
             $students = Registration::where('status', AppHelper::ACTIVE)
                 ->where('academic_year_id', $acYear)
                 ->where('class_id', $class_id)
-                ->select('id','roll_no','regi_no')
+                ->select('id','student_id','roll_no','regi_no')
                 ->with(['marks' => function($query) use($acYear,$class_id,$exam_id){
                     $query->select('registration_id','subject_id','marks', 'total_marks', 'point', 'present')
                         ->where('academic_year_id', $acYear)
@@ -1207,6 +1209,14 @@ class MarkController extends Controller
                 $message = str_replace(array("\r", "\n","'","`"), ' ', $e->getMessage());
                 return redirect()->back()->with("error",$message);
             }
+
+            $this->dispatchExamResultPublishedNotifications(
+                (int) $acYear,
+                (int) $class_id,
+                $examInfo,
+                $students,
+                $request->boolean('send_sms')
+            );
 
             return redirect()->back()->with("success","Result generated successfully.".$message);
         }
@@ -1803,5 +1813,281 @@ class MarkController extends Controller
         // Notification end
 
         return redirect()->route('promotion.create')->with('success', $msg);
+    }
+
+    /**
+     * Section Master Mark Roster & Class Rank Matrix.
+     */
+    public function masterRoster(Request $request)
+    {
+        $acYear = (int) $request->input('academic_year_id', 0);
+        if (!$acYear && AppHelper::getInstituteCategory() !== 'college') {
+            $acYear = (int) AppHelper::getAcademicYear();
+        }
+        $class_id = (int) $request->input('class_id', 0);
+        $section_id = (int) $request->input('section_id', 0);
+        $exam_id = (int) $request->input('exam_id', 0);
+
+        $sections = $class_id
+            ? Section::where('status', AppHelper::ACTIVE)->where('class_id', $class_id)->pluck('name', 'id')
+            : [];
+        $exams = $class_id
+            ? Exam::where('status', AppHelper::ACTIVE)->where('class_id', $class_id)->pluck('name', 'id')
+            : [];
+
+        $classes = IClass::where('status', AppHelper::ACTIVE)->orderBy('order', 'asc')->pluck('name', 'id');
+        $academic_years = AcademicYear::where('status', AppHelper::ACTIVE)->orderBy('id', 'desc')->pluck('title', 'id');
+
+        $roster = null;
+        if ($acYear && $class_id && $exam_id) {
+            $roster = $this->buildSectionRosterData($acYear, $class_id, $section_id ?: null, $exam_id);
+        }
+
+        return view('backend.exam.result.roster', compact(
+            'acYear',
+            'class_id',
+            'section_id',
+            'exam_id',
+            'classes',
+            'sections',
+            'academic_years',
+            'exams',
+            'roster'
+        ));
+    }
+
+    /**
+     * Printable Bulk Report Cards for an entire Grade or Section.
+     */
+    public function bulkReportCards(Request $request)
+    {
+        $data = $request->validate([
+            'academic_year_id' => 'required|integer|min:1',
+            'class_id' => 'required|integer|min:1',
+            'section_id' => 'nullable|integer|min:0',
+            'exam_id' => 'required|integer|min:1',
+        ]);
+
+        $roster = $this->buildSectionRosterData(
+            (int) $data['academic_year_id'],
+            (int) $data['class_id'],
+            !empty($data['section_id']) ? (int) $data['section_id'] : null,
+            (int) $data['exam_id']
+        );
+
+        return view('backend.exam.result.report_cards_print', [
+            'roster' => $roster,
+            'academicYear' => AcademicYear::find($data['academic_year_id']),
+            'classInfo' => IClass::find($data['class_id']),
+            'sectionInfo' => !empty($data['section_id']) ? Section::find($data['section_id']) : null,
+            'examInfo' => Exam::find($data['exam_id']),
+        ]);
+    }
+
+    /**
+     * Build ranked section master roster data shared across roster screen and bulk report cards.
+     */
+    protected function buildSectionRosterData(int $acYear, int $classId, ?int $sectionId, int $examId): array
+    {
+        $subjects = Subject::where('class_id', $classId)
+            ->where('status', AppHelper::ACTIVE)
+            ->orderBy('id', 'asc')
+            ->get();
+
+        $registrations = Registration::where('status', AppHelper::ACTIVE)
+            ->where('academic_year_id', $acYear)
+            ->where('class_id', $classId)
+            ->when($sectionId, function ($query) use ($sectionId) {
+                $query->where('section_id', $sectionId);
+            })
+            ->with([
+                'info',
+                'student',
+                'section',
+                'marks' => function ($query) use ($acYear, $classId, $examId) {
+                    $query->where('academic_year_id', $acYear)
+                        ->where('class_id', $classId)
+                        ->where('exam_id', $examId);
+                },
+                'result' => function ($query) use ($acYear, $classId, $examId) {
+                    $query->where('academic_year_id', $acYear)
+                        ->where('class_id', $classId)
+                        ->where('exam_id', $examId);
+                },
+            ])
+            ->orderBy('roll_no', 'asc')
+            ->get();
+
+        $rows = [];
+        foreach ($registrations as $registration) {
+            $marksBySubject = $registration->marks->keyBy('subject_id');
+            $published = $registration->result->first();
+
+            $computedTotal = 0.0;
+            $countedSubjects = 0;
+            $failedSubjects = 0;
+            $subjectEntries = [];
+
+            foreach ($subjects as $subject) {
+                $mark = $marksBySubject->get($subject->id);
+                $subjectMarks = $mark ? (float) $mark->total_marks : null;
+                $subjectGrade = $mark ? (string) $mark->grade : null;
+                $subjectPoint = $mark ? (float) $mark->point : null;
+                $present = $mark ? ((string) $mark->present !== '0') : false;
+
+                $subjectEntries[$subject->id] = [
+                    'marks' => $subjectMarks,
+                    'grade' => $subjectGrade,
+                    'point' => $subjectPoint,
+                    'present' => $present,
+                    'has_mark' => $mark !== null,
+                ];
+
+                if (!(bool) $subject->exclude_in_result) {
+                    if ($mark !== null) {
+                        $computedTotal += $subjectMarks;
+                        $countedSubjects++;
+                        if (strtoupper((string) $subjectGrade) === 'F' || !$present) {
+                            $failedSubjects++;
+                        }
+                    }
+                }
+            }
+
+            $totalMarks = $published !== null ? (float) $published->total_marks : round($computedTotal, 2);
+            $divisor = $countedSubjects > 0 ? $countedSubjects : max(1, $subjects->where('exclude_in_result', 0)->count());
+            $average = ($countedSubjects > 0 || $published !== null) ? round($totalMarks / max(1, $divisor), 2) : 0.0;
+            $finalGrade = $published ? (string) $published->grade : ($failedSubjects > 0 ? 'F' : ($countedSubjects > 0 ? 'PASS' : '-'));
+            $finalPoint = $published ? (float) $published->point : ($countedSubjects > 0 ? round($registration->marks->avg('point'), 2) : 0.0);
+            $isPass = $published ? (strtoupper($finalGrade) !== 'F') : ($countedSubjects > 0 && $failedSubjects === 0);
+
+            $rows[] = [
+                'registration' => $registration,
+                'student_name' => optional($registration->info)->name ?: optional($registration->student)->name ?: 'Unknown Student',
+                'regi_no' => $registration->regi_no,
+                'roll_no' => $registration->roll_no,
+                'section_name' => optional($registration->section)->name ?: '-',
+                'photo' => optional($registration->info)->photo ?: optional($registration->student)->photo,
+                'subjects' => $subjectEntries,
+                'total_marks' => round($totalMarks, 2),
+                'average' => $average,
+                'grade' => $finalGrade,
+                'point' => round($finalPoint, 2),
+                'is_pass' => $isPass,
+                'published' => $published !== null,
+                'rank' => null,
+                'ordinal_rank' => '-',
+            ];
+        }
+
+        usort($rows, function ($a, $b) {
+            if ($b['total_marks'] === $a['total_marks']) {
+                return strcmp((string) $a['regi_no'], (string) $b['regi_no']);
+            }
+            return $b['total_marks'] <=> $a['total_marks'];
+        });
+
+        $currentRank = 0;
+        $prevTotal = null;
+        foreach ($rows as $index => &$row) {
+            if ($prevTotal === null || abs($prevTotal - $row['total_marks']) > 0.0001) {
+                $currentRank = $index + 1;
+                $prevTotal = $row['total_marks'];
+            }
+            $row['rank'] = $currentRank;
+            $row['ordinal_rank'] = $this->formatOrdinalRank($currentRank);
+        }
+        unset($row);
+
+        $count = count($rows);
+        $passCount = collect($rows)->where('is_pass', true)->count();
+
+        return [
+            'subjects' => $subjects,
+            'rows' => $rows,
+            'summary' => [
+                'student_count' => $count,
+                'pass_count' => $passCount,
+                'fail_count' => $count - $passCount,
+                'highest_total' => $count ? max(array_column($rows, 'total_marks')) : 0,
+                'class_average' => $count ? round(array_sum(array_column($rows, 'average')) / $count, 2) : 0,
+            ],
+        ];
+    }
+
+    private function formatOrdinalRank(int $rank): string
+    {
+        $mod100 = $rank % 100;
+        if ($mod100 >= 11 && $mod100 <= 13) {
+            return $rank.'th';
+        }
+        switch ($rank % 10) {
+            case 1:
+                return $rank.'st';
+            case 2:
+                return $rank.'nd';
+            case 3:
+                return $rank.'rd';
+            default:
+                return $rank.'th';
+        }
+    }
+
+    /**
+     * Dispatch realtime & optional SMS notifications when exam results are published.
+     */
+    protected function dispatchExamResultPublishedNotifications(
+        int $acYear,
+        int $classId,
+        $examInfo,
+        $students,
+        bool $sendSms = false
+    ): void {
+        try {
+            if (!Schema::hasTable('notifications') || !Schema::hasTable('students')) {
+                return;
+            }
+
+            $className = optional(IClass::find($classId))->name ?? 'Class';
+            $academicYearTitle = optional(AcademicYear::find($acYear))->title ?? '';
+            $examName = $examInfo->name ?? 'Exam';
+            $fallbackMsg = "Exam results published for {$examName} ({$className} - {$academicYearTitle}). Check your portal marksheet.";
+
+            $rendered = app(\App\Services\NotificationTemplateService::class)->render('exam_result_published', [
+                'exam_name' => $examName,
+                'class_name' => $className,
+                'academic_year' => $academicYearTitle,
+            ], $fallbackMsg) ?: $fallbackMsg;
+
+            $realtime = app(\App\Services\RealtimeNotificationService::class);
+            $smsService = app(\App\Services\SmsNotificationService::class);
+            $smsReady = $sendSms && $smsService->isConfigured();
+
+            $studentIds = collect($students)->pluck('student_id')->filter()->unique();
+            if ($studentIds->isEmpty()) {
+                return;
+            }
+
+            $studentRecords = \App\Student::whereIn('id', $studentIds)->get()->keyBy('id');
+
+            foreach ($studentIds as $studentId) {
+                $realtime->notifyStudentAndParents((int) $studentId, 'info', $rendered);
+
+                if ($smsReady && $studentRecords->has($studentId)) {
+                    $st = $studentRecords->get($studentId);
+                    $phone = $st->guardian_phone_no ?: $st->father_phone_no ?: $st->mother_phone_no ?: $st->phone_no;
+                    if ($phone) {
+                        $smsService->send($phone, $rendered);
+                    }
+                }
+            }
+        } catch (\Throwable $exception) {
+            Log::warning('Exam result published notification dispatch failed.', [
+                'academic_year_id' => $acYear,
+                'class_id' => $classId,
+                'exam_id' => optional($examInfo)->id,
+                'exception' => $exception->getMessage(),
+            ]);
+        }
     }
 }

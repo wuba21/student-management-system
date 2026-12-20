@@ -73,6 +73,22 @@
                             </div>
                         </div>
                         <hr>
+                        @if($class_id && $exam_id && count($students))
+                            <div class="row" style="margin-bottom:12px;">
+                                <div class="col-md-12 text-right">
+                                    @can('result.roster')
+                                        <a href="{{ route('result.roster', ['academic_year_id' => $acYear, 'class_id' => $class_id, 'section_id' => $section_id, 'exam_id' => $exam_id]) }}" class="btn btn-primary btn-sm">
+                                            <i class="fa fa-th"></i> Master Mark Roster &amp; Rank
+                                        </a>
+                                    @endcan
+                                    @can('result.report_cards')
+                                        <a href="{{ route('result.report_cards', ['academic_year_id' => $acYear, 'class_id' => $class_id, 'section_id' => $section_id, 'exam_id' => $exam_id]) }}" target="_blank" class="btn btn-success btn-sm">
+                                            <i class="fa fa-print"></i> Print Bulk Report Cards
+                                        </a>
+                                    @endcan
+                                </div>
+                            </div>
+                        @endif
                         @if($students)
                             <div class="row">
                                 <div class="col-md-12">

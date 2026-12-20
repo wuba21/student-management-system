@@ -126,13 +126,24 @@
     <div class="box box-primary">
         <div class="box-header with-border">
             <h3 class="box-title">Student Invoices</h3>
-            <form method="GET" action="{{ route('fees.invoices') }}" class="form-inline pull-right">
-                {!! Form::select('academic_year_id', ['0' => 'All Years'] + $academicYears->toArray(), $selectedYear, ['class' => 'form-control input-sm']) !!}
-                {!! Form::select('class_id', ['0' => 'All Grades'] + $classes->toArray(), $selectedClass, ['class' => 'form-control input-sm']) !!}
-                {!! Form::select('status', ['' => 'All Statuses', 'UNPAID' => 'UNPAID', 'PARTIAL' => 'PARTIAL', 'PAID' => 'PAID', 'WAIVED' => 'WAIVED'], $selectedStatus, ['class' => 'form-control input-sm']) !!}
-                <input type="text" name="search" value="{{ $search }}" class="form-control input-sm" placeholder="Student / Regi / Invoice">
-                <button type="submit" class="btn btn-default btn-sm">Filter</button>
-            </form>
+            <div class="pull-right">
+                <form method="POST" action="{{ route('fees.send_reminders') }}" class="form-inline" style="display:inline-block; margin-right:8px;" onsubmit="return confirm('Send due reminders for unpaid/partial invoices?');">
+                    @csrf
+                    <input type="hidden" name="academic_year_id" value="{{ $selectedYear }}">
+                    <input type="hidden" name="class_id" value="{{ $selectedClass }}">
+                    <label style="font-weight:normal; margin-right:4px;">
+                        <input type="checkbox" name="send_sms" value="1"> SMS
+                    </label>
+                    <button type="submit" class="btn btn-warning btn-sm"><i class="fa fa-bell"></i> Send Reminders</button>
+                </form>
+                <form method="GET" action="{{ route('fees.invoices') }}" class="form-inline" style="display:inline-block;">
+                    {!! Form::select('academic_year_id', ['0' => 'All Years'] + $academicYears->toArray(), $selectedYear, ['class' => 'form-control input-sm']) !!}
+                    {!! Form::select('class_id', ['0' => 'All Grades'] + $classes->toArray(), $selectedClass, ['class' => 'form-control input-sm']) !!}
+                    {!! Form::select('status', ['' => 'All Statuses', 'UNPAID' => 'UNPAID', 'PARTIAL' => 'PARTIAL', 'PAID' => 'PAID', 'WAIVED' => 'WAIVED'], $selectedStatus, ['class' => 'form-control input-sm']) !!}
+                    <input type="text" name="search" value="{{ $search }}" class="form-control input-sm" placeholder="Student / Regi / Invoice">
+                    <button type="submit" class="btn btn-default btn-sm">Filter</button>
+                </form>
+            </div>
         </div>
         <div class="box-body table-responsive">
             <table class="table table-bordered table-striped">

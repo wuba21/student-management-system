@@ -68,6 +68,15 @@
                 <br>
                 <button type="submit" class="btn btn-lg btn-block btn-flat login-button">@lang('backend.sign_in')</button>
             </form>
+            <div class="text-center" style="margin-top:15px; padding-top:12px; border-top:1px solid #eee;">
+                <a href="{{ route('admissions.index') }}" class="btn btn-link btn-xs">
+                    <i class="fa fa-graduation-cap"></i> Online Admissions
+                </a>
+                <span class="text-muted">|</span>
+                <a href="{{ route('report.marksheet_pub') }}" class="btn btn-link btn-xs">
+                    <i class="fa fa-file-text-o"></i> Online Result
+                </a>
+            </div>
         </div>
         <!-- /.login-box-body -->
     </div>

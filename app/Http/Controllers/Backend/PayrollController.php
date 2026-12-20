@@ -254,11 +254,28 @@ class PayrollController extends Controller
             }
 
             if (optional($employee)->user) {
+                $netPayLabel = $currency.' '.number_format((float) $item->net_pay, 2);
+                $paidAtLabel = (string) ($item->paid_at ?: $paidDate);
+                $fallbackMsg = "Salary paid for {$run->title}: {$netPayLabel}.";
+                $renderedMsg = app(\App\Services\NotificationTemplateService::class)->render('payroll_paid', [
+                    'employee_name' => $employee->name ?? '',
+                    'payroll_title' => $run->title,
+                    'net_pay' => $netPayLabel,
+                    'paid_date' => $paidAtLabel,
+                ], $fallbackMsg) ?: $fallbackMsg;
+
                 $realtimeNotifications->notifyUsers(
                     $employee->user,
                     'success',
-                    "Salary paid for {$run->title}: {$currency} " . number_format((float) $item->net_pay, 2) . '.'
+                    $renderedMsg
                 );
+
+                if (request()->boolean('send_sms') && !empty($employee->phone_no)) {
+                    $smsService = app(\App\Services\SmsNotificationService::class);
+                    if ($smsService->isConfigured()) {
+                        $smsService->send($employee->phone_no, $renderedMsg);
+                    }
+                }
             }
         }
 

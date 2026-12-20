@@ -36,7 +36,18 @@
     </div>
 
     <div class="box box-danger">
-        <div class="box-header with-border"><h3 class="box-title">Outstanding Fee Defaulters</h3></div>
+        <div class="box-header with-border">
+            <h3 class="box-title">Outstanding Fee Defaulters</h3>
+            <form method="POST" action="{{ route('fees.send_reminders') }}" class="form-inline pull-right no-print" onsubmit="return confirm('Send due reminders to all listed defaulters?');">
+                @csrf
+                <input type="hidden" name="academic_year_id" value="{{ $selectedYear }}">
+                <input type="hidden" name="class_id" value="{{ $selectedClass }}">
+                <label style="font-weight:normal; margin-right:6px;">
+                    <input type="checkbox" name="send_sms" value="1"> Include SMS
+                </label>
+                <button type="submit" class="btn btn-warning btn-sm"><i class="fa fa-bell"></i> Send Fee Due Reminders</button>
+            </form>
+        </div>
         <div class="box-body table-responsive">
             <table class="table table-bordered table-striped">
                 <thead>

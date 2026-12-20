@@ -15,6 +15,13 @@
                         <i class="fa icon-academicmain"></i> <span>@lang('backend.academic')</span>
                     </a>
                 </li>
+                @can('admissions.continue')
+                <li>
+                    <a href="{{ URL::route('admissions.continue') }}">
+                        <i class="fa fa-level-up"></i> <span>@lang('backend.continuation_application')</span>
+                    </a>
+                </li>
+                @endcan
             @endrole
             @canany(['student.index', 'admissions.review_index'])
                 <li class="treeview">
@@ -141,7 +148,7 @@
             </li>
             @endcanany
 
-            @canany(['marks.index', 'result.index'])
+            @canany(['marks.index', 'result.index', 'result.roster'])
             <li class="treeview">
                 <a href="#"> <i class="fa icon-markmain"></i>
                     <span>@lang('backend.marks_result')</span>
@@ -159,6 +166,13 @@
                         <li>
                             <a href="{{ URL::route('result.index') }}">
                                 <i class="fa icon-markpercentage"></i> <span>@lang('backend.result')</span>
+                            </a>
+                        </li>
+                    @endcan
+                    @can('result.roster')
+                        <li>
+                            <a href="{{ URL::route('result.roster') }}">
+                                <i class="fa fa-th"></i> <span>@lang('backend.master_roster')</span>
                             </a>
                         </li>
                     @endcan
@@ -268,7 +282,7 @@
             </li>
             @endcanany
 
-            @canany(['documents.id_cards', 'documents.transcript', 'documents.clearances'])
+            @canany(['documents.id_cards', 'documents.employee_id_cards', 'documents.transcript', 'documents.clearances'])
             <li class="treeview">
                 <a href="#">
                     <i class="fa fa-id-card-o"></i>
@@ -278,6 +292,9 @@
                 <ul class="treeview-menu">
                     @can('documents.id_cards')
                         <li><a href="{{ URL::route('documents.id_cards') }}"><i class="fa fa-address-card"></i> <span>@lang('backend.student_id_cards')</span></a></li>
+                    @endcan
+                    @can('documents.employee_id_cards')
+                        <li><a href="{{ URL::route('documents.employee_id_cards') }}"><i class="fa fa-id-badge"></i> <span>@lang('backend.staff_id_cards')</span></a></li>
                     @endcan
                     @can('documents.transcript')
                         <li><a href="{{ URL::route('documents.transcript') }}"><i class="fa fa-graduation-cap"></i> <span>@lang('backend.official_transcripts')</span></a></li>

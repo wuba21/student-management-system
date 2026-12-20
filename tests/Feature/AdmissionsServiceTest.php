@@ -199,11 +199,11 @@ class AdmissionsServiceTest extends TestCase
         parent::tearDown();
     }
 
-    public function test_public_admissions_portal_and_submission_routes_are_removed()
+    public function test_public_admissions_portal_routes_are_exposed_and_legacy_routes_are_not_found()
     {
-        $this->get(route('admissions.index'))->assertRedirect(route('login'));
+        $this->get(route('admissions.index'))->assertOk();
         $this->get('/admissions/grade-9')->assertNotFound();
-        $this->get('/admissions/transfer')->assertNotFound();
+        $this->get('/admissions/transfer')->assertStatus(405);
         $this->get('/admissions/continuing')->assertNotFound();
     }
 

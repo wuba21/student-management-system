@@ -101,4 +101,9 @@ return [
     'academic_calendar' => 'የትምህርት ቀን መቁጠሪያ',
     'mail_sms_templates' => 'የኢሜይል እና ኤስኤምኤስ ቅጾች',
     'work_outside' => 'የውጭ ሥራ',
+    'online_admissions_portal' => 'የሁለተኛ ደረጃ የኦንላይን ምዝገባ ፖርታል',
+    'continuation_application' => 'የቀጣይ ክፍል / መቀጠያ ማመልከቻ',
+    'admissions_instructions_title' => 'የምዝገባ መስፈርቶች (ከ9ኛ–12ኛ ክፍል)',
+    'master_roster' => 'ዋና የክፍል ውጤት ሮስተር',
+    'staff_id_cards' => 'የሰራተኞች መታወቂያ ካርዶች',
 ];

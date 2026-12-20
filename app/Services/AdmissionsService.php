@@ -170,7 +170,7 @@ class AdmissionsService
 
             if (!$previousRegistration) {
                 $latestRegistration = Registration::where('student_id', $student->id)
-                    ->where('status', AppHelper::ACTIVE)
+                    ->where('registrations.status', AppHelper::ACTIVE)
                     ->join('academic_years', 'academic_years.id', '=', 'registrations.academic_year_id')
                     ->orderBy('academic_years.start_date', 'desc')
                     ->select('registrations.*')

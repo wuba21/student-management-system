@@ -913,6 +913,14 @@ class PermissionTableSeeder extends Seeder
                 "name" => "Result View",
                 "group" => "Exam"
             ],
+            [   "slug" => "result.roster",
+                "name" => "Master Mark Roster View",
+                "group" => "Exam"
+            ],
+            [   "slug" => "result.report_cards",
+                "name" => "Bulk Report Cards Print",
+                "group" => "Exam"
+            ],
             [   "slug" => "result.create",
                 "name" => "Result Create",
                 "group" => "Exam"
@@ -975,6 +983,7 @@ class PermissionTableSeeder extends Seeder
             ["slug" => "fees.payment_collect", "name" => "Fee Payment Collect", "group" => "Fees & Accounting"],
             ["slug" => "fees.receipt", "name" => "Fee Receipt Print", "group" => "Fees & Accounting"],
             ["slug" => "fees.reports", "name" => "Fee Reports View", "group" => "Fees & Accounting"],
+            ["slug" => "fees.send_reminders", "name" => "Fee Due Reminders Send", "group" => "Fees & Accounting"],
 
             // Timetable
             ["slug" => "timetable.index", "name" => "Class Timetable Manage", "group" => "Timetable"],
@@ -1029,10 +1038,14 @@ class PermissionTableSeeder extends Seeder
             // Official Documents
             ["slug" => "documents.id_cards", "name" => "Student ID Cards View", "group" => "Official Documents"],
             ["slug" => "documents.id_cards_print", "name" => "Student ID Cards Print", "group" => "Official Documents"],
+            ["slug" => "documents.employee_id_cards", "name" => "Staff ID Cards View", "group" => "Official Documents"],
+            ["slug" => "documents.employee_id_cards_print", "name" => "Staff ID Cards Print", "group" => "Official Documents"],
             ["slug" => "documents.transcript", "name" => "Official Transcript View", "group" => "Official Documents"],
             ["slug" => "documents.clearances", "name" => "Transfer Clearances View", "group" => "Official Documents"],
             ["slug" => "documents.clearance_issue", "name" => "Transfer Clearance Issue", "group" => "Official Documents"],
             ["slug" => "documents.clearance_print", "name" => "Transfer Clearance Print", "group" => "Official Documents"],
+            ["slug" => "admissions.continue", "name" => "Student Continuation Portal", "group" => "Admissions"],
+            ["slug" => "admissions.continue_store", "name" => "Student Continuation Submit", "group" => "Admissions"],
         ];
 
         // Merge duplicate slugs in the source list before inserting system permissions.
@@ -1150,10 +1163,14 @@ class PermissionTableSeeder extends Seeder
                     'assignments.destroy',
                     'marks.edit',
                     'marks.update',
+                    'result.roster',
+                    'result.report_cards',
                     'announcements.index',
                     'announcements.store',
                 ],
                 AppHelper::USER_STUDENT => [
+                    'admissions.continue',
+                    'admissions.continue_store',
                     'timetable.my',
                     'student_attendance.edit',
                     'student_attendance.update',
@@ -1179,6 +1196,7 @@ class PermissionTableSeeder extends Seeder
                     'fees.payment_collect',
                     'fees.receipt',
                     'fees.reports',
+                    'fees.send_reminders',
                     'payroll.structures',
                     'payroll.structures_store',
                     'payroll.runs',
@@ -1228,7 +1246,11 @@ class PermissionTableSeeder extends Seeder
                 'parents.links_destroy',
                 'documents.id_cards',
                 'documents.id_cards_print',
+                'documents.employee_id_cards',
+                'documents.employee_id_cards_print',
                 'documents.transcript',
+                'result.roster',
+                'result.report_cards',
                 'documents.clearances',
                 'documents.clearance_issue',
                 'documents.clearance_print',

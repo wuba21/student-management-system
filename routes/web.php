@@ -86,14 +86,22 @@ Route::group(['namespace' => 'Backend'], function () {
 
 Route::get('/public/exam', 'Backend\ExamController@indexPublic')->name('public.exam_list');
 Route::any('/online-result', 'Backend\ReportController@marksheetPublic')->name('report.marksheet_pub');
-Route::get('/admissions', function () {
-    return redirect()->route('login');
-})->name('admissions.index');
+Route::get('/admissions', 'Backend\PublicAdmissionsController@index')->name('admissions.index');
+Route::post('/admissions/grade9', 'Backend\PublicAdmissionsController@storeGrade9')
+    ->middleware('throttle:10,1')
+    ->name('admissions.grade9_store');
+Route::post('/admissions/transfer', 'Backend\PublicAdmissionsController@storeTransfer')
+    ->middleware('throttle:10,1')
+    ->name('admissions.transfer_store');
 
 Route::group(
     ['namespace' => 'Backend', 'middleware' => ['auth', 'verified', 'twofactor', 'permission']], function () {
     Route::get('/lock', 'UserController@lock')->name('lockscreen');
     Route::get('/dashboard', 'UserController@dashboard')->name('user.dashboard');
+    Route::get('/admissions/continue', 'PublicAdmissionsController@continueForm')
+        ->name('admissions.continue');
+    Route::post('/admissions/continue', 'PublicAdmissionsController@storeContinuation')
+        ->name('admissions.continue_store');
     Route::get('/admissions/review', 'AdmissionsController@reviewIndex')
         ->name('admissions.review_index');
     Route::post('/admissions/review/{id}', 'AdmissionsController@reviewDecision')
@@ -378,6 +386,10 @@ Route::group(
     //result
     Route::any('result', 'MarkController@resultIndex')
         ->name('result.index');
+    Route::any('result/roster', 'MarkController@masterRoster')
+        ->name('result.roster');
+    Route::get('result/report-cards', 'MarkController@bulkReportCards')
+        ->name('result.report_cards');
     Route::any('result/generate', 'MarkController@resultGenerate')
         ->name('result.create');
     Route::any('result/delete', 'MarkController@resultDelete')
@@ -414,6 +426,7 @@ Route::group(
     Route::post('fees/invoices/{id}/pay', 'FeeController@collectPayment')->name('fees.payment_collect');
     Route::get('fees/payments/{id}/receipt', 'FeeController@receipt')->name('fees.receipt');
     Route::get('fees/reports', 'FeeController@reports')->name('fees.reports');
+    Route::post('fees/reminders', 'FeeController@sendDueReminders')->name('fees.send_reminders');
 
     // Class Timetable
     Route::get('timetable', 'TimetableController@index')->name('timetable.index');
@@ -461,6 +474,8 @@ Route::group(
     // Official Documents (ID Cards, Transcripts, Clearances)
     Route::get('documents/id-cards', 'DocumentController@idCards')->name('documents.id_cards');
     Route::get('documents/id-cards/print', 'DocumentController@idCardsPrint')->name('documents.id_cards_print');
+    Route::get('documents/staff-id-cards', 'DocumentController@employeeIdCards')->name('documents.employee_id_cards');
+    Route::get('documents/staff-id-cards/print', 'DocumentController@employeeIdCardsPrint')->name('documents.employee_id_cards_print');
     Route::get('documents/transcript', 'DocumentController@transcript')->name('documents.transcript');
     Route::get('documents/clearances', 'DocumentController@clearances')->name('documents.clearances');
     Route::post('documents/clearances', 'DocumentController@issueClearance')->name('documents.clearance_issue');

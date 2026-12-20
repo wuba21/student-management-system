@@ -12,6 +12,7 @@ use App\IClass;
 use App\Registration;
 use App\Services\AuditLogger;
 use App\Services\EthiopianPaymentGatewayService;
+use App\Services\FeeReminderService;
 use App\Services\RealtimeNotificationService;
 use App\Services\SmsNotificationService;
 use App\StudentFeeInvoice;
@@ -599,6 +600,22 @@ class FeeController extends Controller
             'summary',
             'defaulters'
         ));
+    }
+
+    public function sendDueReminders(Request $request, FeeReminderService $reminders, AuditLogger $auditLogger)
+    {
+        $academicYearId = (int) $request->input('academic_year_id', 0) ?: null;
+        $classId = (int) $request->input('class_id', 0) ?: null;
+        $sendSms = $request->boolean('send_sms');
+        $onlyOverdue = $request->boolean('only_overdue');
+
+        $summary = $reminders->sendReminders($academicYearId, $classId, $sendSms, $onlyOverdue);
+        $auditLogger->record('fees.reminders_sent', null, $summary);
+
+        return redirect()->back()->with(
+            'success',
+            "Processed {$summary['invoices']} unpaid invoice(s): sent {$summary['realtime_sent']} portal notification(s) and {$summary['sms_sent']} SMS reminder(s)."
+        );
     }
 
     private function nextInvoiceNo(): string

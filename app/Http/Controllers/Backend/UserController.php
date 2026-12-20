@@ -2,11 +2,14 @@
 
 namespace App\Http\Controllers\Backend;
 
+use App\AcademicCalendarEvent;
 use App\AcademicYear;
 use App\Announcement;
 use App\Assignment;
 use App\Employee;
+use App\EnrollmentApplication;
 use App\IClass;
+use App\Leave;
 use App\Permission;
 use App\Registration;
 use App\Role;
@@ -14,6 +17,7 @@ use App\StudentFeeInvoice;
 use App\Subject;
 use App\User;
 use App\UserRole;
+use App\WorkOutside;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
@@ -291,6 +295,15 @@ class UserController extends Controller
         $attendanceChartPresentData = [];
         $attendanceChartAbsentData = [];
         $portalSummary = null;
+        $adminInsights = null;
+
+        $upcomingEvents = Schema::hasTable('academic_calendar_events')
+            ? AcademicCalendarEvent::where('status', AppHelper::ACTIVE)
+                ->whereDate('event_date', '>=', now()->toDateString())
+                ->orderBy('event_date', 'asc')
+                ->limit(5)
+                ->get()
+            : collect();
 
         //only admin
         if($userRoleId == AppHelper::USER_ADMIN){
@@ -327,6 +340,7 @@ class UserController extends Controller
                 'assignmentCount' => $assignmentCount,
                 'unpaidBalance' => $unpaidBalance,
                 'announcements' => $recentAnnouncements,
+                'upcomingEvents' => $upcomingEvents,
             ];
         } elseif ($userRoleId == AppHelper::USER_PARENTS) {
             $user = auth()->user();
@@ -346,10 +360,36 @@ class UserController extends Controller
                 'children' => $children,
                 'unpaidBalance' => $unpaidBalance,
                 'announcements' => $recentAnnouncements,
+                'upcomingEvents' => $upcomingEvents,
             ];
         } else {
             //attendance chart data for Admin & school staff
             [$attendanceChartPresentData, $attendanceChartAbsentData] = $this->getClassWiseTodayAttendanceCount();
+
+            $pendingAdmissions = Schema::hasTable('enrollment_applications')
+                ? EnrollmentApplication::whereIn('status', ['PENDING_ADMIN_VERIFICATION', 'PENDING_REGISTRAR_PLACEMENT'])->count()
+                : 0;
+            $pendingLeave = Schema::hasTable('leaves')
+                ? Leave::where('status', 1)->count()
+                : 0;
+            $pendingWorkOutside = Schema::hasTable('work_outsides')
+                ? WorkOutside::where('status', WorkOutside::STATUS_PENDING)->count()
+                : 0;
+            $feeCollected = Schema::hasTable('student_fee_invoices')
+                ? (float) StudentFeeInvoice::sum('paid_amount')
+                : 0.0;
+            $feeOutstanding = Schema::hasTable('student_fee_invoices')
+                ? (float) StudentFeeInvoice::whereIn('status', ['UNPAID', 'PARTIAL'])->sum('balance')
+                : 0.0;
+
+            $adminInsights = [
+                'pendingAdmissions' => $pendingAdmissions,
+                'pendingLeave' => $pendingLeave,
+                'pendingWorkOutside' => $pendingWorkOutside,
+                'feeCollected' => round($feeCollected, 2),
+                'feeOutstanding' => round($feeOutstanding, 2),
+                'upcomingEvents' => $upcomingEvents,
+            ];
         }
 
         return view('backend.user.dashboard', compact(
@@ -360,7 +400,8 @@ class UserController extends Controller
             'userRoleId',
             'attendanceChartPresentData',
             'attendanceChartAbsentData',
-            'portalSummary'
+            'portalSummary',
+            'adminInsights'
         ));
     }
 
