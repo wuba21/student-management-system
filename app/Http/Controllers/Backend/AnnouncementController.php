@@ -68,15 +68,21 @@ class AnnouncementController extends Controller
 
         if ($request->boolean('send_sms') && $smsService->isConfigured()) {
             $phones = $this->resolveAudiencePhones($announcement);
-            $smsBody = $announcement->title.': '.mb_substr(strip_tags($announcement->body), 0, 260);
-            foreach ($phones as $phone) {
-                $result = $smsService->send($phone, $smsBody);
-                if (!empty($result['sent'])) {
-                    $smsCount++;
+            $fallbackSms = $announcement->title.': '.mb_substr(strip_tags($announcement->body), 0, 260);
+            $smsBody = app(\App\Services\NotificationTemplateService::class)->render('announcement_alert', [
+                'title' => $announcement->title,
+                'body' => mb_substr(strip_tags($announcement->body), 0, 260),
+            ], $fallbackSms);
+            if ($smsBody !== null) {
+                foreach ($phones as $phone) {
+                    $result = $smsService->send($phone, $smsBody);
+                    if (!empty($result['sent'])) {
+                        $smsCount++;
+                    }
                 }
+                $announcement->sms_sent_count = $smsCount;
+                $announcement->save();
             }
-            $announcement->sms_sent_count = $smsCount;
-            $announcement->save();
         }
 
         $auditLogger->record('announcement.published', $announcement, ['sms_sent' => $smsCount]);

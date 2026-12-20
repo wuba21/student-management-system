@@ -98,4 +98,7 @@ return [
     'all_users' => 'ሁሉም ተጠቃሚዎች',
     'parents_users' => 'ወላጆች',
     'other_staff' => 'ሌሎች ሰራተኞች',
+    'academic_calendar' => 'የትምህርት ቀን መቁጠሪያ',
+    'mail_sms_templates' => 'የኢሜይል እና ኤስኤምኤስ ቅጾች',
+    'work_outside' => 'የውጭ ሥራ',
 ];

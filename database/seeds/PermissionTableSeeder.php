@@ -751,6 +751,28 @@ class PermissionTableSeeder extends Seeder
                 "group" => "HRM"
             ],
             // Leave
+            // Work Outside
+            [   "slug" => "hrm.work_outside.index",
+                "name" => "Work Outside View",
+                "group" => "HRM"
+            ],
+            [   "slug" => "hrm.work_outside.create",
+                "name" => "Work Outside Create",
+                "group" => "HRM"
+            ],
+            [   "slug" => "hrm.work_outside.store",
+                "name" => "Work Outside Create",
+                "group" => "HRM"
+            ],
+            [   "slug" => "hrm.work_outside.status",
+                "name" => "Work Outside Approve",
+                "group" => "HRM"
+            ],
+            [   "slug" => "hrm.work_outside.destroy",
+                "name" => "Work Outside Delete",
+                "group" => "HRM"
+            ],
+            // Work Outside
             // Policy
             [   "slug" => "hrm.policy",
                 "name" => "Policy View",
@@ -989,6 +1011,13 @@ class PermissionTableSeeder extends Seeder
 
             // Announcements & Parent Portal
             ["slug" => "announcements.feed", "name" => "Announcements Feed View", "group" => "Common"],
+            ["slug" => "settings.academic_calendar", "name" => "Academic Calendar View", "group" => "Common"],
+            ["slug" => "settings.academic_calendar_store", "name" => "Academic Calendar Create", "group" => "Settings"],
+            ["slug" => "settings.academic_calendar_seed", "name" => "Academic Calendar Seed Ethiopian Holidays", "group" => "Settings"],
+            ["slug" => "settings.academic_calendar_destroy", "name" => "Academic Calendar Delete", "group" => "Settings"],
+            ["slug" => "settings.templates", "name" => "Notification Templates View", "group" => "Settings"],
+            ["slug" => "settings.templates_update", "name" => "Notification Templates Edit", "group" => "Settings"],
+            ["slug" => "settings.templates_reset", "name" => "Notification Templates Reset", "group" => "Settings"],
             ["slug" => "announcements.index", "name" => "Announcements Manage", "group" => "Parent Portal & Notices"],
             ["slug" => "announcements.store", "name" => "Announcement Publish", "group" => "Parent Portal & Notices"],
             ["slug" => "announcements.destroy", "name" => "Announcement Delete", "group" => "Parent Portal & Notices"],

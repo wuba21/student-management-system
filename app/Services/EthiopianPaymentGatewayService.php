@@ -290,19 +290,26 @@ class EthiopianPaymentGatewayService
 
             $invoice = $payment->invoice()->with('student')->first();
             if ($invoice) {
-                $msg = "Online Payment Received: ETB {$payment->amount} for {$invoice->title} (Receipt {$payment->receipt_no}).";
+                $fallbackMsg = "Online Payment Received: ETB {$payment->amount} for {$invoice->title} (Receipt {$payment->receipt_no}).";
+                $renderedMsg = app(NotificationTemplateService::class)->render('fee_payment_receipt', [
+                    'student_name' => optional($invoice->student)->name ?? '',
+                    'amount' => $payment->amount,
+                    'invoice_title' => $invoice->title,
+                    'receipt_no' => $payment->receipt_no,
+                    'payment_method' => $payment->payment_method,
+                ], $fallbackMsg);
                 ($realtime ?: app(RealtimeNotificationService::class))->notifyStudentAndParents(
                     (int) $invoice->student_id,
                     'success',
-                    $msg
+                    $renderedMsg ?: $fallbackMsg
                 );
                 $sms = $smsService ?: app(SmsNotificationService::class);
-                if ($sms->isConfigured()) {
+                if ($sms->isConfigured() && $renderedMsg !== null) {
                     $phone = optional($invoice->student)->guardian_phone_no
                         ?: optional($invoice->student)->father_phone_no
                         ?: optional($invoice->student)->mother_phone_no
                         ?: optional($invoice->student)->phone_no;
-                    $sms->send($phone, $msg);
+                    $sms->send($phone, $renderedMsg);
                 }
             }
         }

@@ -349,8 +349,9 @@ class StudentAttendanceController extends Controller
         $smsSent = 0;
         if (!empty($absentIds)) {
             $smsService = app(\App\Services\SmsNotificationService::class);
+            $templateService = app(\App\Services\NotificationTemplateService::class);
             $realtime = app(RealtimeNotificationService::class);
-            $absentRegistrations = Registration::with('student')
+            $absentRegistrations = Registration::with(['student', 'class'])
                 ->whereIn('id', $absentIds)
                 ->get();
 
@@ -360,10 +361,25 @@ class StudentAttendanceController extends Controller
                     continue;
                 }
 
-                $alertMessage = "Attendance Alert: {$st->name} ({$absentReg->regi_no}) was marked absent on {$attendance_date}.";
+                $fallbackMessage = "Attendance Alert: {$st->name} ({$absentReg->regi_no}) was marked absent on {$attendance_date}.";
+                $alertMessage = $templateService->render('student_absent', [
+                    'student_name' => $st->name,
+                    'regi_no' => $absentReg->regi_no,
+                    'class_name' => optional($absentReg->class)->name ?? '',
+                    'date' => $attendance_date,
+                ], $fallbackMessage) ?: $fallbackMessage;
                 $realtime->notifyStudentAndParents($st->id, 'warning', $alertMessage);
 
                 if ($smsService->isConfigured()) {
+                    $templatedSms = $templateService->render('student_absent', [
+                        'student_name' => $st->name,
+                        'regi_no' => $absentReg->regi_no,
+                        'class_name' => optional($absentReg->class)->name ?? '',
+                        'date' => $attendance_date,
+                    ], $fallbackMessage);
+                    if ($templatedSms === null) {
+                        continue;
+                    }
                     if ((int) $st->sms_receive_no === 1) {
                         $phone = $st->father_phone_no;
                     } elseif ((int) $st->sms_receive_no === 2) {
@@ -372,7 +388,7 @@ class StudentAttendanceController extends Controller
                         $phone = $st->guardian_phone_no;
                     }
                     $phone = $phone ?: $st->guardian_phone_no ?: $st->father_phone_no ?: $st->mother_phone_no;
-                    $res = $smsService->send($phone, $alertMessage);
+                    $res = $smsService->send($phone, $templatedSms);
                     if (!empty($res['sent'])) {
                         $smsSent++;
                     }
@@ -533,17 +549,32 @@ class StudentAttendanceController extends Controller
         if (!empty($newlyAbsent)) {
             $realtime = app(RealtimeNotificationService::class);
             $smsService = app(\App\Services\SmsNotificationService::class);
+            $templateService = app(\App\Services\NotificationTemplateService::class);
             foreach ($newlyAbsent as $absRecord) {
                 $reg = $absRecord->student;
                 $st = optional($reg)->student;
                 if (!$st) {
                     continue;
                 }
-                $alertMessage = "Attendance Alert: {$st->name} ({$reg->regi_no}) was marked absent on {$attDate}.";
+                $fallbackMessage = "Attendance Alert: {$st->name} ({$reg->regi_no}) was marked absent on {$attDate}.";
+                $alertMessage = $templateService->render('student_absent', [
+                    'student_name' => $st->name,
+                    'regi_no' => $reg->regi_no,
+                    'class_name' => optional($reg->class)->name ?? '',
+                    'date' => $attDate,
+                ], $fallbackMessage) ?: $fallbackMessage;
                 $realtime->notifyStudentAndParents($st->id, 'warning', $alertMessage);
                 if ($smsService->isConfigured()) {
-                    $phone = $st->guardian_phone_no ?: $st->father_phone_no ?: $st->mother_phone_no;
-                    $smsService->send($phone, $alertMessage);
+                    $templatedSms = $templateService->render('student_absent', [
+                        'student_name' => $st->name,
+                        'regi_no' => $reg->regi_no,
+                        'class_name' => optional($reg->class)->name ?? '',
+                        'date' => $attDate,
+                    ], $fallbackMessage);
+                    if ($templatedSms !== null) {
+                        $phone = $st->guardian_phone_no ?: $st->father_phone_no ?: $st->mother_phone_no;
+                        $smsService->send($phone, $templatedSms);
+                    }
                 }
             }
         }

@@ -330,6 +330,13 @@
                             </a>
                         </li>
                     @endcan
+                    @can('hrm.work_outside.index')
+                        <li>
+                            <a href="{{ URL::route('hrm.work_outside.index') }}">
+                                <i class="fa fa-briefcase"></i> <span>@lang('backend.work_outside')</span>
+                            </a>
+                        </li>
+                    @endcan
                     @can('hrm.policy')
                         <li>
                             <a href="{{ URL::route('hrm.policy') }}">
@@ -472,7 +479,7 @@
                 </li>
             @endif
 
-            @if(auth()->user()->is_super_admin || auth()->user()->can('administrator.academic_year'))
+            @if(auth()->user()->is_super_admin || auth()->user()->can('administrator.academic_year') || auth()->user()->can('settings.academic_calendar') || auth()->user()->can('settings.templates'))
                 <li class="treeview">
                     <a href="#">
                         <i class="fa fa-cogs"></i>
@@ -491,6 +498,20 @@
                             <li>
                                 <a href="{{ URL::route('administrator.academic_year') }}">
                                     <i class="fa fa-calendar-plus-o"></i> <span>@lang('backend.academic_year')</span>
+                                </a>
+                            </li>
+                        @endcan
+                        @can('settings.academic_calendar')
+                            <li>
+                                <a href="{{ URL::route('settings.academic_calendar') }}">
+                                    <i class="fa fa-calendar-check-o"></i> <span>@lang('backend.academic_calendar')</span>
+                                </a>
+                            </li>
+                        @endcan
+                        @can('settings.templates')
+                            <li>
+                                <a href="{{ URL::route('settings.templates') }}">
+                                    <i class="fa fa-envelope-o"></i> <span>@lang('backend.mail_sms_templates')</span>
                                 </a>
                             </li>
                         @endcan

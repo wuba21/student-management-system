@@ -98,4 +98,7 @@ return [
     'all_users' => 'All Users',
     'parents_users' => 'Parents',
     'other_staff' => 'Other Staff',
+    'academic_calendar' => 'Academic Calendar',
+    'mail_sms_templates' => 'Mail / SMS Templates',
+    'work_outside' => 'Work Outside',
 ];

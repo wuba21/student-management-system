@@ -526,22 +526,29 @@ class FeeController extends Controller
 
         $invoice = $payment->invoice()->with('student')->first();
         if ($invoice) {
+            $fallbackMsg = "Payment received: ETB {$payment->amount} for {$invoice->title} (Receipt {$payment->receipt_no}).";
+            $templateService = app(\App\Services\NotificationTemplateService::class);
+            $renderedMsg = $templateService->render('fee_payment_receipt', [
+                'student_name' => optional($invoice->student)->name ?? '',
+                'amount' => $payment->amount,
+                'invoice_title' => $invoice->title,
+                'receipt_no' => $payment->receipt_no,
+                'payment_method' => $payment->payment_method,
+            ], $fallbackMsg);
+
             app(RealtimeNotificationService::class)->notifyStudentAndParents(
                 (int) $invoice->student_id,
                 'success',
-                "Payment received: ETB {$payment->amount} for {$invoice->title} (Receipt {$payment->receipt_no})."
+                $renderedMsg ?: $fallbackMsg
             );
         }
 
-        if ($request->boolean('send_sms') && $smsService->isConfigured() && $invoice) {
+        if ($request->boolean('send_sms') && $smsService->isConfigured() && $invoice && !empty($renderedMsg)) {
             $phone = optional($invoice->student)->guardian_phone_no
                 ?: optional($invoice->student)->father_phone_no
                 ?: optional($invoice->student)->mother_phone_no
                 ?: optional($invoice->student)->phone_no;
-            $smsService->send(
-                $phone,
-                "Payment received: ETB {$payment->amount} for {$invoice->title} (Receipt {$payment->receipt_no})."
-            );
+            $smsService->send($phone, $renderedMsg);
         }
 
         return redirect()->route('fees.invoice_show', $id)

@@ -185,6 +185,24 @@ Route::group(
 
 
     // administrator routes
+    // Academic Calendar (Ethiopian MoE Schedule & Holidays)
+    Route::get('settings/academic-calendar', 'AcademicCalendarController@index')
+        ->name('settings.academic_calendar');
+    Route::post('settings/academic-calendar', 'AcademicCalendarController@store')
+        ->name('settings.academic_calendar_store');
+    Route::post('settings/academic-calendar/seed-ethiopian', 'AcademicCalendarController@seedEthiopian')
+        ->name('settings.academic_calendar_seed');
+    Route::post('settings/academic-calendar/{id}/delete', 'AcademicCalendarController@destroy')
+        ->name('settings.academic_calendar_destroy');
+
+    // Mail / SMS Notification Templates (English & Amharic)
+    Route::get('settings/templates', 'NotificationTemplateController@index')
+        ->name('settings.templates');
+    Route::post('settings/templates/{id}', 'NotificationTemplateController@update')
+        ->name('settings.templates_update');
+    Route::post('settings/templates/{id}/reset', 'NotificationTemplateController@resetDefault')
+        ->name('settings.templates_reset');
+
     //academic year
     Route::get('administrator/academic_year', 'AdministratorController@academicYearIndex')
         ->name('administrator.academic_year');
@@ -280,6 +298,17 @@ Route::group(
         ->name('hrm.employee.status');
     // Leave
     Route::resource('hrm/leave', 'LeaveController', ['as' => 'hrm']);
+    // Work Outside (Field Work / Official Off-Campus Duty)
+    Route::get('hrm/work-outside', 'WorkOutsideController@index')
+        ->name('hrm.work_outside.index');
+    Route::get('hrm/work-outside/create', 'WorkOutsideController@create')
+        ->name('hrm.work_outside.create');
+    Route::post('hrm/work-outside', 'WorkOutsideController@store')
+        ->name('hrm.work_outside.store');
+    Route::post('hrm/work-outside/{id}/status', 'WorkOutsideController@updateStatus')
+        ->name('hrm.work_outside.status');
+    Route::post('hrm/work-outside/{id}/delete', 'WorkOutsideController@destroy')
+        ->name('hrm.work_outside.destroy');
     // policy
     Route::get('hrm/policy', 'EmployeeController@hrmPolicy')
         ->name('hrm.policy');
