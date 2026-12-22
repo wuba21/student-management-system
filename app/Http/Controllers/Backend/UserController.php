@@ -1195,19 +1195,37 @@ class UserController extends Controller
         $permissionList = [];
         $standardVerbs = ['Create', 'Edit', 'View', 'Delete'];
 
+        // First pass: collect module names that have standard CRUD verbs in each group
+        $crudModulesByGroup = [];
+        foreach ($permissions as $permission) {
+            $namePart = preg_split("/\s+(?=\S*+$)/", $permission->name);
+            $mod = $namePart[0] ?? $permission->name;
+            $v = $namePart[1] ?? '';
+            if (in_array($v, $standardVerbs, true)) {
+                $crudModulesByGroup[$permission->group][$mod] = true;
+            }
+        }
+
         foreach ($permissions as $permission){
             $namePart = preg_split("/\s+(?=\S*+$)/", $permission->name);
-            $moduleName = $namePart[0] ?? $permission->name;
+            $mod = $namePart[0] ?? $permission->name;
             $verb = $namePart[1] ?? '';
             $isChecked = $rolePermissions ? (in_array($permission->id, $rolePermissions) ? 1 : 0) : 0;
 
             if (in_array($verb, $standardVerbs, true)) {
-                $permissionList[$permission->group][$moduleName][$verb]['ids'][] = $permission->id;
-                $permissionList[$permission->group][$moduleName][$verb]['checked'] = $isChecked;
+                $permissionList[$permission->group][$mod][$verb]['ids'][] = $permission->id;
+                $permissionList[$permission->group][$mod][$verb]['checked'] = $isChecked;
             } else {
-                $permissionList[$permission->group][$moduleName]['Actions'][] = [
+                // Attach to existing CRUD row if it matches (e.g. Work Outside -> Approve),
+                // otherwise keep the full readable permission name as the row title.
+                $hasCrudRow = !empty($crudModulesByGroup[$permission->group][$mod]);
+                $rowTitle = $hasCrudRow ? $mod : $permission->name;
+                $actionLabel = $hasCrudRow ? ($verb ?: 'Allow') : 'Allow';
+
+                $permissionList[$permission->group][$rowTitle]['Actions'][] = [
                     'id' => $permission->id,
-                    'label' => $permission->name,
+                    'label' => $actionLabel,
+                    'full_name' => $permission->name,
                     'checked' => $isChecked,
                 ];
             }

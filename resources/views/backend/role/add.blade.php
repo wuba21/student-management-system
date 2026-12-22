@@ -48,47 +48,47 @@
                             <p class="lead section-title">{{$group}}:</p>
                             <div class="row">
                                 <div class="col-md-12">
-                                    <table class="table table-bordered table-striped table-hover table-responsive">
+                                    <table class="table table-bordered table-striped table-hover" style="table-layout: fixed; width: 100%;">
                                         <thead>
                                         <tr>
-                                            <th>
+                                            <th width="4%" class="text-center">
                                                 <input type="checkbox" class="checkbox tableCheckedAll">
                                             </th>
-                                            <th width="30%">Module Name</th>
-                                            <th>Create</th>
-                                            <th>Edit</th>
-                                            <th>View</th>
-                                            <th>Delete</th>
-                                            <th>Action / Special</th>
+                                            <th width="36%">Module Name</th>
+                                            <th width="9%" class="text-center">Create</th>
+                                            <th width="9%" class="text-center">Edit</th>
+                                            <th width="9%" class="text-center">View</th>
+                                            <th width="9%" class="text-center">Delete</th>
+                                            <th width="24%">Action / Special</th>
                                         </tr>
                                         </thead>
                                         <tbody>
                                         @foreach($modules as $module => $verbs)
                                             <tr>
-                                                <td>
+                                                <td class="text-center">
                                                     <input type="checkbox" class="checkbox rowCheckedAll">
                                                 </td>
                                                 <td>
                                                     {{$module}}
                                                 </td>
-                                                <td>
+                                                <td class="text-center">
                                                     @if(isset($verbs['Create']))
                                                     <input type="checkbox" class="checkbox" name="permissions[]" value="{{ implode(',',$verbs['Create']['ids'])}}" @if($verbs['Create']['checked']) checked @endif>
                                                         @endif
                                                 </td>
-                                                <td>
+                                                <td class="text-center">
                                                     @if(isset($verbs['Edit']))
                                                     <input type="checkbox" class="checkbox" name="permissions[]" value="{{ implode(',',$verbs['Edit']['ids'])}}" @if($verbs['Edit']['checked']) checked @endif>
                                                     @endif
 
                                                 </td>
-                                                <td>
+                                                <td class="text-center">
                                                     @if(isset($verbs['View']))
                                                     <input type="checkbox" class="checkbox" name="permissions[]" value="{{ implode(',',$verbs['View']['ids'])}}" @if($verbs['View']['checked']) checked @endif>
                                                     @endif
 
                                                 </td>
-                                                <td>
+                                                <td class="text-center">
                                                     @if(isset($verbs['Delete']))
                                                     <input type="checkbox" class="checkbox" name="permissions[]" value="{{ implode(',',$verbs['Delete']['ids'])}}" @if($verbs['Delete']['checked']) checked @endif>
                                                     @endif
@@ -97,7 +97,7 @@
                                                 <td>
                                                     @if(!empty($verbs['Actions']))
                                                         @foreach($verbs['Actions'] as $actionPerm)
-                                                            <label style="display:inline-block; margin-right:10px; font-weight:normal; margin-bottom:2px;">
+                                                            <label title="{{ $actionPerm['full_name'] ?? $actionPerm['label'] }}" style="display:inline-block; margin-right:10px; font-weight:normal; margin-bottom:2px;">
                                                                 <input type="checkbox" class="checkbox" name="permissions[]" value="{{ $actionPerm['id'] }}" @if($actionPerm['checked']) checked @endif>
                                                                 {{ $actionPerm['label'] }}
                                                             </label>
