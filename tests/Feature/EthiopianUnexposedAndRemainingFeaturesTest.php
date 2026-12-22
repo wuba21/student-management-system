@@ -735,5 +735,17 @@ class EthiopianUnexposedAndRemainingFeaturesTest extends TestCase
         $insights = $dashView->getData()['adminInsights'];
         $this->assertNotNull($insights);
         $this->assertCount(1, $insights['upcomingEvents']);
+
+        // Verify Role permission checkboxes include Action/Special permissions (e.g. Collect, Approve, Admissions)
+        DB::table('permissions')->insert([
+            ['slug' => 'fees.payment_collect', 'name' => 'Fee Payment Collect', 'group' => 'Fees & Accounting'],
+            ['slug' => 'payroll.run_approve', 'name' => 'Payroll Run Approve', 'group' => 'Payroll'],
+            ['slug' => 'admissions.toggle', 'name' => 'Open or Close Online Admissions', 'group' => 'Admissions'],
+        ]);
+        $roleView = $userController->roleUpdate(Request::create('/role/update/' . AppHelper::USER_TEACHER, 'GET'), AppHelper::USER_TEACHER);
+        $permList = $roleView->getData()['permissionList'];
+        $this->assertSame('Fee Payment Collect', $permList['Fees & Accounting']['Fee Payment']['Actions'][0]['label']);
+        $this->assertSame('Payroll Run Approve', $permList['Payroll']['Payroll Run']['Actions'][0]['label']);
+        $this->assertSame('Open or Close Online Admissions', $permList['Admissions']['Open or Close Online']['Actions'][0]['label']);
     }
 }

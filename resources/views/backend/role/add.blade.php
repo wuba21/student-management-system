@@ -59,6 +59,7 @@
                                             <th>Edit</th>
                                             <th>View</th>
                                             <th>Delete</th>
+                                            <th>Action / Special</th>
                                         </tr>
                                         </thead>
                                         <tbody>
@@ -92,6 +93,16 @@
                                                     <input type="checkbox" class="checkbox" name="permissions[]" value="{{ implode(',',$verbs['Delete']['ids'])}}" @if($verbs['Delete']['checked']) checked @endif>
                                                     @endif
 
+                                                </td>
+                                                <td>
+                                                    @if(!empty($verbs['Actions']))
+                                                        @foreach($verbs['Actions'] as $actionPerm)
+                                                            <label style="display:inline-block; margin-right:10px; font-weight:normal; margin-bottom:2px;">
+                                                                <input type="checkbox" class="checkbox" name="permissions[]" value="{{ $actionPerm['id'] }}" @if($actionPerm['checked']) checked @endif>
+                                                                {{ $actionPerm['label'] }}
+                                                            </label>
+                                                        @endforeach
+                                                    @endif
                                                 </td>
                                             </tr>
                                         @endforeach

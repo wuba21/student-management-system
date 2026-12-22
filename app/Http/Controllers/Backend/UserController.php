@@ -1189,31 +1189,31 @@ class UserController extends Controller
         return view('backend.role.add', compact('permissionList', 'role'));
     }
 
-    private function formatPermissions($permissions, $rolePermissions=null){
+    private function formatPermissions($permissions, $rolePermissions = null){
         //now build the structure to view on blade
         //$permissionList[group_name][module_name][permission_verb][permission_ids]
         $permissionList = [];
+        $standardVerbs = ['Create', 'Edit', 'View', 'Delete'];
 
         foreach ($permissions as $permission){
+            $namePart = preg_split("/\s+(?=\S*+$)/", $permission->name);
+            $moduleName = $namePart[0] ?? $permission->name;
+            $verb = $namePart[1] ?? '';
+            $isChecked = $rolePermissions ? (in_array($permission->id, $rolePermissions) ? 1 : 0) : 0;
 
-            $namePart = preg_split("/\s+(?=\S*+$)/",$permission->name);
-            $moduleName = $namePart[0];
-            $verb = $namePart[1];
-
-            $permissionList[$permission->group][$moduleName][$verb]['ids'][] = $permission->id;
-
-            if($rolePermissions){
-                $permissionList[$permission->group][$moduleName][$verb]['checked'] = in_array($permission->id, $rolePermissions) ? 1 : 0;
-
-            }
-            else{
-                $permissionList[$permission->group][$moduleName][$verb]['checked'] = 0;
-
+            if (in_array($verb, $standardVerbs, true)) {
+                $permissionList[$permission->group][$moduleName][$verb]['ids'][] = $permission->id;
+                $permissionList[$permission->group][$moduleName][$verb]['checked'] = $isChecked;
+            } else {
+                $permissionList[$permission->group][$moduleName]['Actions'][] = [
+                    'id' => $permission->id,
+                    'label' => $permission->name,
+                    'checked' => $isChecked,
+                ];
             }
         }
 
         return $permissionList;
-
     }
 
     private function proccessInputPermissions($permissionList, $type, $roleOrUserId, $loggedInUser){
