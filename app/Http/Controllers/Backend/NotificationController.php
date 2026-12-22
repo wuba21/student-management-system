@@ -61,7 +61,9 @@ class NotificationController extends Controller
 
         // check for ajax request here
         if($request->ajax()) {
-            return response()->json($messages);
+            return response()
+                ->json($messages)
+                ->header('X-Unread-Count', (string) $user->unreadNotifications()->count());
         }
 
         $type = "unread";
@@ -107,7 +109,9 @@ class NotificationController extends Controller
 
         // check for ajax request here
         if($request->ajax()) {
-            return response()->json($messages);
+            return response()
+                ->json($messages)
+                ->header('X-Unread-Count', (string) $user->unreadNotifications()->count());
         }
 
         $type = "read";
@@ -145,7 +149,9 @@ class NotificationController extends Controller
 
         // check for ajax request here
         if($request->ajax()) {
-            return response()->json($messages);
+            return response()
+                ->json($messages)
+                ->header('X-Unread-Count', (string) $user->unreadNotifications()->count());
         }
 
         $type = "all";

@@ -142,7 +142,10 @@ $(function () {
         if ((isHidden === "false" || isHidden == null) && $('ul.notification_top').length) {
             $.ajax({
                 url: window.notificationFeedUrl,
-                success: renderNotification,
+                success: function (notifications, status, xhr) {
+                    var totalUnread = xhr ? xhr.getResponseHeader('X-Unread-Count') : null;
+                    renderNotification(notifications, totalUnread);
+                },
                 error: function (xhr) {
                     console.error('Unable to refresh notifications. HTTP status:', xhr.status);
                 }
@@ -150,10 +153,13 @@ $(function () {
         }
     }
     
-    function renderNotification(notifications) {
+    function renderNotification(notifications, totalUnread) {
         notifications = Array.isArray(notifications) ? notifications : [];
-        $('.notificaton_header').text('You have '+notifications.length+' recent notifications');
-        $('.notification_badge').text(notifications.length);
+        var badgeCount = totalUnread !== null && totalUnread !== '' && !isNaN(Number(totalUnread))
+            ? Number(totalUnread)
+            : notifications.length;
+        $('.notificaton_header').text('You have '+badgeCount+' unread notifications');
+        $('.notification_badge').text(badgeCount);
         $('ul.notification_top').empty();
         notifications.forEach(function (notification) {
             var iconClass = {

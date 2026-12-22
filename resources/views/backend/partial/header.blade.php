@@ -32,12 +32,13 @@
             @endif
         <!-- Site Close -->
          <!-- Notifications: style can be found in dropdown.less-->
+         @php($unreadNotificationCount = (auth()->check() && \Illuminate\Support\Facades\Schema::hasTable('notifications')) ? auth()->user()->unreadNotifications()->count() : 0)
          <li class="dropdown messages-menu">
             <a href="#" class="dropdown-toggle" data-toggle="dropdown">
                 <i class="fa fa-bell-o"></i>
-                <span class="label label-warning"><lable class="alert-image notification_badge">0</lable></span> </a>
+                <span class="label label-warning"><lable class="alert-image notification_badge">{{ $unreadNotificationCount }}</lable></span> </a>
             <ul class="dropdown-menu">
-                <li class="header notificaton_header">You have 0 recent notifications</li>
+                <li class="header notificaton_header">You have {{ $unreadNotificationCount }} unread notifications</li>
                 <li>
                 <ul class="menu notification_top">
                 </ul>
