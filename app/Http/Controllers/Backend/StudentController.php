@@ -921,10 +921,9 @@ class StudentController extends Controller
         catch(\Exception $e){
             DB::rollback();
             $message = str_replace(array("\r", "\n","'","`"), ' ', $e->getMessage());
-//            dd($message);
         }
 
-        return redirect()->route('student.edit', $regiInfo->id)->with("error",$message);;
+        return redirect()->route('student.edit', $regiInfo->id)->with("error", $message);
 
 
 

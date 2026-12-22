@@ -98,40 +98,27 @@ class MarkController extends Controller
 
 
             //detect which form submitted
-             if($request->has('for_what')){
-
+             if($request->has('for_what') && $request->get('for_what', '') === 'update_all'){
                  if($isPublish){
                      return redirect()->route('marks.index')->with('error', 'Can\'t edit marks, because result is published for this exam!');
                  }
 
-                 if($request->get('for_what', '') == "bulk_edit"){
-                     //now notify the admins about this record
-                     $msg = "Class {$examRule->class->name},  {$examRule->subject->name} subject marks updated for {$examRule->exam->name} exam  by ".auth()->user()->name;
-                     $nothing = AppHelper::sendNotificationToAdmins('info', $msg);
-                     // Notification end
-                     return view('backend.exam.marks.bulk_edit', compact('marks', 'examRule'));
+                 $grade = Grade::where('id', $examRule->grade_id)->first();
+                 if(!$grade){
+                     return redirect()->route('marks.index')->with('error', 'Grading information not found!');
                  }
-                 else if($request->get('for_what', '') == "update_all"){
 
-                     $grade = Grade::where('id', $examRule->grade_id)->first();
-                     if(!$grade){
-                         return redirect()->route('marks.index')->with('error', 'Grading information not found!');
-                     }
+                 $gradingRules = json_decode($grade->rules);
 
-                     $gradingRules = json_decode($grade->rules);
+                 [$isUpdated, $message] = $this->updateAllMarks($marks, $examRule, $gradingRules);
 
-                     [$isUpdated, $message] = $this->updateAllMarks($marks, $examRule, $gradingRules);
-
-                     if($isUpdated){
-                         //now notify the admins about this record
-                         $msg = "Class {$examRule->class->name},  {$examRule->subject->name} subject marks updated for {$examRule->exam->name} exam  by ".auth()->user()->name;
-                         $nothing = AppHelper::sendNotificationToAdmins('info', $msg);
-                         // Notification end
-                         return back()->with('success', 'Subject marks updated successfully!');
-                     }
-
-                     return redirect()->route('marks.index')->with('error', $message);
+                 if($isUpdated){
+                     $msg = "Class {$examRule->class->name}, {$examRule->subject->name} subject marks updated for {$examRule->exam->name} exam by ".auth()->user()->name;
+                     AppHelper::sendNotificationToAdmins('info', $msg);
+                     return back()->with('success', 'Subject marks updated successfully!');
                  }
+
+                 return redirect()->route('marks.index')->with('error', $message);
              }
 
 
