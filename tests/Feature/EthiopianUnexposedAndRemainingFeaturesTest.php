@@ -335,7 +335,6 @@ class EthiopianUnexposedAndRemainingFeaturesTest extends TestCase
             $table->decimal('discount_amount', 12, 2)->default(0);
             $table->decimal('net_amount', 12, 2)->default(0);
             $table->decimal('paid_amount', 12, 2)->default(0);
-            $table->decimal('balance', 12, 2)->default(0);
             $table->date('due_date')->nullable();
             $table->string('status', 20)->default('UNPAID');
             $table->timestamps();
@@ -594,7 +593,6 @@ class EthiopianUnexposedAndRemainingFeaturesTest extends TestCase
             'discount_amount' => 0,
             'net_amount' => 1500,
             'paid_amount' => 500,
-            'balance' => 1000,
             'due_date' => now()->subDay()->toDateString(),
             'status' => 'PARTIAL',
         ]);

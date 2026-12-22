@@ -328,7 +328,7 @@ class UserController extends Controller
                     ->count()
                 : 0;
             $unpaidBalance = ($student && Schema::hasTable('student_fee_invoices'))
-                ? (float) StudentFeeInvoice::where('student_id', $student->id)->where('balance', '>', 0)->sum('balance')
+                ? $this->calculateOutstandingFeeBalance(StudentFeeInvoice::where('student_id', $student->id))
                 : 0.0;
             $recentAnnouncements = Schema::hasTable('announcements')
                 ? Announcement::where('status', AppHelper::ACTIVE)->whereIn('audience', ['ALL', 'STUDENTS'])->orderBy('published_at', 'desc')->limit(5)->get()
@@ -349,7 +349,7 @@ class UserController extends Controller
                 : collect();
             $childIds = $children->pluck('id')->all();
             $unpaidBalance = (!empty($childIds) && Schema::hasTable('student_fee_invoices'))
-                ? (float) StudentFeeInvoice::whereIn('student_id', $childIds)->where('balance', '>', 0)->sum('balance')
+                ? $this->calculateOutstandingFeeBalance(StudentFeeInvoice::whereIn('student_id', $childIds))
                 : 0.0;
             $recentAnnouncements = Schema::hasTable('announcements')
                 ? Announcement::where('status', AppHelper::ACTIVE)->whereIn('audience', ['ALL', 'PARENTS'])->orderBy('published_at', 'desc')->limit(5)->get()
@@ -379,7 +379,7 @@ class UserController extends Controller
                 ? (float) StudentFeeInvoice::sum('paid_amount')
                 : 0.0;
             $feeOutstanding = Schema::hasTable('student_fee_invoices')
-                ? (float) StudentFeeInvoice::whereIn('status', ['UNPAID', 'PARTIAL'])->sum('balance')
+                ? $this->calculateOutstandingFeeBalance(StudentFeeInvoice::query())
                 : 0.0;
 
             $adminInsights = [
@@ -403,6 +403,27 @@ class UserController extends Controller
             'portalSummary',
             'adminInsights'
         ));
+    }
+
+    /**
+     * Compute outstanding ETB balance across real (net_amount/paid_amount) and legacy schemas.
+     */
+    private function calculateOutstandingFeeBalance($query): float
+    {
+        if (Schema::hasColumn('student_fee_invoices', 'net_amount')
+            && Schema::hasColumn('student_fee_invoices', 'paid_amount')) {
+            if (Schema::hasColumn('student_fee_invoices', 'status')) {
+                $query->whereIn('status', ['UNPAID', 'PARTIAL']);
+            }
+
+            return (float) $query->get(['net_amount', 'paid_amount'])->sum('balance');
+        }
+
+        if (Schema::hasColumn('student_fee_invoices', 'balance')) {
+            return (float) $query->where('balance', '>', 0)->sum('balance');
+        }
+
+        return 0.0;
     }
 
     /**
