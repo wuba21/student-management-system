@@ -114,6 +114,9 @@ class EthiopianUnexposedAndRemainingFeaturesTest extends TestCase
             $table->unsignedInteger('permission_id');
             $table->timestamps();
             $table->softDeletes();
+            $table->unsignedInteger('created_by')->nullable();
+            $table->unsignedInteger('updated_by')->nullable();
+            $table->unsignedInteger('deleted_by')->nullable();
         });
 
         $schema->create('academic_years', function (Blueprint $table) {
@@ -747,5 +750,31 @@ class EthiopianUnexposedAndRemainingFeaturesTest extends TestCase
         $this->assertSame('Fee Payment Collect', $permList['Fees & Accounting']['Fee Payment Collect']['Actions'][0]['full_name']);
         $this->assertSame('Payroll Run Approve', $permList['Payroll']['Payroll Run Approve']['Actions'][0]['full_name']);
         $this->assertSame('Open or Close Online Admissions', $permList['Admissions']['Open or Close Online Admissions']['Actions'][0]['full_name']);
+
+        // Superadmin updating Admin role should preserve Administration permissions
+        $adminUser = User::create([
+            'name' => 'Super Admin',
+            'username' => 'super_role_test',
+            'password' => bcrypt('Secret123!'),
+            'status' => true,
+        ]);
+        $adminUser->is_super_admin = true;
+        $adminUser->save();
+        Auth::login($adminUser);
+        $adminPermId = DB::table('permissions')->insertGetId([
+            'slug' => 'user.index',
+            'name' => 'User View',
+            'group' => 'Administration',
+        ]);
+        $updateRes = $userController->roleUpdate(Request::create('/role/update/' . AppHelper::USER_ADMIN, 'POST', [
+            'permissions' => [(string) $adminPermId],
+        ]), AppHelper::USER_ADMIN);
+        $this->assertTrue($updateRes->isRedirect());
+        $this->assertNull(session('error'), (string) session('error'));
+        $this->assertTrue(DB::table('roles_permissions')
+            ->where('role_id', AppHelper::USER_ADMIN)
+            ->where('permission_id', $adminPermId)
+            ->whereNull('deleted_at')
+            ->exists());
     }
 }

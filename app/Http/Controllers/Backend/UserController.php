@@ -1145,8 +1145,16 @@ class UserController extends Controller
                 ]);
 
                 //then insert new permissions
-                $rolePermissions = $this->proccessInputPermissions($permissionList, 'role_id', $role->id, auth()->user()->id);
-                DB::table('roles_permissions')->insert($rolePermissions);
+                $rolePermissions = $this->proccessInputPermissions(
+                    $permissionList,
+                    'role_id',
+                    $role->id,
+                    auth()->user()->id,
+                    (int) $id === AppHelper::USER_ADMIN && (bool) auth()->user()->is_super_admin
+                );
+                if (!empty($rolePermissions)) {
+                    DB::table('roles_permissions')->insert($rolePermissions);
+                }
 
                 DB::commit();
                 app(AuditLogger::class)->record('role.permissions_updated', $role, [
@@ -1234,25 +1242,31 @@ class UserController extends Controller
         return $permissionList;
     }
 
-    private function proccessInputPermissions($permissionList, $type, $roleOrUserId, $loggedInUser){
+    private function proccessInputPermissions($permissionList, $type, $roleOrUserId, $loggedInUser, bool $allowAdminGroups = false){
 
         $rolePermissions = [];
 
         $now = Carbon::now(config('app.timezone', 'Africa/Addis_Ababa'));
 
-        $allowedIds = Permission::whereNotIn('group', ['Administration', 'Administration Exclusive', 'Common'])
+        $excludedGroups = $allowAdminGroups
+            ? ['Common']
+            : ['Administration', 'Administration Exclusive', 'Common'];
+
+        $allowedIds = Permission::whereNotIn('group', $excludedGroups)
             ->pluck('id')
             ->toArray();
 
+        $seenPermissionIds = [];
         if(!empty($permissionList) && count($permissionList)) {
 
             foreach ($permissionList as $permissions) {
                 $permissions = explode(',', $permissions);
                 foreach ($permissions as $permission) {
                     $permissionId = (int) trim($permission);
-                    if (!in_array($permissionId, $allowedIds, true)) {
+                    if (!in_array($permissionId, $allowedIds, true) || isset($seenPermissionIds[$permissionId])) {
                         continue;
                     }
+                    $seenPermissionIds[$permissionId] = true;
                     $rolePermissions[] = [
                         $type => $roleOrUserId,
                         'permission_id' => $permissionId,
@@ -1270,6 +1284,10 @@ class UserController extends Controller
         //now add common permissions
         $permissions = Permission::select('id')->where('group', 'Common')->get();
         foreach ($permissions as $permission) {
+            if (isset($seenPermissionIds[$permission->id])) {
+                continue;
+            }
+            $seenPermissionIds[$permission->id] = true;
             $rolePermissions[] = [
                 $type => $roleOrUserId,
                 'permission_id' => $permission->id,

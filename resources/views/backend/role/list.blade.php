@@ -57,7 +57,6 @@
                                             @if($role->id != AppHelper::USER_ADMIN || optional(auth()->user())->is_super_admin)
                                                 <div class="btn-group">
                                                     <a title="Edit Permission" href="{{URL::route('user.role_update',$role->id)}}" class="btn btn-info btn-sm"><i class="fa fa-user-times"></i></a>
-                                                    </a>
                                                 </div>
                                             @endif
                                             @if($role->deletable)
