@@ -126,40 +126,6 @@
                 <!-- /.box -->
             </div>
         </div>
-        @if(!empty($adminInsights) && $adminInsights['upcomingEvents']->isNotEmpty())
-            <div class="row">
-                <div class="col-md-12">
-                    <div class="box box-default">
-                        <div class="box-header with-border">
-                            <h3 class="box-title"><i class="fa fa-calendar"></i> Upcoming Ethiopian Academic Calendar Events</h3>
-                            @can('settings.academic_calendar')
-                                <a href="{{ route('settings.academic_calendar') }}" class="btn btn-xs btn-default pull-right">View Full Calendar</a>
-                            @endcan
-                        </div>
-                        <div class="box-body table-responsive">
-                            <table class="table table-condensed table-striped">
-                                <thead>
-                                    <tr>
-                                        <th>Title</th>
-                                        <th>Type</th>
-                                        <th>Date (G.C. / E.C.)</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    @foreach($adminInsights['upcomingEvents'] as $event)
-                                        <tr>
-                                            <td>{{ $event->title }} @if($event->title_am) <small class="text-muted">({{ $event->title_am }})</small> @endif</td>
-                                            <td><span class="label label-{{ $event->is_holiday ? 'danger' : 'info' }}">{{ $event->category }}</span></td>
-                                            <td>{{ \App\Http\Helpers\CalendarHelper::formatDual($event->event_date) }}</td>
-                                        </tr>
-                                    @endforeach
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        @endif
         @endif
         @if($userRoleId == AppHelper::USER_STUDENT)
             @php

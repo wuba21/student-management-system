@@ -485,7 +485,7 @@ class EthiopianUnexposedAndRemainingFeaturesTest extends TestCase
 
         $controller = new PublicAdmissionsController(app(AdmissionsService::class));
 
-        // Closed by default
+        // Closed by default when no dates are scheduled
         $closedView = $controller->index(Request::create('/admissions', 'GET'));
         $closedHtml = $closedView->with([
             'appSettings' => ['institute_settings' => ['name' => 'TMHS']],
@@ -499,9 +499,25 @@ class EthiopianUnexposedAndRemainingFeaturesTest extends TestCase
         $this->assertTrue($closedSubmit->isRedirect());
         $this->assertSame(0, EnrollmentApplication::count());
 
-        // Registrar / Admin opens online admissions
+        // Past window should also be closed
         app(\App\Http\Controllers\Backend\AdmissionsController::class)
-            ->toggleOnlineAdmissions(Request::create('/admissions/toggle', 'POST', ['open' => 1]));
+            ->toggleOnlineAdmissions(Request::create('/admissions/toggle', 'POST', [
+                'start_date' => now()->subDays(10)->toDateString(),
+                'end_date' => now()->subDays(2)->toDateString(),
+            ]));
+        $expiredView = $controller->index(Request::create('/admissions', 'GET'));
+        $expiredHtml = $expiredView->with([
+            'appSettings' => ['institute_settings' => ['name' => 'TMHS']],
+            'errors' => new \Illuminate\Support\ViewErrorBag(),
+        ])->render();
+        $this->assertStringContainsString('have ended', $expiredHtml);
+
+        // Registrar / Admin sets an active date window covering today
+        app(\App\Http\Controllers\Backend\AdmissionsController::class)
+            ->toggleOnlineAdmissions(Request::create('/admissions/toggle', 'POST', [
+                'start_date' => now()->subDay()->toDateString(),
+                'end_date' => now()->addDays(7)->toDateString(),
+            ]));
 
         $pageView = $controller->index(Request::create('/admissions', 'GET'));
         $html = $pageView->with([

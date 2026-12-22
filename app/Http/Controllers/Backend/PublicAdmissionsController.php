@@ -6,9 +6,11 @@ use App\AcademicYear;
 use App\EnrollmentApplication;
 use App\Http\Controllers\Controller;
 use App\Http\Helpers\AppHelper;
+use App\Http\Helpers\CalendarHelper;
 use App\Registration;
 use App\Services\AdmissionsService;
 use App\Student;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Validation\ValidationException;
@@ -31,11 +33,9 @@ class PublicAdmissionsController extends Controller
     public function index(Request $request)
     {
         $currentAcademicYear = null;
-        $admissionClosedReason = null;
+        $admissionClosedReason = $this->closedReason();
 
-        if (!$this->isOnlineAdmissionsOpen()) {
-            $admissionClosedReason = 'Online admissions are currently closed. Registration will open during the official admission period.';
-        } elseif (Schema::hasTable('academic_years')) {
+        if ($admissionClosedReason === null && Schema::hasTable('academic_years')) {
             try {
                 $currentAcademicYear = $this->admissions->currentAcademicYear();
             } catch (ValidationException $exception) {
@@ -133,11 +133,9 @@ class PublicAdmissionsController extends Controller
         $user = auth()->user();
         $student = Student::where('user_id', $user->id)->first();
         $currentAcademicYear = null;
-        $admissionClosedReason = null;
+        $admissionClosedReason = $this->closedReason();
 
-        if (!$this->isOnlineAdmissionsOpen()) {
-            $admissionClosedReason = 'Online admissions are currently closed. Registration will open during the official admission period.';
-        } else {
+        if ($admissionClosedReason === null) {
             try {
                 $currentAcademicYear = $this->admissions->currentAcademicYear();
             } catch (ValidationException $exception) {
@@ -212,6 +210,34 @@ class PublicAdmissionsController extends Controller
 
     private function isOnlineAdmissionsOpen(): bool
     {
-        return AppHelper::getAppSettings('online_admissions_open') === '1';
+        return $this->closedReason() === null;
+    }
+
+    private function closedReason(): ?string
+    {
+        $startDate = AppHelper::getAppSettings('online_admissions_start_date');
+        $endDate = AppHelper::getAppSettings('online_admissions_end_date');
+
+        if (empty($startDate) || empty($endDate)) {
+            return 'Online admissions are currently closed. No registration dates are scheduled.';
+        }
+
+        $timezone = config('app.timezone', 'Africa/Addis_Ababa');
+        $today = Carbon::today($timezone);
+        $start = Carbon::parse($startDate, $timezone)->startOfDay();
+        $end = Carbon::parse($endDate, $timezone)->endOfDay();
+
+        $startLabel = CalendarHelper::formatDual($startDate);
+        $endLabel = CalendarHelper::formatDual($endDate);
+
+        if ($today->lt($start)) {
+            return "Online admissions are scheduled from {$startLabel} to {$endLabel}.";
+        }
+
+        if ($today->gt($end)) {
+            return "Online admissions for {$startLabel} to {$endLabel} have ended.";
+        }
+
+        return null;
     }
 }

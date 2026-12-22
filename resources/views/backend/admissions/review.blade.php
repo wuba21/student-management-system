@@ -14,38 +14,53 @@
             <div class="alert alert-danger">{{ $errors->first() }}</div>
         @endif
 
-        <div class="box {{ !empty($onlineAdmissionsOpen) ? 'box-success' : 'box-warning' }}">
+        @php
+            $windowStatus = $admissionWindowStatus ?? 'CLOSED';
+        @endphp
+        <div class="box {{ $windowStatus === 'OPEN' ? 'box-success' : ($windowStatus === 'SCHEDULED' ? 'box-info' : 'box-warning') }}">
             <div class="box-header with-border">
                 <h3 class="box-title">
-                    <i class="fa fa-globe"></i> Online Admissions Portal:
-                    @if(!empty($onlineAdmissionsOpen))
-                        <span class="label label-success">OPEN</span>
+                    <i class="fa fa-calendar"></i> Online Admissions Schedule:
+                    @if($windowStatus === 'OPEN')
+                        <span class="label label-success">OPEN NOW</span>
+                    @elseif($windowStatus === 'SCHEDULED')
+                        <span class="label label-info">SCHEDULED</span>
                     @else
                         <span class="label label-danger">CLOSED</span>
                     @endif
                 </h3>
-                <div class="box-tools pull-right">
-                    <form method="post" action="{{ route('admissions.toggle') }}" style="display:inline;">
-                        @csrf
-                        <input type="hidden" name="open" value="{{ !empty($onlineAdmissionsOpen) ? 0 : 1 }}">
-                        @if(!empty($onlineAdmissionsOpen))
-                            <button type="submit" class="btn btn-danger btn-sm">
-                                <i class="fa fa-lock"></i> Close Online Admissions
-                            </button>
-                        @else
-                            <button type="submit" class="btn btn-success btn-sm">
-                                <i class="fa fa-unlock"></i> Open Online Admissions
-                            </button>
-                        @endif
-                    </form>
-                </div>
             </div>
             <div class="box-body">
-                @if(!empty($onlineAdmissionsOpen))
-                    Public Grade 9, Transfer (Grades 9–12), and Continuing Student applications are currently <strong>accepting submissions</strong>. Close this when the registration period ends.
-                @else
-                    Online admissions are currently <strong>closed</strong>. Public applicants and continuing students cannot submit new applications until you open registration.
-                @endif
+                <form method="post" action="{{ route('admissions.toggle') }}" class="form-inline">
+                    @csrf
+                    <div class="form-group" style="margin-right:10px;">
+                        <label for="admission_start_date">From Date <span class="text-danger">*</span></label>
+                        <input id="admission_start_date" type="date" name="start_date" class="form-control input-sm" value="{{ old('start_date', $admissionStartDate ?? '') }}" required>
+                    </div>
+                    <div class="form-group" style="margin-right:10px;">
+                        <label for="admission_end_date">To Date <span class="text-danger">*</span></label>
+                        <input id="admission_end_date" type="date" name="end_date" class="form-control input-sm" value="{{ old('end_date', $admissionEndDate ?? '') }}" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-sm">
+                        <i class="fa fa-save"></i> Save Registration Window
+                    </button>
+                    @if(!empty($admissionStartDate) || !empty($admissionEndDate))
+                        <button type="submit" name="action" value="clear" class="btn btn-default btn-sm" formnovalidate onclick="return confirm('Clear the registration dates and close online admissions immediately?');">
+                            <i class="fa fa-times"></i> Clear / Close
+                        </button>
+                    @endif
+                </form>
+                <p class="help-block" style="margin:8px 0 0;">
+                    @if($windowStatus === 'OPEN')
+                        Accepting applications from <strong>{{ \App\Http\Helpers\CalendarHelper::formatDual($admissionStartDate) }}</strong> to <strong>{{ \App\Http\Helpers\CalendarHelper::formatDual($admissionEndDate) }}</strong>.
+                    @elseif($windowStatus === 'SCHEDULED')
+                        Scheduled to open from <strong>{{ \App\Http\Helpers\CalendarHelper::formatDual($admissionStartDate) }}</strong> to <strong>{{ \App\Http\Helpers\CalendarHelper::formatDual($admissionEndDate) }}</strong>.
+                    @elseif(!empty($admissionStartDate) && !empty($admissionEndDate))
+                        Previous window (<strong>{{ \App\Http\Helpers\CalendarHelper::formatDual($admissionStartDate) }}</strong> &ndash; <strong>{{ \App\Http\Helpers\CalendarHelper::formatDual($admissionEndDate) }}</strong>) has ended. Set new dates to reopen.
+                    @else
+                        No registration window is set. Set a start and end date to automatically open and close online admissions.
+                    @endif
+                </p>
             </div>
         </div>
 

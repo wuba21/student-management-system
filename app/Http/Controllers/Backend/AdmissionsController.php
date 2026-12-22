@@ -9,6 +9,7 @@ use App\Http\Helpers\AppHelper;
 use App\IClass;
 use App\Section;
 use App\Services\AdmissionsService;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
 
@@ -37,24 +38,68 @@ class AdmissionsController extends Controller
             ->orderBy('name')
             ->get();
 
-        $onlineAdmissionsOpen = AppHelper::getAppSettings('online_admissions_open') === '1';
+        $admissionStartDate = AppHelper::getAppSettings('online_admissions_start_date');
+        $admissionEndDate = AppHelper::getAppSettings('online_admissions_end_date');
+        $admissionWindowStatus = $this->resolveAdmissionWindowStatus($admissionStartDate, $admissionEndDate);
 
-        return view('backend.admissions.review', compact('applications', 'classes', 'sections', 'onlineAdmissionsOpen'));
+        return view('backend.admissions.review', compact(
+            'applications',
+            'classes',
+            'sections',
+            'admissionStartDate',
+            'admissionEndDate',
+            'admissionWindowStatus'
+        ));
     }
 
     public function toggleOnlineAdmissions(Request $request)
     {
-        $open = $request->boolean('open');
+        if ($request->input('action') === 'clear') {
+            AppMeta::updateOrCreate(['meta_key' => 'online_admissions_start_date'], ['meta_value' => '']);
+            AppMeta::updateOrCreate(['meta_key' => 'online_admissions_end_date'], ['meta_value' => '']);
+            Cache::forget('app_settings');
+
+            return redirect()->route('admissions.review_index')
+                ->with('success', 'Online admissions schedule cleared. Portal is now CLOSED.');
+        }
+
+        $data = $request->validate([
+            'start_date' => 'required|date',
+            'end_date' => 'required|date|after_or_equal:start_date',
+        ]);
+
         AppMeta::updateOrCreate(
-            ['meta_key' => 'online_admissions_open'],
-            ['meta_value' => $open ? '1' : '0']
+            ['meta_key' => 'online_admissions_start_date'],
+            ['meta_value' => $data['start_date']]
+        );
+        AppMeta::updateOrCreate(
+            ['meta_key' => 'online_admissions_end_date'],
+            ['meta_value' => $data['end_date']]
         );
         Cache::forget('app_settings');
 
         return redirect()->route('admissions.review_index')
-            ->with('success', $open
-                ? 'Online admissions portal is now OPEN for applications.'
-                : 'Online admissions portal is now CLOSED.');
+            ->with('success', "Online admissions scheduled from {$data['start_date']} to {$data['end_date']}.");
+    }
+
+    private function resolveAdmissionWindowStatus(?string $startDate, ?string $endDate): string
+    {
+        if (empty($startDate) || empty($endDate)) {
+            return 'CLOSED';
+        }
+
+        $today = Carbon::today(config('app.timezone', 'Africa/Addis_Ababa'));
+        $start = Carbon::parse($startDate, config('app.timezone', 'Africa/Addis_Ababa'))->startOfDay();
+        $end = Carbon::parse($endDate, config('app.timezone', 'Africa/Addis_Ababa'))->endOfDay();
+
+        if ($today->lt($start)) {
+            return 'SCHEDULED';
+        }
+        if ($today->gt($end)) {
+            return 'CLOSED';
+        }
+
+        return 'OPEN';
     }
 
     public function reviewDecision(Request $request, $id)
