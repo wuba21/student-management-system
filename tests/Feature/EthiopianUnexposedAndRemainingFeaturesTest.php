@@ -747,9 +747,9 @@ class EthiopianUnexposedAndRemainingFeaturesTest extends TestCase
         ]);
         $roleView = $userController->roleUpdate(Request::create('/role/update/' . AppHelper::USER_TEACHER, 'GET'), AppHelper::USER_TEACHER);
         $permList = $roleView->getData()['permissionList'];
-        $this->assertSame('Fee Payment Collect', $permList['Fees & Accounting']['Fee Payment Collect']['Actions'][0]['full_name']);
-        $this->assertSame('Payroll Run Approve', $permList['Payroll']['Payroll Run Approve']['Actions'][0]['full_name']);
-        $this->assertSame('Open or Close Online Admissions', $permList['Admissions']['Open or Close Online Admissions']['Actions'][0]['full_name']);
+        $this->assertSame('Fee Payment Collect', $permList['Fees & Accounting']['Fee Payment Collect']['Actions']['Allow']['full_name']);
+        $this->assertSame('Payroll Run Approve', $permList['Payroll']['Payroll Run Approve']['Actions']['Allow']['full_name']);
+        $this->assertSame('Open or Close Online Admissions', $permList['Admissions']['Open or Close Online Admissions']['Actions']['Allow']['full_name']);
 
         // Superadmin updating Admin role should preserve Administration permissions
         $adminUser = User::create([

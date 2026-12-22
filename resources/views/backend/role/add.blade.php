@@ -98,7 +98,7 @@
                                                     @if(!empty($verbs['Actions']))
                                                         @foreach($verbs['Actions'] as $actionPerm)
                                                             <label title="{{ $actionPerm['full_name'] ?? $actionPerm['label'] }}" style="display:inline-block; margin-right:10px; font-weight:normal; margin-bottom:2px;">
-                                                                <input type="checkbox" class="checkbox" name="permissions[]" value="{{ $actionPerm['id'] }}" @if($actionPerm['checked']) checked @endif>
+                                                                <input type="checkbox" class="checkbox" name="permissions[]" value="{{ implode(',', $actionPerm['ids']) }}" @if($actionPerm['checked']) checked @endif>
                                                                 {{ $actionPerm['label'] }}
                                                             </label>
                                                         @endforeach

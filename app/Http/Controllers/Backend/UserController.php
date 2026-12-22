@@ -1230,12 +1230,11 @@ class UserController extends Controller
                 $rowTitle = $hasCrudRow ? $mod : $permission->name;
                 $actionLabel = $hasCrudRow ? ($verb ?: 'Allow') : 'Allow';
 
-                $permissionList[$permission->group][$rowTitle]['Actions'][] = [
-                    'id' => $permission->id,
-                    'label' => $actionLabel,
-                    'full_name' => $permission->name,
-                    'checked' => $isChecked,
-                ];
+                $permissionList[$permission->group][$rowTitle]['Actions'][$actionLabel]['ids'][] = $permission->id;
+                $permissionList[$permission->group][$rowTitle]['Actions'][$actionLabel]['label'] = $actionLabel;
+                $permissionList[$permission->group][$rowTitle]['Actions'][$actionLabel]['full_name'] = $permission->name;
+                $permissionList[$permission->group][$rowTitle]['Actions'][$actionLabel]['checked'] =
+                    !empty($permissionList[$permission->group][$rowTitle]['Actions'][$actionLabel]['checked']) || $isChecked ? 1 : 0;
             }
         }
 
