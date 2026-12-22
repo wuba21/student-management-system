@@ -99,15 +99,6 @@
 
         @if(!in_array((int) $userRoleId, [AppHelper::USER_STUDENT, AppHelper::USER_PARENTS], true))
         <div class="row">
-            {{--<div class="col-md-6">--}}
-            {{--<div class="box box-primary">--}}
-            {{--<div class="box-body">--}}
-            {{--<!-- THE CALENDAR -->--}}
-            {{--<div id="calendar"></div>--}}
-            {{--</div>--}}
-            {{--<!-- /.box-body -->--}}
-            {{--</div>--}}
-            {{--</div>--}}
             <div class="col-md-12">
                 <div class="box box-info">
                     <div class="box-header with-border x_title">

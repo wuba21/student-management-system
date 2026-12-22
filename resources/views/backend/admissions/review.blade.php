@@ -31,7 +31,7 @@
                 </h3>
             </div>
             <div class="box-body">
-                <form method="post" action="{{ route('admissions.toggle') }}" class="form-inline">
+                <form novalidate class="validate-form form-inline" method="post" action="{{ route('admissions.toggle') }}">
                     @csrf
                     <div class="form-group" style="margin-right:10px;">
                         <label for="admission_start_date">From Date <span class="text-danger">*</span></label>

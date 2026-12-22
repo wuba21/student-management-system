@@ -68,7 +68,7 @@
                             </div>
                         @endif
 
-                        <form method="post" action="{{ route('admissions.continue_store') }}">
+                        <form novalidate class="validate-form" method="post" action="{{ route('admissions.continue_store') }}">
                             @csrf
                             <div class="form-group {{ isset($errors) && $errors->has('target_grade') ? 'has-error' : '' }}">
                                 <label>Applying for Grade <span class="text-danger">*</span></label>

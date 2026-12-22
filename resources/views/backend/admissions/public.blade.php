@@ -85,7 +85,7 @@
                     <div class="tab-content">
                         {{-- Grade 9 New Admission --}}
                         <div role="tabpanel" class="tab-pane {{ $activeTab === 'grade9' ? 'active' : '' }}" id="tab-grade9">
-                            <form novalidate method="post" action="{{ route('admissions.grade9_store') }}" enctype="multipart/form-data">
+                            <form novalidate class="validate-form" method="post" action="{{ route('admissions.grade9_store') }}" enctype="multipart/form-data">
                                 @csrf
                                 <input type="hidden" name="application_tab" value="grade9">
 
@@ -194,7 +194,7 @@
 
                         {{-- Transfer Admission --}}
                         <div role="tabpanel" class="tab-pane {{ $activeTab === 'transfer' ? 'active' : '' }}" id="tab-transfer">
-                            <form novalidate method="post" action="{{ route('admissions.transfer_store') }}" enctype="multipart/form-data">
+                            <form novalidate class="validate-form" method="post" action="{{ route('admissions.transfer_store') }}" enctype="multipart/form-data">
                                 @csrf
                                 <input type="hidden" name="application_tab" value="transfer">
 

@@ -53,6 +53,41 @@
 
      <!-- Extra js from child page -->
      @yield("extraScript")
+    <script>
+        (function ($) {
+            if (!$ || !$.fn || !$.fn.validate) {
+                return;
+            }
+            $(document).ready(function () {
+                $("form.validate-form, form#entryForm, form[novalidate], form:has([required])").each(function () {
+                    var $form = $(this);
+                    if ($form.data("validator") || !$form.find("[required]").length) {
+                        return;
+                    }
+                    $form.attr("novalidate", "novalidate");
+                    $form.validate({
+                        errorElement: "em",
+                        errorPlacement: function (error, element) {
+                            error.addClass("help-block text-danger");
+                            if (element.hasClass("select2-hidden-accessible") && element.next(".select2-container").length) {
+                                error.insertAfter(element.next(".select2-container"));
+                            } else if (element.parent(".input-group").length) {
+                                error.insertAfter(element.parent(".input-group"));
+                            } else {
+                                error.insertAfter(element);
+                            }
+                        },
+                        highlight: function (element) {
+                            $(element).closest(".form-group").addClass("has-error");
+                        },
+                        unhighlight: function (element) {
+                            $(element).closest(".form-group").removeClass("has-error");
+                        }
+                    });
+                });
+            });
+        })(window.jQuery);
+    </script>
     <!-- END JAVASCRIPT -->
 </body>
 
