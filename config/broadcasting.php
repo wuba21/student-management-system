@@ -41,7 +41,9 @@ return [
                 'scheme' => env('REVERB_SCHEME', 'http'),
                 'useTLS' => env('REVERB_SCHEME', 'http') === 'https',
             ],
-            'client_options' => [],
+            'client_options' => [
+                'proxy' => '',
+            ],
         ],
 
         'pusher' => [
