@@ -33,7 +33,9 @@ class PublicAdmissionsController extends Controller
         $currentAcademicYear = null;
         $admissionClosedReason = null;
 
-        if (Schema::hasTable('academic_years')) {
+        if (!$this->isOnlineAdmissionsOpen()) {
+            $admissionClosedReason = 'Online admissions are currently closed. Registration will open during the official admission period.';
+        } elseif (Schema::hasTable('academic_years')) {
             try {
                 $currentAcademicYear = $this->admissions->currentAcademicYear();
             } catch (ValidationException $exception) {
@@ -63,6 +65,11 @@ class PublicAdmissionsController extends Controller
      */
     public function storeGrade9(Request $request)
     {
+        if (!$this->isOnlineAdmissionsOpen()) {
+            return redirect()->route('admissions.index', ['tab' => 'grade9'])
+                ->with('error', 'Online admissions are currently closed.');
+        }
+
         $data = $request->validate([
             'name' => 'required|string|max:255',
             'dob' => 'required|date',
@@ -89,6 +96,11 @@ class PublicAdmissionsController extends Controller
      */
     public function storeTransfer(Request $request)
     {
+        if (!$this->isOnlineAdmissionsOpen()) {
+            return redirect()->route('admissions.index', ['tab' => 'transfer'])
+                ->with('error', 'Online admissions are currently closed.');
+        }
+
         $data = $request->validate([
             'name' => 'required|string|max:255',
             'dob' => 'required|date',
@@ -123,10 +135,14 @@ class PublicAdmissionsController extends Controller
         $currentAcademicYear = null;
         $admissionClosedReason = null;
 
-        try {
-            $currentAcademicYear = $this->admissions->currentAcademicYear();
-        } catch (ValidationException $exception) {
-            $admissionClosedReason = collect($exception->errors())->flatten()->first();
+        if (!$this->isOnlineAdmissionsOpen()) {
+            $admissionClosedReason = 'Online admissions are currently closed. Registration will open during the official admission period.';
+        } else {
+            try {
+                $currentAcademicYear = $this->admissions->currentAcademicYear();
+            } catch (ValidationException $exception) {
+                $admissionClosedReason = collect($exception->errors())->flatten()->first();
+            }
         }
 
         $currentRegistration = null;
@@ -175,6 +191,11 @@ class PublicAdmissionsController extends Controller
      */
     public function storeContinuation(Request $request)
     {
+        if (!$this->isOnlineAdmissionsOpen()) {
+            return redirect()->route('admissions.continue')
+                ->with('error', 'Online admissions are currently closed.');
+        }
+
         $data = $request->validate([
             'target_grade' => 'required|integer|between:9,12',
             'request_readmission' => 'nullable|boolean',
@@ -187,5 +208,10 @@ class PublicAdmissionsController extends Controller
 
         return redirect()->route('admissions.continue')
             ->with('success', "Continuation application #{$application->id} submitted successfully for Grade {$application->target_grade}! Status: {$application->status}.");
+    }
+
+    private function isOnlineAdmissionsOpen(): bool
+    {
+        return AppHelper::getAppSettings('online_admissions_open') === '1';
     }
 }

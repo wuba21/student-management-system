@@ -98,58 +98,6 @@
         @endif
 
         @if(!in_array((int) $userRoleId, [AppHelper::USER_STUDENT, AppHelper::USER_PARENTS], true))
-        @if(!empty($adminInsights))
-            <div class="row">
-                @can('admissions.review_index')
-                <div class="col-md-3 col-sm-6">
-                    <div class="info-box">
-                        <span class="info-box-icon bg-aqua"><i class="fa fa-graduation-cap"></i></span>
-                        <div class="info-box-content">
-                            <span class="info-box-text">Pending Admissions</span>
-                            <span class="info-box-number">{{ $adminInsights['pendingAdmissions'] }}</span>
-                            <a href="{{ route('admissions.review_index') }}" class="text-xs">Review Applications &rarr;</a>
-                        </div>
-                    </div>
-                </div>
-                @endcan
-                @can('fees.reports')
-                <div class="col-md-3 col-sm-6">
-                    <div class="info-box">
-                        <span class="info-box-icon bg-green"><i class="fa fa-money"></i></span>
-                        <div class="info-box-content">
-                            <span class="info-box-text">Fees Collected (ETB)</span>
-                            <span class="info-box-number">{{ number_format($adminInsights['feeCollected'], 2) }}</span>
-                            <small class="text-danger">Outstanding: ETB {{ number_format($adminInsights['feeOutstanding'], 2) }}</small>
-                        </div>
-                    </div>
-                </div>
-                @endcan
-                @can('hrm.leave.index')
-                <div class="col-md-3 col-sm-6">
-                    <div class="info-box">
-                        <span class="info-box-icon bg-yellow"><i class="fa fa-calendar-check-o"></i></span>
-                        <div class="info-box-content">
-                            <span class="info-box-text">Pending Leave / Field</span>
-                            <span class="info-box-number">{{ $adminInsights['pendingLeave'] + $adminInsights['pendingWorkOutside'] }}</span>
-                            <small>{{ $adminInsights['pendingLeave'] }} Leave | {{ $adminInsights['pendingWorkOutside'] }} Work Outside</small>
-                        </div>
-                    </div>
-                </div>
-                @endcan
-                @can('settings.academic_calendar')
-                <div class="col-md-3 col-sm-6">
-                    <div class="info-box">
-                        <span class="info-box-icon bg-purple"><i class="fa fa-calendar"></i></span>
-                        <div class="info-box-content">
-                            <span class="info-box-text">Upcoming Events</span>
-                            <span class="info-box-number">{{ $adminInsights['upcomingEvents']->count() }}</span>
-                            <a href="{{ route('settings.academic_calendar') }}" class="text-xs">Academic Calendar &rarr;</a>
-                        </div>
-                    </div>
-                </div>
-                @endcan
-            </div>
-        @endif
         <div class="row">
             {{--<div class="col-md-6">--}}
             {{--<div class="box box-primary">--}}

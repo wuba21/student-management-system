@@ -14,6 +14,41 @@
             <div class="alert alert-danger">{{ $errors->first() }}</div>
         @endif
 
+        <div class="box {{ !empty($onlineAdmissionsOpen) ? 'box-success' : 'box-warning' }}">
+            <div class="box-header with-border">
+                <h3 class="box-title">
+                    <i class="fa fa-globe"></i> Online Admissions Portal:
+                    @if(!empty($onlineAdmissionsOpen))
+                        <span class="label label-success">OPEN</span>
+                    @else
+                        <span class="label label-danger">CLOSED</span>
+                    @endif
+                </h3>
+                <div class="box-tools pull-right">
+                    <form method="post" action="{{ route('admissions.toggle') }}" style="display:inline;">
+                        @csrf
+                        <input type="hidden" name="open" value="{{ !empty($onlineAdmissionsOpen) ? 0 : 1 }}">
+                        @if(!empty($onlineAdmissionsOpen))
+                            <button type="submit" class="btn btn-danger btn-sm">
+                                <i class="fa fa-lock"></i> Close Online Admissions
+                            </button>
+                        @else
+                            <button type="submit" class="btn btn-success btn-sm">
+                                <i class="fa fa-unlock"></i> Open Online Admissions
+                            </button>
+                        @endif
+                    </form>
+                </div>
+            </div>
+            <div class="box-body">
+                @if(!empty($onlineAdmissionsOpen))
+                    Public Grade 9, Transfer (Grades 9–12), and Continuing Student applications are currently <strong>accepting submissions</strong>. Close this when the registration period ends.
+                @else
+                    Online admissions are currently <strong>closed</strong>. Public applicants and continuing students cannot submit new applications until you open registration.
+                @endif
+            </div>
+        </div>
+
         @forelse($applications as $application)
             <div class="box box-primary">
                 <div class="box-header with-border">

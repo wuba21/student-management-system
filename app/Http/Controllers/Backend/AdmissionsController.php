@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Backend;
 
+use App\AppMeta;
 use App\EnrollmentApplication;
 use App\Http\Controllers\Controller;
 use App\Http\Helpers\AppHelper;
@@ -9,6 +10,7 @@ use App\IClass;
 use App\Section;
 use App\Services\AdmissionsService;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
 
 class AdmissionsController extends Controller
 {
@@ -35,7 +37,24 @@ class AdmissionsController extends Controller
             ->orderBy('name')
             ->get();
 
-        return view('backend.admissions.review', compact('applications', 'classes', 'sections'));
+        $onlineAdmissionsOpen = AppHelper::getAppSettings('online_admissions_open') === '1';
+
+        return view('backend.admissions.review', compact('applications', 'classes', 'sections', 'onlineAdmissionsOpen'));
+    }
+
+    public function toggleOnlineAdmissions(Request $request)
+    {
+        $open = $request->boolean('open');
+        AppMeta::updateOrCreate(
+            ['meta_key' => 'online_admissions_open'],
+            ['meta_value' => $open ? '1' : '0']
+        );
+        Cache::forget('app_settings');
+
+        return redirect()->route('admissions.review_index')
+            ->with('success', $open
+                ? 'Online admissions portal is now OPEN for applications.'
+                : 'Online admissions portal is now CLOSED.');
     }
 
     public function reviewDecision(Request $request, $id)

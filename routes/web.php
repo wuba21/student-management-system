@@ -104,6 +104,8 @@ Route::group(
         ->name('admissions.continue_store');
     Route::get('/admissions/review', 'AdmissionsController@reviewIndex')
         ->name('admissions.review_index');
+    Route::post('/admissions/toggle', 'AdmissionsController@toggleOnlineAdmissions')
+        ->name('admissions.toggle');
     Route::post('/admissions/review/{id}', 'AdmissionsController@reviewDecision')
         ->name('admissions.review_decision');
     Route::get('/admissions/review/{id}/document', 'AdmissionsController@document')

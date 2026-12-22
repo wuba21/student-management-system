@@ -54,11 +54,10 @@
                     @endif
 
                     @if($admissionClosedReason)
-                        <div class="alert alert-warning">
-                            <i class="fa fa-info-circle"></i> {{ $admissionClosedReason }}
+                        <div class="alert alert-warning" style="font-size:15px;">
+                            <i class="fa fa-lock"></i> <strong>Admissions Closed:</strong> {{ $admissionClosedReason }}
                         </div>
-                    @endif
-
+                    @else
                     <div class="callout callout-info" style="margin-bottom:20px;">
                         <h4 style="margin-top:0;"><i class="fa fa-graduation-cap"></i> @lang('backend.admissions_instructions_title')</h4>
                         <p style="margin-bottom:4px;">
@@ -333,6 +332,7 @@
                             </form>
                         </div>
                     </div>
+                    @endif
                 </div>
             </div>
         </div>

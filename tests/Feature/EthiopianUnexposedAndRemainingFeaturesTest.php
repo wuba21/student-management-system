@@ -57,6 +57,9 @@ class EthiopianUnexposedAndRemainingFeaturesTest extends TestCase
             $table->text('meta_value')->nullable();
             $table->timestamps();
             $table->softDeletes();
+            $table->unsignedInteger('created_by')->nullable();
+            $table->unsignedInteger('updated_by')->nullable();
+            $table->unsignedInteger('deleted_by')->nullable();
         });
 
         $schema->create('roles', function (Blueprint $table) {
@@ -481,6 +484,25 @@ class EthiopianUnexposedAndRemainingFeaturesTest extends TestCase
         Storage::fake('local');
 
         $controller = new PublicAdmissionsController(app(AdmissionsService::class));
+
+        // Closed by default
+        $closedView = $controller->index(Request::create('/admissions', 'GET'));
+        $closedHtml = $closedView->with([
+            'appSettings' => ['institute_settings' => ['name' => 'TMHS']],
+            'errors' => new \Illuminate\Support\ViewErrorBag(),
+        ])->render();
+        $this->assertStringContainsString('Online admissions are currently closed', $closedHtml);
+
+        $closedSubmit = $controller->storeGrade9(Request::create('/admissions/grade9', 'POST', [
+            'name' => 'Blocked Applicant',
+        ]));
+        $this->assertTrue($closedSubmit->isRedirect());
+        $this->assertSame(0, EnrollmentApplication::count());
+
+        // Registrar / Admin opens online admissions
+        app(\App\Http\Controllers\Backend\AdmissionsController::class)
+            ->toggleOnlineAdmissions(Request::create('/admissions/toggle', 'POST', ['open' => 1]));
+
         $pageView = $controller->index(Request::create('/admissions', 'GET'));
         $html = $pageView->with([
             'appSettings' => ['institute_settings' => ['name' => 'TMHS']],

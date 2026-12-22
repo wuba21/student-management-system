@@ -1046,6 +1046,7 @@ class PermissionTableSeeder extends Seeder
             ["slug" => "documents.clearance_print", "name" => "Transfer Clearance Print", "group" => "Official Documents"],
             ["slug" => "admissions.continue", "name" => "Student Continuation Portal", "group" => "Admissions"],
             ["slug" => "admissions.continue_store", "name" => "Student Continuation Submit", "group" => "Admissions"],
+            ["slug" => "admissions.toggle", "name" => "Open or Close Online Admissions", "group" => "Admissions"],
         ];
 
         // Merge duplicate slugs in the source list before inserting system permissions.
@@ -1235,6 +1236,7 @@ class PermissionTableSeeder extends Seeder
             $registrarPermissionIds = $commonPermissionIds;
             foreach ([
                 'admissions.review_index',
+                'admissions.toggle',
                 'admissions.review_decision',
                 'admissions.review_document',
                 'student.index',
