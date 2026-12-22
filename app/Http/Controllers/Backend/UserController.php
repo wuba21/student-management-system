@@ -1087,12 +1087,14 @@ class UserController extends Controller
 
             $permissionList = $request->get('permissions', []);
 
-            if(is_array($permissionList) && count($permissionList)){
-
-                $rolePermissions = $this->proccessInputPermissions($permissionList,'role_id', $role->id, auth()->user()->id);
-
+            $rolePermissions = $this->proccessInputPermissions(
+                is_array($permissionList) ? $permissionList : [],
+                'role_id',
+                $role->id,
+                auth()->user()->id
+            );
+            if (!empty($rolePermissions)) {
                 DB::table('roles_permissions')->insert($rolePermissions);
-
             }
             //now notify the admins about this record
             $msg = $request->get('name')." role created by ".auth()->user()->name;

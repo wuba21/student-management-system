@@ -48,18 +48,19 @@
                             <p class="lead section-title">{{$group}}:</p>
                             <div class="row">
                                 <div class="col-md-12">
-                                    <table class="table table-bordered table-striped table-hover" style="table-layout: fixed; width: 100%;">
+                                    <div class="table-responsive">
+                                    <table class="table table-bordered table-striped table-hover">
                                         <thead>
                                         <tr>
                                             <th width="4%" class="text-center">
                                                 <input type="checkbox" class="checkbox tableCheckedAll">
                                             </th>
-                                            <th width="36%">Module Name</th>
+                                            <th width="34%">Module Name</th>
                                             <th width="9%" class="text-center">Create</th>
                                             <th width="9%" class="text-center">Edit</th>
                                             <th width="9%" class="text-center">View</th>
                                             <th width="9%" class="text-center">Delete</th>
-                                            <th width="24%">Action / Special</th>
+                                            <th width="26%">Action / Special</th>
                                         </tr>
                                         </thead>
                                         <tbody>
@@ -108,7 +109,7 @@
                                         @endforeach
                                         </tbody>
                                     </table>
-
+                                    </div>
                                 </div>
                             </div>
                             @endforeach
@@ -136,16 +137,14 @@
             Generic.initCommonPageJS();
 
             $('input.tableCheckedAll').on('ifToggled', function (event) {
-                var chkToggle;
-                $(this).is(':checked') ? chkToggle = "check" : chkToggle = "uncheck";
+                var chkToggle = $(this).is(':checked') ? 'check' : 'uncheck';
                 var table = $(event.target).closest('table');
-                $('td input:checkbox:not(.tableCheckedAll)',table).iCheck(chkToggle);
+                $('tbody input:checkbox', table).iCheck(chkToggle);
             });
-            $('input.rowCheckedAll').on('ifToggled', function (event) {
-                var chkToggle;
-                $(this).is(':checked') ? chkToggle = "check" : chkToggle = "uncheck";
+            $('input.rowCheckedAll').on('ifClicked', function (event) {
                 var row = $(event.target).closest('tr');
-                $('td input:checkbox:not(.rowCheckedAll)',row).iCheck(chkToggle);
+                var willCheck = !$(this).is(':checked');
+                $('td input:checkbox:not(.rowCheckedAll)', row).iCheck(willCheck ? 'check' : 'uncheck');
             });
 
         });
