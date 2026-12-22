@@ -188,6 +188,7 @@
             </li>
             @endcan
 
+            @if(auth()->user()->is_super_admin || (int) session('user_role_id', 0) === AppHelper::USER_PARENTS)
             @can('parents.my_children')
             <li>
                 <a href="{{ URL::route('parents.my_children') }}">
@@ -195,6 +196,7 @@
                 </a>
             </li>
             @endcan
+            @endif
 
             @canany(['timetable.index', 'timetable.my'])
             <li class="treeview">

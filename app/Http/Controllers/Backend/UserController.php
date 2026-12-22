@@ -1224,7 +1224,8 @@ class UserController extends Controller
 
             if (in_array($verb, $standardVerbs, true)) {
                 $permissionList[$permission->group][$mod][$verb]['ids'][] = $permission->id;
-                $permissionList[$permission->group][$mod][$verb]['checked'] = $isChecked;
+                $permissionList[$permission->group][$mod][$verb]['checked'] =
+                    !empty($permissionList[$permission->group][$mod][$verb]['checked']) || $isChecked ? 1 : 0;
             } else {
                 // Attach to existing CRUD row if it matches (e.g. Work Outside -> Approve),
                 // otherwise keep the full readable permission name as the row title.

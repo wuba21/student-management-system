@@ -1214,6 +1214,18 @@ class PermissionTableSeeder extends Seeder
                     'library.issue_store',
                     'library.return_book',
                 ],
+                AppHelper::USER_RECEPTIONIST => [
+                    'student.index',
+                    'student.show',
+                    'student.list_by_filter',
+                    'teacher.index',
+                    'teacher.show',
+                    'academic.class',
+                    'academic.section',
+                    'academic.subject',
+                    'timetable.index',
+                    'report.student_list',
+                ],
             ];
 
             foreach ($roleSpecificSlugs as $roleId => $slugs) {
