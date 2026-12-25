@@ -65,6 +65,7 @@ class EthiopianUnexposedAndRemainingFeaturesTest extends TestCase
         $schema->create('roles', function (Blueprint $table) {
             $table->increments('id');
             $table->string('name');
+            $table->boolean('deletable')->default(false);
             $table->timestamps();
             $table->softDeletes();
             $table->unsignedInteger('created_by')->nullable();
@@ -842,5 +843,20 @@ class EthiopianUnexposedAndRemainingFeaturesTest extends TestCase
             ->render();
         $this->assertStringNotContainsString('Add New', $gradeViewHtml);
         $this->assertStringNotContainsString('<th class="notexport"', $gradeViewHtml);
+
+        // Verify Student role does not have staff attendance/marks management permissions after seeding
+        (new \RolesTableSeeder())->run();
+        (new \PermissionTableSeeder())->run();
+        foreach (['student_attendance.edit', 'student_attendance.update', 'student_attendance.index', 'marks.index'] as $staffSlug) {
+            $permId = DB::table('permissions')->where('slug', $staffSlug)->value('id');
+            $this->assertFalse(
+                DB::table('roles_permissions')
+                    ->where('role_id', AppHelper::USER_STUDENT)
+                    ->where('permission_id', $permId)
+                    ->whereNull('deleted_at')
+                    ->exists(),
+                "Student role should not have {$staffSlug}"
+            );
+        }
     }
 }

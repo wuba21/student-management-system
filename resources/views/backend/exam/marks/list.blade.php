@@ -25,11 +25,13 @@
         <div class="row">
             <div class="col-md-12">
                 <div class="box box-info">
+                    @can('marks.create')
                     <div class="box-header">
                         <div class="box-tools pull-right">
                             <a class="btn btn-info btn-sm" href="{{ URL::route('marks.create') }}"><i class="fa fa-plus-circle"></i> Add New</a>
                         </div>
                     </div>
+                    @endcan
                     <!-- /.box-header -->
                     <div class="box-body">
                         <div class="row">

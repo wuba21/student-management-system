@@ -1173,8 +1173,6 @@ class PermissionTableSeeder extends Seeder
                     'admissions.continue',
                     'admissions.continue_store',
                     'timetable.my',
-                    'student_attendance.edit',
-                    'student_attendance.update',
                     'assignments.index',
                     'assignments.show',
                     'assignments.submit',
@@ -1237,6 +1235,34 @@ class PermissionTableSeeder extends Seeder
                 }
                 if ($ids) {
                     $this->attachMissingPermissions($roleId, $ids);
+                }
+            }
+
+            // Ensure Student role never retains staff-only attendance/marks management permissions
+            $studentRevokedIds = [];
+            foreach ([
+                'student_attendance.index',
+                'student_attendance.edit',
+                'student_attendance.update',
+                'marks.index',
+            ] as $slug) {
+                if (isset($permissionRecords[$slug])) {
+                    $studentRevokedIds[] = $permissionRecords[$slug]->first()->id;
+                }
+            }
+            if ($studentRevokedIds) {
+                DB::table('roles_permissions')
+                    ->where('role_id', AppHelper::USER_STUDENT)
+                    ->whereIn('permission_id', $studentRevokedIds)
+                    ->whereNull('deleted_at')
+                    ->update([
+                        'deleted_at' => now(),
+                        'deleted_by' => 0,
+                        'updated_at' => now(),
+                        'updated_by' => 0,
+                    ]);
+                foreach ($studentRevokedIds as $permissionId) {
+                    Cache::forget('permission_role'.$permissionId);
                 }
             }
 
