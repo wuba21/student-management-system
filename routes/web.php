@@ -31,12 +31,13 @@ Route::group(
 }
 );
 
+Route::get('/email/verify/{id}/{hash}', 'Backend\EmailVerificationController@verify')
+    ->middleware(['signed', 'throttle:6,1'])
+    ->name('verification.verify');
+
 Route::group(['namespace' => 'Backend', 'middleware' => ['auth']], function () {
     Route::get('/email/verify', 'EmailVerificationController@notice')
         ->name('verification.notice');
-    Route::get('/email/verify/{id}/{hash}', 'EmailVerificationController@verify')
-        ->middleware(['signed', 'throttle:6,1'])
-        ->name('verification.verify');
     Route::post('/email/verification-notification', 'EmailVerificationController@resend')
         ->middleware('throttle:6,1')
         ->name('verification.send');

@@ -77,6 +77,7 @@ class EthiopianUnexposedAndRemainingFeaturesTest extends TestCase
             $table->string('name');
             $table->string('username')->unique();
             $table->string('email')->nullable();
+            $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
             $table->string('phone_no')->nullable();
             $table->boolean('status')->default(true);
@@ -792,5 +793,22 @@ class EthiopianUnexposedAndRemainingFeaturesTest extends TestCase
         $auditView = app(\App\Http\Controllers\Backend\SystemLogController::class)
             ->index(Request::create('/system-log/audit', 'GET', ['category' => 'errors']));
         $this->assertGreaterThanOrEqual(1, $auditView->getData()['logs']->total());
+
+        // Verify signed email verification link works even when clicked without an active session
+        Auth::logout();
+        $unverifiedUser = User::create([
+            'name' => 'Parent Verify Test',
+            'username' => 'parent_verify_test',
+            'email' => 'parent_verify@example.com',
+            'password' => bcrypt('Secret123!'),
+            'status' => true,
+        ]);
+        $signedVerifyUrl = \Illuminate\Support\Facades\URL::temporarySignedRoute(
+            'verification.verify',
+            now()->addMinutes(60),
+            ['id' => $unverifiedUser->id, 'hash' => sha1($unverifiedUser->email)]
+        );
+        $this->get($signedVerifyUrl)->assertRedirect(route('login'));
+        $this->assertTrue($unverifiedUser->fresh()->hasVerifiedEmail());
     }
 }
