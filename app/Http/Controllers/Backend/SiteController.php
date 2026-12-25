@@ -12,8 +12,12 @@ use App\AboutContent;
 use App\AboutSlider;
 use App\Event;
 use App\SiteMeta;
+use App\SiteVisit;
 use App\Testimonial;
 use App\Http\Helpers\AppHelper;
+use Carbon\Carbon;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
 
 
 
@@ -26,30 +30,113 @@ class SiteController extends Controller
      */
     public function dashboard()
     {
+        $subscribers = Schema::hasTable('site_metas') ? SiteMeta::where('meta_key', 'subscriber')->count() : 0;
+        $photos = Schema::hasTable('site_metas') ? SiteMeta::where('meta_key', 'gallery')->count() : 0;
+        $events = Schema::hasTable('events') ? Event::count() : 0;
 
-        $gaInfo = SiteMeta::where('meta_key', 'ga_key_file')->first();
-        $KEY_FILE_LOCATION = null;
-        if($gaInfo){
-            $KEY_FILE_LOCATION = storage_path('app/secrets/'.$gaInfo->meta_value);
+        $totalVisitors = 0;
+        $totalPageViews = 0;
+        $activeUsers = 0;
+        $weekLabels = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+        $thisWeekData = array_fill(0, 7, 0);
+        $lastWeekData = array_fill(0, 7, 0);
+        $monthLabels = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+        $thisYearData = array_fill(0, 12, 0);
+        $lastYearData = array_fill(0, 12, 0);
+        $browserStats = collect();
+        $topPages = collect();
+        $deviceStats = collect();
+
+        if (Schema::hasTable('site_visits')) {
+            $totalPageViews = SiteVisit::count();
+            $totalVisitors = SiteVisit::distinct('visitor_hash')->count('visitor_hash');
+            $activeUsers = SiteVisit::where('created_at', '>=', now()->subMinutes(15))
+                ->distinct('visitor_hash')
+                ->count('visitor_hash');
+
+            // This Week vs Last Week (Sun..Sat)
+            $thisWeekStart = Carbon::now()->startOfWeek(Carbon::SUNDAY)->toDateString();
+            $thisWeekEnd = Carbon::now()->endOfWeek(Carbon::SATURDAY)->toDateString();
+            $lastWeekStart = Carbon::now()->subWeek()->startOfWeek(Carbon::SUNDAY)->toDateString();
+            $lastWeekEnd = Carbon::now()->subWeek()->endOfWeek(Carbon::SATURDAY)->toDateString();
+
+            $thisWeekCounts = SiteVisit::whereBetween('visited_date', [$thisWeekStart, $thisWeekEnd])
+                ->select('visited_date', DB::raw('COUNT(*) as total'))
+                ->groupBy('visited_date')
+                ->pluck('total', 'visited_date');
+
+            $lastWeekCounts = SiteVisit::whereBetween('visited_date', [$lastWeekStart, $lastWeekEnd])
+                ->select('visited_date', DB::raw('COUNT(*) as total'))
+                ->groupBy('visited_date')
+                ->pluck('total', 'visited_date');
+
+            for ($i = 0; $i < 7; $i++) {
+                $dThis = Carbon::parse($thisWeekStart)->addDays($i)->toDateString();
+                $dLast = Carbon::parse($lastWeekStart)->addDays($i)->toDateString();
+                $thisWeekData[$i] = (int) ($thisWeekCounts[$dThis] ?? 0);
+                $lastWeekData[$i] = (int) ($lastWeekCounts[$dLast] ?? 0);
+            }
+
+            // This Year vs Last Year (Jan..Dec)
+            $thisYear = (int) now()->year;
+            $lastYear = $thisYear - 1;
+            $yearlyRows = SiteVisit::whereYear('visited_date', '>=', $lastYear)
+                ->get(['visited_date', 'visitor_hash']);
+
+            $yearBuckets = [
+                $thisYear => array_fill(1, 12, []),
+                $lastYear => array_fill(1, 12, []),
+            ];
+            foreach ($yearlyRows as $row) {
+                $dt = Carbon::parse($row->visited_date);
+                $y = (int) $dt->year;
+                $m = (int) $dt->month;
+                if (isset($yearBuckets[$y][$m])) {
+                    $yearBuckets[$y][$m][$row->visitor_hash] = true;
+                }
+            }
+            for ($m = 1; $m <= 12; $m++) {
+                $thisYearData[$m - 1] = count($yearBuckets[$thisYear][$m]);
+                $lastYearData[$m - 1] = count($yearBuckets[$lastYear][$m]);
+            }
+
+            // Top Browsers by pageview
+            $browserStats = SiteVisit::select('browser', DB::raw('COUNT(*) as total'))
+                ->groupBy('browser')
+                ->orderByDesc('total')
+                ->limit(8)
+                ->get();
+
+            // Top Pages by pageview
+            $topPages = SiteVisit::select('path', DB::raw('COUNT(*) as total'))
+                ->groupBy('path')
+                ->orderByDesc('total')
+                ->limit(6)
+                ->get();
+
+            // Device breakdown
+            $deviceStats = SiteVisit::select('device_type', DB::raw('COUNT(*) as total'))
+                ->groupBy('device_type')
+                ->orderByDesc('total')
+                ->get();
         }
-        $googleToken = AppHelper::getGoogleAccessToken($KEY_FILE_LOCATION);
-
-        $subscribers = SiteMeta::where('meta_key', 'subscriber')->count();
-        $photos = SiteMeta::where('meta_key', 'gallery')->count();
-        $events = Event::count();
-        $gaInfo = SiteMeta::where('meta_key', 'ga_id')->first();
-        $gaId = null;
-        if($gaInfo){
-            $gaId = $gaInfo->meta_value;
-        }
-
 
         return view('backend.site.dashboard', compact(
             'subscribers',
             'photos',
             'events',
-            'googleToken',
-            'gaId'
+            'totalVisitors',
+            'totalPageViews',
+            'activeUsers',
+            'weekLabels',
+            'thisWeekData',
+            'lastWeekData',
+            'monthLabels',
+            'thisYearData',
+            'lastYearData',
+            'browserStats',
+            'topPages',
+            'deviceStats'
         ));
     }
 

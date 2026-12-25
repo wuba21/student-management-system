@@ -1089,4 +1089,62 @@ class EthiopianUnexposedAndRemainingFeaturesTest extends TestCase
         $this->assertStringContainsString('Quick Links', $teacherHtml);
         $this->assertStringContainsString('Notice Board', $teacherHtml);
     }
+
+    public function testLocalSiteVisitorAnalyticsReplacesGoogleAnalyticsDashboard(): void
+    {
+        $this->assertSame('Chrome', \App\SiteVisit::detectBrowser('Mozilla/5.0 Chrome/120.0.0.0 Safari/537.36'));
+        $this->assertSame('Edge', \App\SiteVisit::detectBrowser('Mozilla/5.0 Chrome/120.0.0.0 Safari/537.36 Edg/120.0.0.0'));
+        $this->assertSame('Firefox', \App\SiteVisit::detectBrowser('Mozilla/5.0 Firefox/121.0'));
+        $this->assertSame('Mobile', \App\SiteVisit::detectDeviceType('Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) Mobile'));
+        $this->assertTrue(\App\SiteVisit::isBot('Googlebot/2.1'));
+
+        if (!Schema::hasTable('site_visits')) {
+            Schema::create('site_visits', function (\Illuminate\Database\Schema\Blueprint $table) {
+                $table->bigIncrements('id');
+                $table->date('visited_date');
+                $table->string('path', 255);
+                $table->string('visitor_hash', 64);
+                $table->string('browser', 50);
+                $table->string('device_type', 20);
+                $table->string('user_agent', 255)->nullable();
+                $table->timestamps();
+            });
+        }
+
+        \App\SiteVisit::create([
+            'visited_date' => now()->toDateString(),
+            'path' => '/',
+            'visitor_hash' => hash('sha256', 'visitor-1'),
+            'browser' => 'Chrome',
+            'device_type' => 'Desktop',
+        ]);
+
+        $admin = User::create([
+            'name' => 'Site Admin',
+            'username' => 'site_admin_test',
+            'password' => bcrypt('Secret123!'),
+            'status' => true,
+        ]);
+        $admin->is_super_admin = true;
+        $admin->save();
+        Auth::login($admin);
+
+        $html = app(\App\Http\Controllers\Backend\SiteController::class)->dashboard()->with([
+            'appSettings' => ['institute_settings' => ['name' => 'TMHS']],
+            'errors' => new \Illuminate\Support\ViewErrorBag(),
+            'frontend_website' => 1,
+            'show_language' => 0,
+            'locale' => 'en',
+            'languages' => [],
+            'institute_category' => 'school',
+        ])->render();
+
+        $this->assertStringContainsString('Website Analytics Report', $html);
+        $this->assertStringContainsString('This Week vs Last Week', $html);
+        $this->assertStringContainsString('This Year vs Last Year', $html);
+        $this->assertStringContainsString('Top Browsers', $html);
+        $this->assertStringContainsString('Chrome', $html);
+        $this->assertStringContainsString('Active Users: 1', $html);
+        $this->assertStringNotContainsString('gapi.load', $html);
+    }
 }
