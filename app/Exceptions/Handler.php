@@ -3,9 +3,15 @@
 namespace App\Exceptions;
 
 use App\Http\Helpers\AppHelper;
+use App\Services\AuditLogger;
+use Illuminate\Auth\Access\AuthorizationException;
+use Illuminate\Auth\AuthenticationException;
 use Illuminate\Foundation\Exceptions\Handler as ExceptionHandler;
+use Illuminate\Session\TokenMismatchException;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Session;
+use Illuminate\Validation\ValidationException;
+use Symfony\Component\HttpKernel\Exception\HttpExceptionInterface;
 use Throwable;
 
 
@@ -40,6 +46,34 @@ class Handler extends ExceptionHandler
     public function report(Throwable $exception)
     {
         parent::report($exception);
+
+        if ($this->shouldAuditException($exception)) {
+            try {
+                app(AuditLogger::class)->recordException($exception);
+            } catch (Throwable $ignored) {
+                // Never allow audit logging failures to mask the original exception.
+            }
+        }
+    }
+
+    protected function shouldAuditException(Throwable $exception): bool
+    {
+        if ($this->shouldntReport($exception)) {
+            return false;
+        }
+
+        if ($exception instanceof ValidationException
+            || $exception instanceof AuthenticationException
+            || $exception instanceof AuthorizationException
+            || $exception instanceof TokenMismatchException) {
+            return false;
+        }
+
+        if ($exception instanceof HttpExceptionInterface && $exception->getStatusCode() < 500) {
+            return false;
+        }
+
+        return true;
     }
 
     /**

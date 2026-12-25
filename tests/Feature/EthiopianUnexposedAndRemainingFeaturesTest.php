@@ -776,5 +776,21 @@ class EthiopianUnexposedAndRemainingFeaturesTest extends TestCase
             ->where('permission_id', $adminPermId)
             ->whereNull('deleted_at')
             ->exists());
+
+        // Verify unexpected system failures are recorded into system_audit_logs with full diagnostics
+        $handler = app(\App\Exceptions\Handler::class);
+        $handler->report(new \RuntimeException('Database connection lost unexpectedly'));
+        $failureLog = \App\SystemAuditLog::where('action', 'system.exception')->latest('id')->first();
+        $this->assertNotNull($failureLog);
+        $this->assertSame('RuntimeException', $failureLog->metadata['exception']);
+        $this->assertSame('Database connection lost unexpectedly', $failureLog->metadata['message']);
+        $this->assertArrayHasKey('file', $failureLog->metadata);
+        $this->assertArrayHasKey('line', $failureLog->metadata);
+        $this->assertArrayHasKey('trace', $failureLog->metadata);
+
+        // Verify SystemLogController filters by errors category
+        $auditView = app(\App\Http\Controllers\Backend\SystemLogController::class)
+            ->index(Request::create('/system-log/audit', 'GET', ['category' => 'errors']));
+        $this->assertGreaterThanOrEqual(1, $auditView->getData()['logs']->total());
     }
 }

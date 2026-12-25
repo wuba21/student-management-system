@@ -4,8 +4,10 @@ namespace App\Providers;
 
 use App\Observers\AuditModelObserver;
 use App\Observers\UserObserver;
+use App\Services\AuditLogger;
 use App\Support\FormBuilder;
 use App\User;
+use Illuminate\Queue\Events\JobFailed;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Database\Query\Builder;
@@ -32,6 +34,19 @@ class AppServiceProvider extends ServiceProvider
                 }
             });
         }
+
+        Event::listen(JobFailed::class, function (JobFailed $event) {
+            try {
+                app(AuditLogger::class)->record('system.job_failed', null, [
+                    'connection' => $event->connectionName,
+                    'queue' => $event->job ? $event->job->getQueue() : null,
+                    'job' => $event->job ? $event->job->resolveName() : null,
+                    'exception' => get_class($event->exception),
+                    'message' => mb_substr($event->exception->getMessage(), 0, 1000),
+                ]);
+            } catch (\Throwable $ignored) {
+            }
+        });
 
         //custom if query builder macro
         Builder::macro('if', function ($condition, $column, $operator, $value) {
