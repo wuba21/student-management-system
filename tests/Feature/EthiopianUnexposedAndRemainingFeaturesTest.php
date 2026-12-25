@@ -872,4 +872,41 @@ class EthiopianUnexposedAndRemainingFeaturesTest extends TestCase
             );
         }
     }
+
+    public function testLibrarianDashboardHidesStudentAttendanceChartAndShowsLibrarySummary(): void
+    {
+        (new \RolesTableSeeder())->run();
+        (new \PermissionTableSeeder())->run();
+
+        $librarian = User::create([
+            'name' => 'Test Librarian',
+            'username' => 'librarian_dash_test',
+            'password' => bcrypt('Secret123!'),
+            'status' => true,
+        ]);
+        \App\UserRole::create([
+            'user_id' => $librarian->id,
+            'role_id' => AppHelper::USER_LIBRARIAN,
+        ]);
+
+        Auth::login($librarian);
+        session(['user_role_id' => AppHelper::USER_LIBRARIAN]);
+
+        $dashView = app(UserController::class)->dashboard(Request::create('/dashboard', 'GET'));
+        $dashHtml = $dashView->with([
+            'appSettings' => ['institute_settings' => ['name' => 'TMHS']],
+            'errors' => new \Illuminate\Support\ViewErrorBag(),
+            'frontend_website' => 0,
+            'show_language' => 0,
+            'locale' => 'en',
+            'languages' => [],
+            'institute_category' => 'school',
+        ])->render();
+
+        $this->assertStringNotContainsString('id="attendanceChart"', $dashHtml);
+        $this->assertStringNotContainsString("Students' Attendance Today", $dashHtml);
+        $this->assertStringContainsString('Total Books in Catalog', $dashHtml);
+        $this->assertStringContainsString('Books Catalog', $dashHtml);
+        $this->assertStringContainsString('Issue &amp; Return', $dashHtml);
+    }
 }

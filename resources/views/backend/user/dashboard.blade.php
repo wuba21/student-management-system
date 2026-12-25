@@ -97,7 +97,7 @@
             </div>
         @endif
 
-        @if(!in_array((int) $userRoleId, [AppHelper::USER_STUDENT, AppHelper::USER_PARENTS], true))
+        @if(!in_array((int) $userRoleId, [AppHelper::USER_STUDENT, AppHelper::USER_PARENTS], true) && (optional(auth()->user())->is_super_admin || optional(auth()->user())->can('student_attendance.index')))
         <div class="row">
             <div class="col-md-12">
                 <div class="box box-info">
@@ -117,6 +117,69 @@
                 <!-- /.box -->
             </div>
         </div>
+        @endif
+        @if((int) $userRoleId === AppHelper::USER_LIBRARIAN)
+            @php
+                $librarySummary = $adminInsights['library'] ?? ['booksCount' => 0, 'activeIssuesCount' => 0, 'overdueIssuesCount' => 0];
+            @endphp
+            <div class="row">
+                <div class="col-md-4 col-sm-6">
+                    <div class="small-box bg-aqua">
+                        <div class="inner">
+                            <h3>{{ $librarySummary['booksCount'] ?? 0 }}</h3>
+                            <p>Total Books in Catalog</p>
+                        </div>
+                        <div class="icon"><i class="fa fa-book"></i></div>
+                        <a href="{{ URL::route('library.books') }}" class="small-box-footer">Books Catalog <i class="fa fa-arrow-circle-right"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-6">
+                    <div class="small-box bg-green">
+                        <div class="inner">
+                            <h3>{{ $librarySummary['activeIssuesCount'] ?? 0 }}</h3>
+                            <p>Currently Issued Books</p>
+                        </div>
+                        <div class="icon"><i class="fa fa-exchange"></i></div>
+                        <a href="{{ URL::route('library.issues') }}" class="small-box-footer">Issue &amp; Return <i class="fa fa-arrow-circle-right"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-12">
+                    <div class="small-box {{ ($librarySummary['overdueIssuesCount'] ?? 0) > 0 ? 'bg-red' : 'bg-teal' }}">
+                        <div class="inner">
+                            <h3>{{ $librarySummary['overdueIssuesCount'] ?? 0 }}</h3>
+                            <p>Overdue Returns</p>
+                        </div>
+                        <div class="icon"><i class="fa fa-clock-o"></i></div>
+                        <a href="{{ URL::route('library.issues') }}" class="small-box-footer">Review Overdue <i class="fa fa-arrow-circle-right"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="box box-primary">
+                        <div class="box-header with-border"><h3 class="box-title">Quick Links</h3></div>
+                        <div class="box-body">
+                            <a href="{{ URL::route('library.books') }}" class="btn btn-primary btn-sm" style="margin-bottom:4px;"><i class="fa fa-book"></i> Books Catalog</a>
+                            <a href="{{ URL::route('library.issues') }}" class="btn btn-success btn-sm" style="margin-bottom:4px;"><i class="fa fa-exchange"></i> Issue &amp; Return</a>
+                            <a href="{{ URL::route('announcements.feed') }}" class="btn btn-default btn-sm" style="margin-bottom:4px;"><i class="fa fa-bullhorn"></i> Notice Board</a>
+                            <a href="{{ URL::route('settings.academic_calendar') }}" class="btn btn-default btn-sm" style="margin-bottom:4px;"><i class="fa fa-calendar-o"></i> Academic Calendar</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        @endif
+        @if(!in_array((int) $userRoleId, [AppHelper::USER_ADMIN, AppHelper::USER_STUDENT, AppHelper::USER_PARENTS, AppHelper::USER_LIBRARIAN], true) && !(optional(auth()->user())->is_super_admin || optional(auth()->user())->can('student_attendance.index')))
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="box box-primary">
+                        <div class="box-header with-border"><h3 class="box-title">Quick Links</h3></div>
+                        <div class="box-body">
+                            <a href="{{ URL::route('announcements.feed') }}" class="btn btn-default btn-sm" style="margin-bottom:4px;"><i class="fa fa-bullhorn"></i> Notice Board</a>
+                            <a href="{{ URL::route('settings.academic_calendar') }}" class="btn btn-default btn-sm" style="margin-bottom:4px;"><i class="fa fa-calendar-o"></i> Academic Calendar</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
         @endif
         @if($userRoleId == AppHelper::USER_STUDENT)
             @php
@@ -234,7 +297,7 @@
 @section('extraScript')
     <script src="{{asset(mix('js/dashboard.js'))}}"></script>
     <script type="text/javascript">
-        @if(!in_array((int) $userRoleId, [AppHelper::USER_STUDENT, AppHelper::USER_PARENTS], true))
+        @if(!in_array((int) $userRoleId, [AppHelper::USER_STUDENT, AppHelper::USER_PARENTS], true) && (optional(auth()->user())->is_super_admin || optional(auth()->user())->can('student_attendance.index')))
             window.attendanceLabel = {!! json_encode(array_keys($attendanceChartPresentData)) !!};
             window.presentData = {!! json_encode(array_values($attendanceChartPresentData)) !!};
             window.absentData = {!! json_encode(array_values($attendanceChartAbsentData)) !!};

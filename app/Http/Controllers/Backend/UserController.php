@@ -6,6 +6,8 @@ use App\AcademicCalendarEvent;
 use App\AcademicYear;
 use App\Announcement;
 use App\Assignment;
+use App\Book;
+use App\BookIssue;
 use App\Employee;
 use App\EnrollmentApplication;
 use App\IClass;
@@ -363,8 +365,11 @@ class UserController extends Controller
                 'upcomingEvents' => $upcomingEvents,
             ];
         } else {
-            //attendance chart data for Admin & school staff
-            [$attendanceChartPresentData, $attendanceChartAbsentData] = $this->getClassWiseTodayAttendanceCount();
+            //attendance chart data for Admin & academic staff with student attendance access
+            $authUser = auth()->user();
+            if ($authUser && ($authUser->is_super_admin || $authUser->can('student_attendance.index'))) {
+                [$attendanceChartPresentData, $attendanceChartAbsentData] = $this->getClassWiseTodayAttendanceCount();
+            }
 
             $pendingAdmissions = Schema::hasTable('enrollment_applications')
                 ? EnrollmentApplication::whereIn('status', ['PENDING_ADMIN_VERIFICATION', 'PENDING_REGISTRAR_PLACEMENT'])->count()
@@ -382,6 +387,22 @@ class UserController extends Controller
                 ? $this->calculateOutstandingFeeBalance(StudentFeeInvoice::query())
                 : 0.0;
 
+            $librarySummary = null;
+            if ((int) $userRoleId === AppHelper::USER_LIBRARIAN) {
+                $booksCount = Schema::hasTable('books') ? Book::count() : 0;
+                $activeIssuesCount = Schema::hasTable('book_issues')
+                    ? BookIssue::where('status', 'ISSUED')->count()
+                    : 0;
+                $overdueIssuesCount = Schema::hasTable('book_issues')
+                    ? BookIssue::where('status', 'ISSUED')->whereDate('due_date', '<', now()->toDateString())->count()
+                    : 0;
+                $librarySummary = [
+                    'booksCount' => $booksCount,
+                    'activeIssuesCount' => $activeIssuesCount,
+                    'overdueIssuesCount' => $overdueIssuesCount,
+                ];
+            }
+
             $adminInsights = [
                 'pendingAdmissions' => $pendingAdmissions,
                 'pendingLeave' => $pendingLeave,
@@ -389,6 +410,7 @@ class UserController extends Controller
                 'feeCollected' => round($feeCollected, 2),
                 'feeOutstanding' => round($feeOutstanding, 2),
                 'upcomingEvents' => $upcomingEvents,
+                'library' => $librarySummary,
             ];
         }
 
