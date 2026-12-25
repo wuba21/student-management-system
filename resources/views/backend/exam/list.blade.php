@@ -31,9 +31,11 @@
                                 {!! Form::select('class_id', $classes, $iclass , ['placeholder' => 'Pick a class...','class' => 'form-control select2', 'required' => 'true', 'id' => 'class_id_filter']) !!}
                             </div>
                         </div>
+                        @can('exam.create')
                         <div class="box-tools pull-right">
                             <a class="btn btn-info btn-sm" href="{{ URL::route('exam.create') }}"><i class="fa fa-plus-circle"></i> Add New</a>
                         </div>
+                        @endcan
                     </div>
                     <!-- /.box-header -->
                     <div class="box-body margin-top-20">
@@ -46,9 +48,13 @@
                                     <th width="20%">Name</th>
                                     <th width="10%">Elective Subject Point Above Addition</th>
                                     <th width="30%">Marks Distribution Types</th>
-                                    <th width="5%">Open For Marks Entry</th>
-                                    <th width="10%">Status</th>
-                                    <th class="notexport" width="10%">Action</th>
+                                    @can('exam.status')
+                                        <th width="5%">Open For Marks Entry</th>
+                                        <th width="10%">Status</th>
+                                    @endcan
+                                    @canany(['exam.edit', 'exam.destroy'])
+                                        <th class="notexport" width="10%">Action</th>
+                                    @endcanany
                                 </tr>
                                 </thead>
                                 <tbody>
@@ -69,6 +75,7 @@
                                             @endforeach
 
                                         </td>
+                                        @can('exam.status')
                                         <td>
                                                 <input class="openEntryChange" type="checkbox" data-pk="{{$exam->id}}" @if($exam->open_for_marks_entry) checked @endif data-toggle="toggle" data-on="Yes" data-off="No" data-onstyle="success" data-offstyle="danger">
 
@@ -76,22 +83,26 @@
                                         <td>
                                             <input class="statusChange" type="checkbox" data-pk="{{$exam->id}}" @if($exam->status) checked @endif data-toggle="toggle" data-on="<i class='fa fa-check-circle'></i>" data-off="<i class='fa fa-ban'></i>" data-onstyle="success" data-offstyle="danger">
                                         </td>
+                                        @endcan
+                                        @canany(['exam.edit', 'exam.destroy'])
                                         <td>
+                                            @can('exam.edit')
                                             <div class="btn-group">
                                                 <a title="Edit" href="{{URL::route('exam.edit',$exam->id)}}" class="btn btn-info btn-sm"><i class="fa fa-edit"></i></a>
-                                                </a>
                                             </div>
-                                            <!-- todo: have problem in mobile device -->
+                                            @endcan
+                                            @can('exam.destroy')
                                             <div class="btn-group">
                                                 <form  class="myAction" method="POST" action="{{URL::route('exam.destroy',$exam->id)}}">
                                                     @csrf
-                                                    <button type="submit" class="btn btn-danger btn-sm" title="Devare">
+                                                    <button type="submit" class="btn btn-danger btn-sm" title="Delete">
                                                         <i class="fa fa-fw fa-trash"></i>
                                                     </button>
                                                 </form>
                                             </div>
-
+                                            @endcan
                                         </td>
+                                        @endcanany
                                     </tr>
                                 @endforeach
 
@@ -103,9 +114,13 @@
                                     <th width="20%">Name</th>
                                     <th width="10%">Elective Subject Point Above Addition</th>
                                     <th width="30%">Marks Distribution Types</th>
-                                    <th width="5%">Open For Marks Entry</th>
-                                    <th width="10%">Status</th>
-                                    <th class="notexport" width="10%">Action</th>
+                                    @can('exam.status')
+                                        <th width="5%">Open For Marks Entry</th>
+                                        <th width="10%">Status</th>
+                                    @endcan
+                                    @canany(['exam.edit', 'exam.destroy'])
+                                        <th class="notexport" width="10%">Action</th>
+                                    @endcanany
                                 </tr>
                                 </tfoot>
                             </table>

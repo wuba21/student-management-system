@@ -25,11 +25,13 @@
         <div class="row">
             <div class="col-md-12">
                 <div class="box box-info">
+                    @can('exam.grade.create')
                     <div class="box-header border">
                         <div class="box-tools pull-right">
                             <a class="btn btn-info btn-sm" href="{{ URL::route('exam.grade.create') }}"><i class="fa fa-plus-circle"></i> Add New</a>
                         </div>
                     </div>
+                    @endcan
                     <!-- /.box-header -->
                     <div class="box-body margin-top-20">
                         <div class="table-responsive">
@@ -39,7 +41,9 @@
                                     <th width="5%">#</th>
                                     <th width="20%">Name</th>
                                     <th width="65%">Rules</th>
-                                    <th class="notexport" width="10%">Action</th>
+                                    @canany(['exam.grade.edit', 'exam.grade.destroy'])
+                                        <th class="notexport" width="10%">Action</th>
+                                    @endcanany
                                 </tr>
                                 </thead>
                                 <tbody>
@@ -91,12 +95,14 @@
                                                 </tbody>
                                             </table>
                                         </td>
+                                        @canany(['exam.grade.edit', 'exam.grade.destroy'])
                                         <td>
+                                            @can('exam.grade.edit')
                                             <div class="btn-group">
                                                 <a title="Edit" href="{{URL::route('exam.grade.edit',$grade->id)}}" class="btn btn-info btn-sm"><i class="fa fa-edit"></i></a>
-                                                </a>
                                             </div>
-                                            <!-- todo: have problem in mobile device -->
+                                            @endcan
+                                            @can('exam.grade.destroy')
                                             <div class="btn-group">
                                                 <form  class="myAction" method="POST" action="{{URL::route('exam.grade.destroy')}}">
                                                     @csrf
@@ -106,8 +112,9 @@
                                                     </button>
                                                 </form>
                                             </div>
-
+                                            @endcan
                                         </td>
+                                        @endcanany
                                     </tr>
                                 @endforeach
 
@@ -117,7 +124,9 @@
                                     <th width="5%">#</th>
                                     <th width="20%">Name</th>
                                     <th width="65%">Rules</th>
-                                    <th class="notexport" width="10%">Action</th>
+                                    @canany(['exam.grade.edit', 'exam.grade.destroy'])
+                                        <th class="notexport" width="10%">Action</th>
+                                    @endcanany
                                 </tr>
                                 </tfoot>
                             </table>

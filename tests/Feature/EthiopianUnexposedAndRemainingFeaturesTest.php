@@ -185,6 +185,14 @@ class EthiopianUnexposedAndRemainingFeaturesTest extends TestCase
             $table->unsignedInteger('deleted_by')->nullable();
         });
 
+        $schema->create('grades', function (Blueprint $table) {
+            $table->increments('id');
+            $table->string('name');
+            $table->text('rules')->nullable();
+            $table->timestamps();
+            $table->softDeletes();
+        });
+
         $schema->create('students', function (Blueprint $table) {
             $table->increments('id');
             $table->unsignedInteger('user_id')->nullable();
@@ -810,5 +818,29 @@ class EthiopianUnexposedAndRemainingFeaturesTest extends TestCase
         );
         $this->get($signedVerifyUrl)->assertRedirect(route('login'));
         $this->assertTrue($unverifiedUser->fresh()->hasVerifiedEmail());
+
+        // Verify Student Exam & Grade views hide admin Add/Edit/Delete/Status controls
+        $studentViewer = User::create([
+            'name' => 'Student Viewer',
+            'username' => 'stu_exam_view',
+            'password' => bcrypt('Secret123!'),
+            'status' => true,
+        ]);
+        Auth::login($studentViewer);
+        session(['user_role_id' => AppHelper::USER_STUDENT]);
+
+        $examViewHtml = app(\App\Http\Controllers\Backend\ExamController::class)
+            ->index(Request::create('/exam', 'GET'))
+            ->with(['appSettings' => ['institute_settings' => ['name' => 'TMHS']], 'errors' => new \Illuminate\Support\ViewErrorBag(), 'frontend_website' => 0, 'show_language' => 0, 'locale' => 'en', 'languages' => [], 'institute_category' => 'school'])
+            ->render();
+        $this->assertStringNotContainsString('Add New', $examViewHtml);
+        $this->assertStringNotContainsString('Open For Marks Entry', $examViewHtml);
+
+        $gradeViewHtml = app(\App\Http\Controllers\Backend\ExamController::class)
+            ->gradeIndex(Request::create('/grade', 'GET'))
+            ->with(['appSettings' => ['institute_settings' => ['name' => 'TMHS']], 'errors' => new \Illuminate\Support\ViewErrorBag(), 'frontend_website' => 0, 'show_language' => 0, 'locale' => 'en', 'languages' => [], 'institute_category' => 'school'])
+            ->render();
+        $this->assertStringNotContainsString('Add New', $gradeViewHtml);
+        $this->assertStringNotContainsString('<th class="notexport"', $gradeViewHtml);
     }
 }

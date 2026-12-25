@@ -58,8 +58,28 @@ class ExamController extends Controller
             return response('Exam not found!', 404);
         }
 
-        $class_id = $request->query->get('class',0);
-        $exams = Exam::iclass($class_id)->with('class')->get();
+        $class_id = $request->query->get('class', 0);
+        $isStudent = (int) session('user_role_id', 0) === AppHelper::USER_STUDENT
+            && !(bool) optional(auth()->user())->is_super_admin;
+
+        if ($isStudent && !$class_id && auth()->check()) {
+            $student = auth()->user()->student;
+            if ($student) {
+                $reg = \App\Registration::where('student_id', $student->id)
+                    ->where('status', AppHelper::ACTIVE)
+                    ->orderBy('id', 'desc')
+                    ->first();
+                if ($reg) {
+                    $class_id = $reg->class_id;
+                }
+            }
+        }
+
+        $examsQuery = Exam::iclass($class_id)->with('class');
+        if ($isStudent) {
+            $examsQuery->where('status', AppHelper::ACTIVE);
+        }
+        $exams = $examsQuery->get();
 
         $classes = IClass::where('status', AppHelper::ACTIVE)
             ->orderBy('order','asc')
