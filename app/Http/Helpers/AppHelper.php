@@ -77,6 +77,7 @@ class AppHelper
     const USER_ACCOUNTANT = 5;
     const USER_LIBRARIAN = 6;
     const USER_RECEPTIONIST = 7;
+    const USER_REGISTRAR = 8;
     const ACTIVE = '1';
     const INACTIVE = '0';
     const EMP_TEACHER = AppHelper::USER_TEACHER;

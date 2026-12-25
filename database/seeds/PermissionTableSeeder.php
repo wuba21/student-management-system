@@ -1347,6 +1347,7 @@ class PermissionTableSeeder extends Seeder
                 'admissions.review_decision',
                 'admissions.review_document',
                 'student.index',
+                'student.show',
                 'student.list_by_filter',
                 'student.create',
                 'student.store',

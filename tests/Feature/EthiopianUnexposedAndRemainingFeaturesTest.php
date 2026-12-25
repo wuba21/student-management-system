@@ -958,4 +958,56 @@ class EthiopianUnexposedAndRemainingFeaturesTest extends TestCase
         $this->assertStringContainsString('Student Directory', $dashHtml);
         $this->assertStringContainsString('Teacher Directory', $dashHtml);
     }
+
+    public function testRegistrarDashboardShowsAdmissionsAndDocumentsOverview(): void
+    {
+        (new \RolesTableSeeder())->run();
+        (new \PermissionTableSeeder())->run();
+
+        $registrarRoleId = DB::table('roles')->whereRaw('LOWER(name) = ?', ['registrar'])->value('id');
+        foreach (['student.show', 'admissions.review_index', 'documents.transcript', 'documents.clearances', 'documents.id_cards'] as $slug) {
+            $permId = DB::table('permissions')->where('slug', $slug)->value('id');
+            $this->assertTrue(
+                DB::table('roles_permissions')
+                    ->where('role_id', $registrarRoleId)
+                    ->where('permission_id', $permId)
+                    ->whereNull('deleted_at')
+                    ->exists(),
+                "Registrar role should have {$slug} permission"
+            );
+        }
+
+        $registrar = User::create([
+            'name' => 'Test Registrar',
+            'username' => 'registrar_dash_test',
+            'password' => bcrypt('Secret123!'),
+            'status' => true,
+        ]);
+        \App\UserRole::create([
+            'user_id' => $registrar->id,
+            'role_id' => $registrarRoleId,
+        ]);
+
+        Auth::login($registrar);
+        session(['user_role_id' => AppHelper::USER_REGISTRAR]);
+
+        $dashView = app(UserController::class)->dashboard(Request::create('/dashboard', 'GET'));
+        $dashHtml = $dashView->with([
+            'appSettings' => ['institute_settings' => ['name' => 'TMHS']],
+            'errors' => new \Illuminate\Support\ViewErrorBag(),
+            'frontend_website' => 0,
+            'show_language' => 0,
+            'locale' => 'en',
+            'languages' => [],
+            'institute_category' => 'school',
+        ])->render();
+
+        $this->assertStringNotContainsString('id="attendanceChart"', $dashHtml);
+        $this->assertStringContainsString('Pending Admissions', $dashHtml);
+        $this->assertStringContainsString('Active Students', $dashHtml);
+        $this->assertStringContainsString('Issued Clearances', $dashHtml);
+        $this->assertStringContainsString('Clearance Certificates', $dashHtml);
+        $this->assertStringContainsString('Review Applications', $dashHtml);
+        $this->assertStringContainsString('Student Records', $dashHtml);
+    }
 }

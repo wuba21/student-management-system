@@ -418,6 +418,22 @@ class UserController extends Controller
                 ];
             }
 
+            $registrarSummary = null;
+            if ((int) $userRoleId === AppHelper::USER_REGISTRAR) {
+                $activeStudentsCount = Schema::hasTable('registrations')
+                    ? Registration::where('status', AppHelper::ACTIVE)->count()
+                    : 0;
+                $clearancesCount = Schema::hasTable('student_clearances')
+                    ? DB::table('student_clearances')->whereNull('deleted_at')->count()
+                    : 0;
+                $registrarSummary = [
+                    'pendingAdmissions' => $pendingAdmissions,
+                    'studentsCount' => $activeStudentsCount,
+                    'clearancesCount' => $clearancesCount,
+                    'upcomingEventsCount' => $upcomingEvents->count(),
+                ];
+            }
+
             $adminInsights = [
                 'pendingAdmissions' => $pendingAdmissions,
                 'pendingLeave' => $pendingLeave,
@@ -427,6 +443,7 @@ class UserController extends Controller
                 'upcomingEvents' => $upcomingEvents,
                 'library' => $librarySummary,
                 'receptionist' => $receptionistSummary,
+                'registrar' => $registrarSummary,
             ];
         }
 

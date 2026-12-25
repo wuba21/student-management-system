@@ -228,7 +228,89 @@
                 </div>
             </div>
         @endif
-        @if(!in_array((int) $userRoleId, [AppHelper::USER_ADMIN, AppHelper::USER_STUDENT, AppHelper::USER_PARENTS, AppHelper::USER_LIBRARIAN, AppHelper::USER_RECEPTIONIST], true) && !(optional(auth()->user())->is_super_admin || optional(auth()->user())->can('student_attendance.index')))
+        @if((int) $userRoleId === AppHelper::USER_REGISTRAR)
+            @php
+                $registrarSummary = $adminInsights['registrar'] ?? ['pendingAdmissions' => 0, 'studentsCount' => 0, 'clearancesCount' => 0, 'upcomingEventsCount' => 0];
+            @endphp
+            <div class="row">
+                <div class="col-md-3 col-sm-6">
+                    <div class="small-box {{ ($registrarSummary['pendingAdmissions'] ?? 0) > 0 ? 'bg-yellow' : 'bg-aqua' }}">
+                        <div class="inner">
+                            <h3>{{ $registrarSummary['pendingAdmissions'] ?? 0 }}</h3>
+                            <p>Pending Admissions</p>
+                        </div>
+                        <div class="icon"><i class="fa fa-check-square-o"></i></div>
+                        <a href="{{ URL::route('admissions.review_index') }}" class="small-box-footer">Review Applications <i class="fa fa-arrow-circle-right"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="small-box bg-green">
+                        <div class="inner">
+                            <h3>{{ $registrarSummary['studentsCount'] ?? 0 }}</h3>
+                            <p>Active Students</p>
+                        </div>
+                        <div class="icon"><i class="fa icon-student"></i></div>
+                        <a href="{{ URL::route('student.index') }}" class="small-box-footer">Student Records <i class="fa fa-arrow-circle-right"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="small-box bg-purple">
+                        <div class="inner">
+                            <h3>{{ $registrarSummary['clearancesCount'] ?? 0 }}</h3>
+                            <p>Issued Clearances</p>
+                        </div>
+                        <div class="icon"><i class="fa fa-certificate"></i></div>
+                        <a href="{{ URL::route('documents.clearances') }}" class="small-box-footer">Clearance Certificates <i class="fa fa-arrow-circle-right"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="small-box bg-teal">
+                        <div class="inner">
+                            <h3>{{ $registrarSummary['upcomingEventsCount'] ?? 0 }}</h3>
+                            <p>Upcoming Events</p>
+                        </div>
+                        <div class="icon"><i class="fa fa-calendar-o"></i></div>
+                        <a href="{{ URL::route('settings.academic_calendar') }}" class="small-box-footer">Academic Calendar <i class="fa fa-arrow-circle-right"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="box box-primary">
+                        <div class="box-header with-border"><h3 class="box-title">Quick Links</h3></div>
+                        <div class="box-body">
+                            @can('admissions.review_index')
+                                <a href="{{ URL::route('admissions.review_index') }}" class="btn btn-warning btn-sm" style="margin-bottom:4px;"><i class="fa fa-check-square-o"></i> Admission Applications</a>
+                            @endcan
+                            @can('student.index')
+                                <a href="{{ URL::route('student.index') }}" class="btn btn-primary btn-sm" style="margin-bottom:4px;"><i class="fa icon-student"></i> Students</a>
+                            @endcan
+                            @can('documents.id_cards')
+                                <a href="{{ URL::route('documents.id_cards') }}" class="btn btn-info btn-sm" style="margin-bottom:4px;"><i class="fa fa-address-card"></i> Student ID Cards</a>
+                            @endcan
+                            @can('documents.employee_id_cards')
+                                <a href="{{ URL::route('documents.employee_id_cards') }}" class="btn btn-info btn-sm" style="margin-bottom:4px;"><i class="fa fa-id-badge"></i> Staff ID Cards</a>
+                            @endcan
+                            @can('documents.transcript')
+                                <a href="{{ URL::route('documents.transcript') }}" class="btn btn-success btn-sm" style="margin-bottom:4px;"><i class="fa fa-graduation-cap"></i> Official Transcripts</a>
+                            @endcan
+                            @can('documents.clearances')
+                                <a href="{{ URL::route('documents.clearances') }}" class="btn btn-default btn-sm" style="margin-bottom:4px;"><i class="fa fa-certificate"></i> Clearance Certificates</a>
+                            @endcan
+                            @can('result.roster')
+                                <a href="{{ URL::route('result.roster') }}" class="btn btn-default btn-sm" style="margin-bottom:4px;"><i class="fa fa-th"></i> Master Roster</a>
+                            @endcan
+                            @can('parents.links')
+                                <a href="{{ URL::route('parents.links') }}" class="btn btn-default btn-sm" style="margin-bottom:4px;"><i class="fa fa-link"></i> Parent-Student Links</a>
+                            @endcan
+                            <a href="{{ URL::route('announcements.feed') }}" class="btn btn-default btn-sm" style="margin-bottom:4px;"><i class="fa fa-bullhorn"></i> Notice Board</a>
+                            <a href="{{ URL::route('settings.academic_calendar') }}" class="btn btn-default btn-sm" style="margin-bottom:4px;"><i class="fa fa-calendar-o"></i> Academic Calendar</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        @endif
+        @if(!in_array((int) $userRoleId, [AppHelper::USER_ADMIN, AppHelper::USER_STUDENT, AppHelper::USER_PARENTS, AppHelper::USER_LIBRARIAN, AppHelper::USER_RECEPTIONIST, AppHelper::USER_REGISTRAR], true) && !(optional(auth()->user())->is_super_admin || optional(auth()->user())->can('student_attendance.index')))
             <div class="row">
                 <div class="col-md-12">
                     <div class="box box-primary">
