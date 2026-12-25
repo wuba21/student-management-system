@@ -1238,6 +1238,48 @@ class PermissionTableSeeder extends Seeder
                 }
             }
 
+            // Ensure Teacher role does not retain admin-only Exam, Grade, or Website management permissions
+            $teacherRevokedIds = [];
+            foreach ([
+                'exam.create',
+                'exam.store',
+                'exam.edit',
+                'exam.update',
+                'exam.status',
+                'exam.grade.create',
+                'exam.grade.store',
+                'exam.grade.edit',
+                'exam.grade.update',
+                'teacher_profile.index',
+                'teacher_profile.show',
+                'teacher_profile.create',
+                'teacher_profile.store',
+                'teacher_profile.edit',
+                'teacher_profile.update',
+                'site.gallery_image',
+            ] as $slug) {
+                if (isset($permissionRecords[$slug])) {
+                    foreach ($permissionRecords[$slug] as $permRec) {
+                        $teacherRevokedIds[] = $permRec->id;
+                    }
+                }
+            }
+            if ($teacherRevokedIds) {
+                DB::table('roles_permissions')
+                    ->where('role_id', AppHelper::USER_TEACHER)
+                    ->whereIn('permission_id', $teacherRevokedIds)
+                    ->whereNull('deleted_at')
+                    ->update([
+                        'deleted_at' => now(),
+                        'deleted_by' => 0,
+                        'updated_at' => now(),
+                        'updated_by' => 0,
+                    ]);
+                foreach ($teacherRevokedIds as $permissionId) {
+                    Cache::forget('permission_role'.$permissionId);
+                }
+            }
+
             // Ensure Student role never retains staff-only attendance/marks management permissions
             $studentRevokedIds = [];
             foreach ([

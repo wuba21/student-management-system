@@ -858,5 +858,18 @@ class EthiopianUnexposedAndRemainingFeaturesTest extends TestCase
                 "Student role should not have {$staffSlug}"
             );
         }
+
+        // Verify Teacher role does not have admin Exam/Grade edit or Website Teacher Profile permissions
+        foreach (['exam.create', 'exam.grade.edit', 'teacher_profile.create', 'site.gallery_image'] as $revokedTeacherSlug) {
+            $permId = DB::table('permissions')->where('slug', $revokedTeacherSlug)->value('id');
+            $this->assertFalse(
+                DB::table('roles_permissions')
+                    ->where('role_id', AppHelper::USER_TEACHER)
+                    ->where('permission_id', $permId)
+                    ->whereNull('deleted_at')
+                    ->exists(),
+                "Teacher role should not have {$revokedTeacherSlug}"
+            );
+        }
     }
 }

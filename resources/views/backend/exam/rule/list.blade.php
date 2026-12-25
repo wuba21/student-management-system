@@ -36,9 +36,11 @@
                                 {!! Form::select('exam', $exams, $exam_id , ['placeholder' => 'Pick a exam...','class' => 'form-control select2', 'id' => 'exam_rule_list_filter', 'required' => 'true']) !!}
                             </div>
                         </div>
+                        @can('exam.rule.create')
                         <div class="box-tools pull-right">
                             <a class="btn btn-info btn-sm" href="{{ URL::route('exam.rule.create') }}"><i class="fa fa-plus-circle"></i> Add New</a>
                         </div>
+                        @endcan
                     </div>
                     <!-- /.box-header -->
                     <div class="box-body margin-top-20">
@@ -54,7 +56,9 @@
                                     <th width="10%">Passing Rule</th>
                                     <th width="5%">Total Marks</th>
                                     <th width="5%">Pass Marks</th>
-                                    <th class="notexport" width="10%">Action</th>
+                                    @canany(['exam.rule.edit', 'exam.rule.destroy'])
+                                        <th class="notexport" width="10%">Action</th>
+                                    @endcanany
                                 </tr>
                                 </thead>
                                 <tbody>
@@ -111,11 +115,14 @@
                                         <td>
                                             {{$rule->over_all_pass}}
                                         </td>
+                                        @canany(['exam.rule.edit', 'exam.rule.destroy'])
                                         <td>
+                                            @can('exam.rule.edit')
                                             <div class="btn-group">
                                                 <a title="Edit" href="{{URL::route('exam.rule.edit',$rule->id)}}" class="btn btn-info btn-sm"><i class="fa fa-edit"></i></a>
                                             </div>
-                                            <!-- todo: have problem in mobile device -->
+                                            @endcan
+                                            @can('exam.rule.destroy')
                                             <div class="btn-group">
                                                 <form  class="myAction" method="POST" action="{{URL::route('exam.rule.destroy')}}">
                                                     @csrf
@@ -125,8 +132,9 @@
                                                     </button>
                                                 </form>
                                             </div>
-
+                                            @endcan
                                         </td>
+                                        @endcanany
                                     </tr>
                                 @endforeach
 
@@ -141,7 +149,9 @@
                                     <th width="10%">Passing Rule</th>
                                     <th width="5%">Total Marks</th>
                                     <th width="5%">Pass Marks</th>
-                                    <th class="notexport" width="10%">Action</th>
+                                    @canany(['exam.rule.edit', 'exam.rule.destroy'])
+                                        <th class="notexport" width="10%">Action</th>
+                                    @endcanany
                                 </tr>
                                 </tfoot>
                             </table>

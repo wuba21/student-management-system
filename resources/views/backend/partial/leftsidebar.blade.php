@@ -413,6 +413,7 @@
 
                 <ul class="treeview-menu">
                     @notrole('Student')
+                    @canany(['report.student_monthly_attendance', 'report.student_list'])
                     <li class="treeview">
                         <a href="#">
                             <i class="fa icon-studentreport"></i>
@@ -437,6 +438,8 @@
                             @endcan
                         </ul>
                     </li>
+                    @endcanany
+                    @canany(['report.employee_monthly_attendance', 'report.employee_list'])
                     <li class="treeview">
                         <a href="#">
                             <i class="fa fa-users"></i>
@@ -458,6 +461,7 @@
 
                         </ul>
                     </li>
+                    @endcanany
 
                     <li class="treeview">
                         <a href="#">
@@ -559,7 +563,7 @@
 
             <!-- Frontend Website links and settings -->
             @notrole('Student')
-            @if($frontend_website || auth()->user()->is_super_admin)
+            @if(($frontend_website && auth()->user()->canany(['site.dashboard', 'slider.index', 'site.about_content', 'site.service', 'site.statistic', 'site.testimonial', 'site.subscribe', 'class_profile.index', 'teacher_profile.index', 'event.index', 'site.gallery', 'site.contact_us', 'site.faq', 'site.timeline', 'site.settings', 'site.analytics'])) || auth()->user()->is_super_admin)
                 <li class="treeview">
                     <a href="#"><i class="fa fa-globe"></i>
                         <span>@lang('backend.site')</span>
