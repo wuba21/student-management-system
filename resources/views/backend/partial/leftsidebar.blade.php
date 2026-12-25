@@ -65,11 +65,13 @@
             </span>
                 </a>
                 <ul class="treeview-menu">
+                    @can('student_attendance.index')
                     <li>
                         <a href="{{ URL::route('student_attendance.index') }}">
                             <i class="fa icon-student"></i> <span>@lang('backend.student_attendance')</span>
                         </a>
                     </li>
+                    @endcan
                     @can('employee_attendance.index')
                     <li>
                         <a href="{{ URL::route('employee_attendance.index') }}">
@@ -404,6 +406,7 @@
                 </li>
             @endcan
 
+            @if(auth()->user()->is_super_admin || auth()->user()->canany(['report.student_monthly_attendance', 'report.student_list', 'report.employee_monthly_attendance', 'report.employee_list', 'marks.index', 'result.index', 'result.roster']) || (int) session('user_role_id', 0) === AppHelper::USER_STUDENT)
             <li class="treeview">
                 <a href="#">
                     <i class="fa fa-file-pdf-o"></i>
@@ -463,6 +466,7 @@
                     </li>
                     @endcanany
 
+                    @canany(['marks.index', 'result.index', 'result.roster'])
                     <li class="treeview">
                         <a href="#">
                             <i class="fa icon-mark2"></i>
@@ -475,6 +479,7 @@
                             </li>
                         </ul>
                     </li>
+                    @endcanany
 
                 @endnotrole
                 @role('Student')
@@ -485,6 +490,7 @@
                 </ul>
 
             </li>
+            @endif
 
             @if(auth()->user()->is_super_admin)
                 <li class="treeview">
