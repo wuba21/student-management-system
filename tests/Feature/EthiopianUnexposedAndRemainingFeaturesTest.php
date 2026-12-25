@@ -909,4 +909,53 @@ class EthiopianUnexposedAndRemainingFeaturesTest extends TestCase
         $this->assertStringContainsString('Books Catalog', $dashHtml);
         $this->assertStringContainsString('Issue &amp; Return', $dashHtml);
     }
+
+    public function testReceptionistRoleRevokesAcademicStructureAndShowsOverviewDashboard(): void
+    {
+        (new \RolesTableSeeder())->run();
+        (new \PermissionTableSeeder())->run();
+
+        foreach (['academic.class', 'academic.section', 'academic.subject'] as $revokedSlug) {
+            $permId = DB::table('permissions')->where('slug', $revokedSlug)->value('id');
+            $this->assertFalse(
+                DB::table('roles_permissions')
+                    ->where('role_id', AppHelper::USER_RECEPTIONIST)
+                    ->where('permission_id', $permId)
+                    ->whereNull('deleted_at')
+                    ->exists(),
+                "Receptionist role should not have {$revokedSlug}"
+            );
+        }
+
+        $receptionist = User::create([
+            'name' => 'Test Receptionist',
+            'username' => 'receptionist_dash_test',
+            'password' => bcrypt('Secret123!'),
+            'status' => true,
+        ]);
+        \App\UserRole::create([
+            'user_id' => $receptionist->id,
+            'role_id' => AppHelper::USER_RECEPTIONIST,
+        ]);
+
+        Auth::login($receptionist);
+        session(['user_role_id' => AppHelper::USER_RECEPTIONIST]);
+
+        $dashView = app(UserController::class)->dashboard(Request::create('/dashboard', 'GET'));
+        $dashHtml = $dashView->with([
+            'appSettings' => ['institute_settings' => ['name' => 'TMHS']],
+            'errors' => new \Illuminate\Support\ViewErrorBag(),
+            'frontend_website' => 0,
+            'show_language' => 0,
+            'locale' => 'en',
+            'languages' => [],
+            'institute_category' => 'school',
+        ])->render();
+
+        $this->assertStringNotContainsString('id="attendanceChart"', $dashHtml);
+        $this->assertStringContainsString('Active Students', $dashHtml);
+        $this->assertStringContainsString('Active Teachers', $dashHtml);
+        $this->assertStringContainsString('Student Directory', $dashHtml);
+        $this->assertStringContainsString('Teacher Directory', $dashHtml);
+    }
 }

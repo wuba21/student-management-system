@@ -18,16 +18,23 @@
                 {!! Form::select('section_id', ['0' => 'Select Section'] + $sections->toArray(), $selectedSection, ['class' => 'form-control', 'onchange' => 'this.form.submit()']) !!}
                 <button type="submit" class="btn btn-primary">Load Timetable</button>
                 @if($selectedYear && $selectedClass && $selectedSection)
-                    <a href="{{ route('timetable.print', ['academic_year_id' => $selectedYear, 'class_id' => $selectedClass, 'section_id' => $selectedSection]) }}" target="_blank" class="btn btn-default pull-right">
-                        <i class="fa fa-print"></i> Print Schedule
-                    </a>
+                    @can('timetable.print')
+                        <a href="{{ route('timetable.print', ['academic_year_id' => $selectedYear, 'class_id' => $selectedClass, 'section_id' => $selectedSection]) }}" target="_blank" class="btn btn-default pull-right">
+                            <i class="fa fa-print"></i> Print Schedule
+                        </a>
+                    @endcan
                 @endif
             </form>
         </div>
     </div>
 
     @if($selectedYear && $selectedClass && $selectedSection)
+    @php
+        $canManageTimetable = auth()->user() && auth()->user()->can('timetable.store');
+        $canDeleteTimetable = auth()->user() && auth()->user()->can('timetable.destroy');
+    @endphp
     <div class="row">
+        @if($canManageTimetable)
         <div class="col-md-4">
             <div class="box box-info">
                 <div class="box-header with-border"><h3 class="box-title">Assign Period Slot</h3></div>
@@ -85,7 +92,8 @@
                 </form>
             </div>
         </div>
-        <div class="col-md-8">
+        @endif
+        <div class="{{ $canManageTimetable ? 'col-md-8' : 'col-md-12' }}">
             <div class="box box-primary">
                 <div class="box-header with-border"><h3 class="box-title">Weekly Schedule Grid</h3></div>
                 <div class="box-body table-responsive">
@@ -98,7 +106,9 @@
                                 <th>Subject</th>
                                 <th>Teacher</th>
                                 <th>Room</th>
-                                <th width="60">Remove</th>
+                                @if($canDeleteTimetable)
+                                    <th width="60">Remove</th>
+                                @endif
                             </tr>
                         </thead>
                         <tbody>
@@ -110,15 +120,17 @@
                                     <td>{{ optional($entry->subject)->name }}</td>
                                     <td>{{ optional($entry->teacher)->name ?: '-' }}</td>
                                     <td>{{ $entry->room ?: '-' }}</td>
+                                    @if($canDeleteTimetable)
                                     <td>
                                         <form action="{{ route('timetable.destroy', $entry->id) }}" method="POST">
                                             @csrf
                                             <button type="submit" class="btn btn-danger btn-xs"><i class="fa fa-trash"></i></button>
                                         </form>
                                     </td>
+                                    @endif
                                 </tr>
                             @empty
-                                <tr><td colspan="7" class="text-center text-muted">No timetable entries scheduled for this section yet.</td></tr>
+                                <tr><td colspan="{{ $canDeleteTimetable ? 7 : 6 }}" class="text-center text-muted">No timetable entries scheduled for this section yet.</td></tr>
                             @endforelse
                         </tbody>
                     </table>

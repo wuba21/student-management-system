@@ -30,7 +30,9 @@
                 <div class="box box-info">
                     <div class="box-header">
                         <div class="box-tools pull-right">
-                            <a class="btn btn-info btn-sm" href="{{ URL::route('teacher.create') }}"><i class="fa fa-plus-circle"></i> Add New</a>
+                            @can('teacher.create')
+                                <a class="btn btn-info btn-sm" href="{{ URL::route('teacher.create') }}"><i class="fa fa-plus-circle"></i> Add New</a>
+                            @endcan
                         </div>
                     </div>
                     <!-- /.box-header -->
@@ -65,29 +67,37 @@
                                     <td>{{ $teacher->email }}</td>
                                     <td>{{ $teacher->order }}</td>
                                     <td>
-                                        <!-- todo: have problem in mobile device -->
-                                        <input class="statusChange" type="checkbox" data-pk="{{$teacher->id}}" @if($teacher->status) checked @endif data-toggle="toggle" data-on="<i class='fa fa-check-circle'></i>" data-off="<i class='fa fa-ban'></i>" data-onstyle="success" data-offstyle="danger">
+                                        @can('teacher.status')
+                                            <!-- todo: have problem in mobile device -->
+                                            <input class="statusChange" type="checkbox" data-pk="{{$teacher->id}}" @if($teacher->status) checked @endif data-toggle="toggle" data-on="<i class='fa fa-check-circle'></i>" data-off="<i class='fa fa-ban'></i>" data-onstyle="success" data-offstyle="danger">
+                                        @else
+                                            <span class="label {{ $teacher->status ? 'label-success' : 'label-danger' }}">{{ $teacher->status ? 'Active' : 'Inactive' }}</span>
+                                        @endcan
                                     </td>
                                     <td>
-                                        <div class="btn-group">
-                                            <a title="Details"  href="{{URL::route('teacher.show',$teacher->id)}}"  class="btn btn-primary btn-sm"><i class="fa fa-eye"></i>
-                                            </a>
-                                        </div>
-                                        <div class="btn-group">
-                                            <a title="Edit" href="{{URL::route('teacher.edit',$teacher->id)}}" class="btn btn-info btn-sm"><i class="fa fa-edit"></i></a>
-                                            </a>
-                                        </div>
-                                        <!-- todo: have problem in mobile device -->
-                                        <div class="btn-group">
-                                            <form  class="myAction" method="POST" action="{{URL::route('teacher.destroy', $teacher->id)}}">
-                                                @csrf
-                                                <input name="_method" type="hidden" value="DELETE">
-                                                <button type="submit" class="btn btn-danger btn-sm" title="Delete">
-                                                    <i class="fa fa-fw fa-trash"></i>
-                                                </button>
-                                            </form>
-                                        </div>
-
+                                        @can('teacher.show')
+                                            <div class="btn-group">
+                                                <a title="Details"  href="{{URL::route('teacher.show',$teacher->id)}}"  class="btn btn-primary btn-sm"><i class="fa fa-eye"></i>
+                                                </a>
+                                            </div>
+                                        @endcan
+                                        @can('teacher.edit')
+                                            <div class="btn-group">
+                                                <a title="Edit" href="{{URL::route('teacher.edit',$teacher->id)}}" class="btn btn-info btn-sm"><i class="fa fa-edit"></i></a>
+                                            </div>
+                                        @endcan
+                                        @can('teacher.destroy')
+                                            <!-- todo: have problem in mobile device -->
+                                            <div class="btn-group">
+                                                <form  class="myAction" method="POST" action="{{URL::route('teacher.destroy', $teacher->id)}}">
+                                                    @csrf
+                                                    <input name="_method" type="hidden" value="DELETE">
+                                                    <button type="submit" class="btn btn-danger btn-sm" title="Delete">
+                                                        <i class="fa fa-fw fa-trash"></i>
+                                                    </button>
+                                                </form>
+                                            </div>
+                                        @endcan
                                     </td>
                                 </tr>
                             @endforeach

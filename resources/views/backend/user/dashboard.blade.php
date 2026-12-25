@@ -168,7 +168,67 @@
                 </div>
             </div>
         @endif
-        @if(!in_array((int) $userRoleId, [AppHelper::USER_ADMIN, AppHelper::USER_STUDENT, AppHelper::USER_PARENTS, AppHelper::USER_LIBRARIAN], true) && !(optional(auth()->user())->is_super_admin || optional(auth()->user())->can('student_attendance.index')))
+        @if((int) $userRoleId === AppHelper::USER_RECEPTIONIST)
+            @php
+                $receptionistSummary = $adminInsights['receptionist'] ?? ['studentsCount' => 0, 'teachersCount' => 0, 'upcomingEventsCount' => 0];
+            @endphp
+            <div class="row">
+                <div class="col-md-4 col-sm-6">
+                    <div class="small-box bg-aqua">
+                        <div class="inner">
+                            <h3>{{ $receptionistSummary['studentsCount'] ?? 0 }}</h3>
+                            <p>Active Students</p>
+                        </div>
+                        <div class="icon"><i class="fa icon-student"></i></div>
+                        <a href="{{ URL::route('student.index') }}" class="small-box-footer">Student Directory <i class="fa fa-arrow-circle-right"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-6">
+                    <div class="small-box bg-green">
+                        <div class="inner">
+                            <h3>{{ $receptionistSummary['teachersCount'] ?? 0 }}</h3>
+                            <p>Active Teachers</p>
+                        </div>
+                        <div class="icon"><i class="fa icon-teacher"></i></div>
+                        <a href="{{ URL::route('teacher.index') }}" class="small-box-footer">Teacher Directory <i class="fa fa-arrow-circle-right"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-12">
+                    <div class="small-box bg-teal">
+                        <div class="inner">
+                            <h3>{{ $receptionistSummary['upcomingEventsCount'] ?? 0 }}</h3>
+                            <p>Upcoming Events</p>
+                        </div>
+                        <div class="icon"><i class="fa fa-calendar-o"></i></div>
+                        <a href="{{ URL::route('settings.academic_calendar') }}" class="small-box-footer">Academic Calendar <i class="fa fa-arrow-circle-right"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="box box-primary">
+                        <div class="box-header with-border"><h3 class="box-title">Quick Links</h3></div>
+                        <div class="box-body">
+                            @can('student.index')
+                                <a href="{{ URL::route('student.index') }}" class="btn btn-primary btn-sm" style="margin-bottom:4px;"><i class="fa icon-student"></i> Students</a>
+                            @endcan
+                            @can('teacher.index')
+                                <a href="{{ URL::route('teacher.index') }}" class="btn btn-success btn-sm" style="margin-bottom:4px;"><i class="fa icon-teacher"></i> Teachers</a>
+                            @endcan
+                            @can('timetable.index')
+                                <a href="{{ URL::route('timetable.index') }}" class="btn btn-info btn-sm" style="margin-bottom:4px;"><i class="fa fa-clock-o"></i> Class Timetable</a>
+                            @endcan
+                            @can('report.student_list')
+                                <a href="{{ URL::route('report.student_list') }}" class="btn btn-default btn-sm" style="margin-bottom:4px;"><i class="fa fa-list-alt"></i> Student List Report</a>
+                            @endcan
+                            <a href="{{ URL::route('announcements.feed') }}" class="btn btn-default btn-sm" style="margin-bottom:4px;"><i class="fa fa-bullhorn"></i> Notice Board</a>
+                            <a href="{{ URL::route('settings.academic_calendar') }}" class="btn btn-default btn-sm" style="margin-bottom:4px;"><i class="fa fa-calendar-o"></i> Academic Calendar</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        @endif
+        @if(!in_array((int) $userRoleId, [AppHelper::USER_ADMIN, AppHelper::USER_STUDENT, AppHelper::USER_PARENTS, AppHelper::USER_LIBRARIAN, AppHelper::USER_RECEPTIONIST], true) && !(optional(auth()->user())->is_super_admin || optional(auth()->user())->can('student_attendance.index')))
             <div class="row">
                 <div class="col-md-12">
                     <div class="box box-primary">

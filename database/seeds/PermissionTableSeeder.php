@@ -1218,10 +1218,8 @@ class PermissionTableSeeder extends Seeder
                     'student.list_by_filter',
                     'teacher.index',
                     'teacher.show',
-                    'academic.class',
-                    'academic.section',
-                    'academic.subject',
                     'timetable.index',
+                    'timetable.print',
                     'report.student_list',
                 ],
             ];
@@ -1304,6 +1302,35 @@ class PermissionTableSeeder extends Seeder
                         'updated_by' => 0,
                     ]);
                 foreach ($studentRevokedIds as $permissionId) {
+                    Cache::forget('permission_role'.$permissionId);
+                }
+            }
+
+            // Ensure Receptionist role does not retain academic structure management permissions
+            $receptionistRevokedIds = [];
+            foreach ([
+                'academic.class',
+                'academic.section',
+                'academic.subject',
+            ] as $slug) {
+                if (isset($permissionRecords[$slug])) {
+                    foreach ($permissionRecords[$slug] as $permRec) {
+                        $receptionistRevokedIds[] = $permRec->id;
+                    }
+                }
+            }
+            if ($receptionistRevokedIds) {
+                DB::table('roles_permissions')
+                    ->where('role_id', AppHelper::USER_RECEPTIONIST)
+                    ->whereIn('permission_id', $receptionistRevokedIds)
+                    ->whereNull('deleted_at')
+                    ->update([
+                        'deleted_at' => now(),
+                        'deleted_by' => 0,
+                        'updated_at' => now(),
+                        'updated_by' => 0,
+                    ]);
+                foreach ($receptionistRevokedIds as $permissionId) {
                     Cache::forget('permission_role'.$permissionId);
                 }
             }

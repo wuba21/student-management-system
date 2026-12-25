@@ -403,6 +403,21 @@ class UserController extends Controller
                 ];
             }
 
+            $receptionistSummary = null;
+            if ((int) $userRoleId === AppHelper::USER_RECEPTIONIST) {
+                $activeStudentsCount = Schema::hasTable('registrations')
+                    ? Registration::where('status', AppHelper::ACTIVE)->count()
+                    : 0;
+                $activeTeachersCount = Schema::hasTable('employees')
+                    ? Employee::where('role_id', AppHelper::USER_TEACHER)->where('status', AppHelper::ACTIVE)->count()
+                    : 0;
+                $receptionistSummary = [
+                    'studentsCount' => $activeStudentsCount,
+                    'teachersCount' => $activeTeachersCount,
+                    'upcomingEventsCount' => $upcomingEvents->count(),
+                ];
+            }
+
             $adminInsights = [
                 'pendingAdmissions' => $pendingAdmissions,
                 'pendingLeave' => $pendingLeave,
@@ -411,6 +426,7 @@ class UserController extends Controller
                 'feeOutstanding' => round($feeOutstanding, 2),
                 'upcomingEvents' => $upcomingEvents,
                 'library' => $librarySummary,
+                'receptionist' => $receptionistSummary,
             ];
         }
 
