@@ -1413,22 +1413,13 @@ class UserController extends Controller
    }
 
    private function getStatisticData() {
-       $teachers = Cache::rememberForever('teacherCount' , function () {
-           return   Employee::where('status', AppHelper::ACTIVE)->where('role_id', AppHelper::EMP_TEACHER)->count();
-       });
-
-       $employee = Cache::rememberForever('employeeCount' , function () {
-           return Employee::where('status', AppHelper::ACTIVE)->count();
-       });
+       $teachers = Employee::where('status', AppHelper::ACTIVE)->where('role_id', AppHelper::EMP_TEACHER)->count();
+       $employee = Employee::where('status', AppHelper::ACTIVE)->count();
        $academicYearId = $this->getAcademicYearForDashboard();
-       $students = Cache::rememberForever('studentCount' , function () use($academicYearId) {
-           return Registration::where('status', AppHelper::ACTIVE)
-               ->where('academic_year_id', $academicYearId)
-               ->count();
-       });
-       $subjects = Cache::rememberForever('SubjectCount' , function () {
-           return Subject::where('status', AppHelper::ACTIVE)->count();
-       });
+       $students = Registration::where('status', AppHelper::ACTIVE)
+           ->where('academic_year_id', $academicYearId)
+           ->count();
+       $subjects = Subject::where('status', AppHelper::ACTIVE)->count();
 
        return [$teachers, $employee, $students, $subjects];
    }
