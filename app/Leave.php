@@ -41,7 +41,16 @@ class Leave extends Model
 
     public function setLeaveDateAttribute($value)
     {
-        $this->attributes['leave_date'] = Carbon::createFromFormat('d/m/Y', $value)->format('Y-m-d');
+        $trimmed = trim((string) $value);
+        foreach (['d/m/Y', 'Y-m-d', 'd-m-Y'] as $format) {
+            try {
+                $this->attributes['leave_date'] = Carbon::createFromFormat('!' . $format, $trimmed)->format('Y-m-d');
+                return;
+            } catch (\Exception $e) {
+                // try next format
+            }
+        }
+        $this->attributes['leave_date'] = Carbon::parse($trimmed)->format('Y-m-d');
     }
 
     public function scopeWhereEmployee($query, $employee)
@@ -64,8 +73,16 @@ class Leave extends Model
 
     public function scopeWhereLeaveDate($query, $leave_date)
     {
-        if(strlen($leave_date)){
-            return $query->whereDate('leave_date', Carbon::createFromFormat('d/m/Y', $leave_date)->format('Y-m-d'));
+        if (strlen((string) $leave_date)) {
+            $trimmed = trim((string) $leave_date);
+            foreach (['d/m/Y', 'Y-m-d', 'd-m-Y'] as $format) {
+                try {
+                    return $query->whereDate('leave_date', Carbon::createFromFormat('!' . $format, $trimmed)->format('Y-m-d'));
+                } catch (\Exception $e) {
+                    // try next format
+                }
+            }
+            return $query->whereDate('leave_date', Carbon::parse($trimmed)->format('Y-m-d'));
         }
 
         return $query;

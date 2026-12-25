@@ -43,7 +43,16 @@ class EmployeeAttendance extends Model
 
     public function setAttendanceDateAttribute($value)
     {
-        $this->attributes['attendance_date'] = Carbon::createFromFormat('d/m/Y', $value)->format('Y-m-d');
+        $trimmed = trim((string) $value);
+        foreach (['d/m/Y', 'Y-m-d', 'd-m-Y'] as $format) {
+            try {
+                $this->attributes['attendance_date'] = Carbon::createFromFormat('!' . $format, $trimmed)->format('Y-m-d');
+                return;
+            } catch (\Exception $e) {
+                // try next format
+            }
+        }
+        $this->attributes['attendance_date'] = Carbon::parse($trimmed)->format('Y-m-d');
     }
 
     public function getAttendanceDateAttribute($value)

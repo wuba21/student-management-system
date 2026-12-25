@@ -1010,4 +1010,83 @@ class EthiopianUnexposedAndRemainingFeaturesTest extends TestCase
         $this->assertStringContainsString('Review Applications', $dashHtml);
         $this->assertStringContainsString('Student Records', $dashHtml);
     }
+
+    public function testAccountantTeacherDashboardsAndFlexibleDateMutators(): void
+    {
+        // Flexible date/time mutators prevent Carbon::createFromFormat crashes during real data entry
+        $emp = new Employee();
+        $emp->joining_date = '2026-09-10';
+        $emp->leave_date = '15/10/2026';
+        $emp->duty_start = '08:30:00';
+        $emp->duty_end = '04:30 pm';
+        $this->assertSame('2026-09-10', $emp->getAttributes()['joining_date']);
+        $this->assertSame('2026-10-15', $emp->getAttributes()['leave_date']);
+        $this->assertSame('08:30:00', $emp->getAttributes()['duty_start']);
+        $this->assertSame('16:30:00', $emp->getAttributes()['duty_end']);
+
+        $empAtt = new \App\EmployeeAttendance();
+        $empAtt->attendance_date = '2026-12-25';
+        $this->assertSame('2026-12-25', $empAtt->getAttributes()['attendance_date']);
+
+        $stuAtt = new \App\StudentAttendance();
+        $stuAtt->attendance_date = '25/12/2026';
+        $this->assertSame('2026-12-25', $stuAtt->getAttributes()['attendance_date']);
+
+        $leave = new \App\Leave();
+        $leave->leave_date = '2026-12-26';
+        $this->assertSame('2026-12-26', $leave->getAttributes()['leave_date']);
+
+        // Accountant dashboard shows financial overview and hides attendance chart
+        $accountant = User::create([
+            'name' => 'Test Accountant',
+            'username' => 'acct_dash_test',
+            'password' => bcrypt('Secret123!'),
+            'status' => true,
+        ]);
+        \App\UserRole::create([
+            'user_id' => $accountant->id,
+            'role_id' => AppHelper::USER_ACCOUNTANT,
+        ]);
+        Auth::login($accountant);
+        session(['user_role_id' => AppHelper::USER_ACCOUNTANT]);
+        $acctHtml = app(UserController::class)->dashboard(Request::create('/dashboard', 'GET'))->with([
+            'appSettings' => ['institute_settings' => ['name' => 'TMHS']],
+            'errors' => new \Illuminate\Support\ViewErrorBag(),
+            'frontend_website' => 0,
+            'show_language' => 0,
+            'locale' => 'en',
+            'languages' => [],
+            'institute_category' => 'school',
+        ])->render();
+        $this->assertStringNotContainsString('id="attendanceChart"', $acctHtml);
+        $this->assertStringContainsString('Fees Collected', $acctHtml);
+        $this->assertStringContainsString('Outstanding Balance', $acctHtml);
+        $this->assertStringContainsString('Unpaid / Partial Invoices', $acctHtml);
+        $this->assertStringContainsString('Draft Payroll Runs', $acctHtml);
+
+        // Teacher dashboard shows Quick Links section
+        $teacher = User::create([
+            'name' => 'Test Teacher',
+            'username' => 'teacher_dash_test',
+            'password' => bcrypt('Secret123!'),
+            'status' => true,
+        ]);
+        \App\UserRole::create([
+            'user_id' => $teacher->id,
+            'role_id' => AppHelper::USER_TEACHER,
+        ]);
+        Auth::login($teacher);
+        session(['user_role_id' => AppHelper::USER_TEACHER]);
+        $teacherHtml = app(UserController::class)->dashboard(Request::create('/dashboard', 'GET'))->with([
+            'appSettings' => ['institute_settings' => ['name' => 'TMHS']],
+            'errors' => new \Illuminate\Support\ViewErrorBag(),
+            'frontend_website' => 0,
+            'show_language' => 0,
+            'locale' => 'en',
+            'languages' => [],
+            'institute_category' => 'school',
+        ])->render();
+        $this->assertStringContainsString('Quick Links', $teacherHtml);
+        $this->assertStringContainsString('Notice Board', $teacherHtml);
+    }
 }

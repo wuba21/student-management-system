@@ -97,6 +97,27 @@
             </div>
         @endif
 
+        @if($userRoleId == AppHelper::USER_ADMIN && !empty($adminInsights['setupChecklist']))
+            @php $sc = $adminInsights['setupChecklist']; @endphp
+            <div class="callout callout-info" style="background-color:#eef6ff !important; border-color:#3c8dbc; color:#1e293b !important;">
+                <h4 style="margin-top:0; color:#1e3a8a;"><i class="fa fa-check-square-o"></i> Initial School Setup Checklist (Real Data Entry)</h4>
+                <p style="margin-bottom:8px;">Complete these core steps in order before registering students, attendance, fees, or marks:</p>
+                <div style="display:flex; flex-wrap:wrap; gap:8px;">
+                    <a href="{{ URL::route('administrator.academic_year') }}" class="btn btn-xs {{ $sc['hasActiveYear'] ? 'btn-success' : 'btn-warning' }}">
+                        <i class="fa {{ $sc['hasActiveYear'] ? 'fa-check' : 'fa-arrow-right' }}"></i> 1. Active Academic Year
+                    </a>
+                    <a href="{{ URL::route('academic.class') }}" class="btn btn-xs {{ $sc['hasClasses'] ? 'btn-success' : 'btn-default' }}">
+                        <i class="fa {{ $sc['hasClasses'] ? 'fa-check' : 'fa-arrow-right' }}"></i> 2. Classes / Grades
+                    </a>
+                    <a href="{{ URL::route('academic.section') }}" class="btn btn-xs {{ $sc['hasSections'] ? 'btn-success' : 'btn-default' }}">
+                        <i class="fa {{ $sc['hasSections'] ? 'fa-check' : 'fa-arrow-right' }}"></i> 3. Sections
+                    </a>
+                    <a href="{{ URL::route('academic.subject') }}" class="btn btn-xs {{ $sc['hasSubjects'] ? 'btn-success' : 'btn-default' }}">
+                        <i class="fa {{ $sc['hasSubjects'] ? 'fa-check' : 'fa-arrow-right' }}"></i> 4. Subjects
+                    </a>
+                </div>
+            </div>
+        @endif
         @if(!in_array((int) $userRoleId, [AppHelper::USER_STUDENT, AppHelper::USER_PARENTS], true) && (optional(auth()->user())->is_super_admin || optional(auth()->user())->can('student_attendance.index')))
         <div class="row">
             <div class="col-md-12">
@@ -310,7 +331,111 @@
                 </div>
             </div>
         @endif
-        @if(!in_array((int) $userRoleId, [AppHelper::USER_ADMIN, AppHelper::USER_STUDENT, AppHelper::USER_PARENTS, AppHelper::USER_LIBRARIAN, AppHelper::USER_RECEPTIONIST, AppHelper::USER_REGISTRAR], true) && !(optional(auth()->user())->is_super_admin || optional(auth()->user())->can('student_attendance.index')))
+        @if((int) $userRoleId === AppHelper::USER_ACCOUNTANT)
+            @php
+                $accountantSummary = $adminInsights['accountant'] ?? ['feeCollected' => 0, 'feeOutstanding' => 0, 'unpaidInvoicesCount' => 0, 'draftPayrollRunsCount' => 0];
+            @endphp
+            <div class="row">
+                <div class="col-md-3 col-sm-6">
+                    <div class="small-box bg-green">
+                        <div class="inner">
+                            <h3>ETB {{ number_format((float) ($accountantSummary['feeCollected'] ?? 0), 2) }}</h3>
+                            <p>Fees Collected</p>
+                        </div>
+                        <div class="icon"><i class="fa fa-money"></i></div>
+                        <a href="{{ URL::route('fees.reports') }}" class="small-box-footer">Fee Reports <i class="fa fa-arrow-circle-right"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="small-box {{ ($accountantSummary['feeOutstanding'] ?? 0) > 0 ? 'bg-yellow' : 'bg-teal' }}">
+                        <div class="inner">
+                            <h3>ETB {{ number_format((float) ($accountantSummary['feeOutstanding'] ?? 0), 2) }}</h3>
+                            <p>Outstanding Balance</p>
+                        </div>
+                        <div class="icon"><i class="fa fa-balance-scale"></i></div>
+                        <a href="{{ URL::route('fees.invoices') }}" class="small-box-footer">View Invoices <i class="fa fa-arrow-circle-right"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="small-box bg-aqua">
+                        <div class="inner">
+                            <h3>{{ $accountantSummary['unpaidInvoicesCount'] ?? 0 }}</h3>
+                            <p>Unpaid / Partial Invoices</p>
+                        </div>
+                        <div class="icon"><i class="fa fa-file-text-o"></i></div>
+                        <a href="{{ URL::route('fees.invoices') }}" class="small-box-footer">Collect Fees <i class="fa fa-arrow-circle-right"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="small-box bg-purple">
+                        <div class="inner">
+                            <h3>{{ $accountantSummary['draftPayrollRunsCount'] ?? 0 }}</h3>
+                            <p>Draft Payroll Runs</p>
+                        </div>
+                        <div class="icon"><i class="fa fa-credit-card"></i></div>
+                        <a href="{{ URL::route('payroll.runs') }}" class="small-box-footer">Payroll Runs <i class="fa fa-arrow-circle-right"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="box box-primary">
+                        <div class="box-header with-border"><h3 class="box-title">Quick Links</h3></div>
+                        <div class="box-body">
+                            @can('fees.invoices')
+                                <a href="{{ URL::route('fees.invoices') }}" class="btn btn-primary btn-sm" style="margin-bottom:4px;"><i class="fa fa-file-text-o"></i> Fee Invoices</a>
+                            @endcan
+                            @can('fees.structures')
+                                <a href="{{ URL::route('fees.structures') }}" class="btn btn-info btn-sm" style="margin-bottom:4px;"><i class="fa fa-sliders"></i> Fee Structures</a>
+                            @endcan
+                            @can('fees.categories')
+                                <a href="{{ URL::route('fees.categories') }}" class="btn btn-default btn-sm" style="margin-bottom:4px;"><i class="fa fa-tags"></i> Fee Categories</a>
+                            @endcan
+                            @can('fees.reports')
+                                <a href="{{ URL::route('fees.reports') }}" class="btn btn-success btn-sm" style="margin-bottom:4px;"><i class="fa fa-bar-chart"></i> Fee Reports</a>
+                            @endcan
+                            @can('payroll.runs')
+                                <a href="{{ URL::route('payroll.runs') }}" class="btn btn-warning btn-sm" style="margin-bottom:4px;"><i class="fa fa-credit-card"></i> Payroll Runs</a>
+                            @endcan
+                            @can('payroll.structures')
+                                <a href="{{ URL::route('payroll.structures') }}" class="btn btn-default btn-sm" style="margin-bottom:4px;"><i class="fa fa-list"></i> Salary Structures</a>
+                            @endcan
+                            <a href="{{ URL::route('announcements.feed') }}" class="btn btn-default btn-sm" style="margin-bottom:4px;"><i class="fa fa-bullhorn"></i> Notice Board</a>
+                            <a href="{{ URL::route('settings.academic_calendar') }}" class="btn btn-default btn-sm" style="margin-bottom:4px;"><i class="fa fa-calendar-o"></i> Academic Calendar</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        @endif
+        @if((int) $userRoleId === AppHelper::USER_TEACHER)
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="box box-primary">
+                        <div class="box-header with-border"><h3 class="box-title">Quick Links</h3></div>
+                        <div class="box-body">
+                            @can('timetable.my')
+                                <a href="{{ URL::route('timetable.my') }}" class="btn btn-info btn-sm" style="margin-bottom:4px;"><i class="fa fa-clock-o"></i> My Timetable</a>
+                            @endcan
+                            @can('student_attendance.index')
+                                <a href="{{ URL::route('student_attendance.index') }}" class="btn btn-primary btn-sm" style="margin-bottom:4px;"><i class="fa fa-check-square-o"></i> Student Attendance</a>
+                            @endcan
+                            @can('assignments.index')
+                                <a href="{{ URL::route('assignments.index') }}" class="btn btn-success btn-sm" style="margin-bottom:4px;"><i class="fa fa-tasks"></i> Assignments</a>
+                            @endcan
+                            @can('marks.index')
+                                <a href="{{ URL::route('marks.index') }}" class="btn btn-warning btn-sm" style="margin-bottom:4px;"><i class="fa fa-pencil-square-o"></i> Marks Entry</a>
+                            @endcan
+                            @can('result.roster')
+                                <a href="{{ URL::route('result.roster') }}" class="btn btn-default btn-sm" style="margin-bottom:4px;"><i class="fa fa-th"></i> Master Roster</a>
+                            @endcan
+                            <a href="{{ URL::route('announcements.feed') }}" class="btn btn-default btn-sm" style="margin-bottom:4px;"><i class="fa fa-bullhorn"></i> Notice Board</a>
+                            <a href="{{ URL::route('settings.academic_calendar') }}" class="btn btn-default btn-sm" style="margin-bottom:4px;"><i class="fa fa-calendar-o"></i> Academic Calendar</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        @endif
+        @if(!in_array((int) $userRoleId, [AppHelper::USER_ADMIN, AppHelper::USER_TEACHER, AppHelper::USER_STUDENT, AppHelper::USER_PARENTS, AppHelper::USER_ACCOUNTANT, AppHelper::USER_LIBRARIAN, AppHelper::USER_RECEPTIONIST, AppHelper::USER_REGISTRAR], true) && !(optional(auth()->user())->is_super_admin || optional(auth()->user())->can('student_attendance.index')))
             <div class="row">
                 <div class="col-md-12">
                     <div class="box box-primary">

@@ -74,27 +74,25 @@ class Employee extends Model
 
     public function setJoiningDateAttribute($value)
     {
-        $this->attributes['joining_date'] = Carbon::createFromFormat('d/m/Y', $value)->format('Y-m-d');
-
+        $this->attributes['joining_date'] = $this->parseDateValue($value);
     }
 
     public function setLeaveDateAttribute($value)
     {
-        if(strlen($value)) {
-            $this->attributes['leave_date'] = Carbon::createFromFormat('d/m/Y', $value)->format('Y-m-d');
-        }
-        else{
+        if (strlen((string) $value)) {
+            $this->attributes['leave_date'] = $this->parseDateValue($value);
+        } else {
             $this->attributes['leave_date'] = null;
         }
-
     }
 
     public function setDutyStartAttribute($value)
     {
-        if(strlen($value)){
-            $this->attributes['duty_start'] = Carbon::createFromFormat('h:i a', $value)->format('H:i:s');
+        if (strlen((string) $value)) {
+            $this->attributes['duty_start'] = $this->parseTimeValue($value);
+        } else {
+            $this->attributes['duty_start'] = null;
         }
-
     }
 
     public function getDutyStartAttribute($value)
@@ -109,10 +107,43 @@ class Employee extends Model
 
     public function setDutyEndAttribute($value)
     {
-        if(strlen($value)){
-            $this->attributes['duty_end'] = Carbon::createFromFormat('h:i a', $value)->format('H:i:s');
+        if (strlen((string) $value)) {
+            $this->attributes['duty_end'] = $this->parseTimeValue($value);
+        } else {
+            $this->attributes['duty_end'] = null;
         }
+    }
 
+    protected function parseDateValue($value)
+    {
+        if ($value instanceof Carbon) {
+            return $value->format('Y-m-d');
+        }
+        $trimmed = trim((string) $value);
+        foreach (['d/m/Y', 'Y-m-d', 'd-m-Y'] as $format) {
+            try {
+                return Carbon::createFromFormat('!' . $format, $trimmed)->format('Y-m-d');
+            } catch (\Exception $e) {
+                // try next format
+            }
+        }
+        return Carbon::parse($trimmed)->format('Y-m-d');
+    }
+
+    protected function parseTimeValue($value)
+    {
+        if ($value instanceof Carbon) {
+            return $value->format('H:i:s');
+        }
+        $trimmed = trim((string) $value);
+        foreach (['h:i a', 'h:i A', 'H:i:s', 'H:i'] as $format) {
+            try {
+                return Carbon::createFromFormat('!' . $format, $trimmed)->format('H:i:s');
+            } catch (\Exception $e) {
+                // try next format
+            }
+        }
+        return Carbon::parse($trimmed)->format('H:i:s');
     }
 
     public function getDutyEndAttribute($value)

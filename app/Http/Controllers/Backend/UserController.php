@@ -434,6 +434,40 @@ class UserController extends Controller
                 ];
             }
 
+            $accountantSummary = null;
+            if ((int) $userRoleId === AppHelper::USER_ACCOUNTANT) {
+                $unpaidInvoicesCount = Schema::hasTable('student_fee_invoices') && Schema::hasColumn('student_fee_invoices', 'status')
+                    ? StudentFeeInvoice::whereIn('status', ['UNPAID', 'PARTIAL'])->count()
+                    : 0;
+                $draftPayrollRunsCount = Schema::hasTable('payroll_runs') && Schema::hasColumn('payroll_runs', 'status')
+                    ? DB::table('payroll_runs')->where('status', 'DRAFT')->whereNull('deleted_at')->count()
+                    : 0;
+                $accountantSummary = [
+                    'feeCollected' => round($feeCollected, 2),
+                    'feeOutstanding' => round($feeOutstanding, 2),
+                    'unpaidInvoicesCount' => $unpaidInvoicesCount,
+                    'draftPayrollRunsCount' => $draftPayrollRunsCount,
+                ];
+            }
+
+            $setupChecklist = null;
+            if ((int) $userRoleId === AppHelper::USER_ADMIN) {
+                $activeYearCount = Schema::hasTable('academic_years')
+                    ? AcademicYear::where('status', AppHelper::ACTIVE)->count()
+                    : 0;
+                $classCount = Schema::hasTable('i_classes') ? IClass::count() : 0;
+                $sectionCount = Schema::hasTable('sections') ? DB::table('sections')->whereNull('deleted_at')->count() : 0;
+                $subjectCount = Schema::hasTable('subjects') ? Subject::count() : 0;
+                if ($activeYearCount === 0 || $classCount === 0) {
+                    $setupChecklist = [
+                        'hasActiveYear' => $activeYearCount > 0,
+                        'hasClasses' => $classCount > 0,
+                        'hasSections' => $sectionCount > 0,
+                        'hasSubjects' => $subjectCount > 0,
+                    ];
+                }
+            }
+
             $adminInsights = [
                 'pendingAdmissions' => $pendingAdmissions,
                 'pendingLeave' => $pendingLeave,
@@ -444,6 +478,8 @@ class UserController extends Controller
                 'library' => $librarySummary,
                 'receptionist' => $receptionistSummary,
                 'registrar' => $registrarSummary,
+                'accountant' => $accountantSummary,
+                'setupChecklist' => $setupChecklist,
             ];
         }
 
